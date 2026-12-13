@@ -14,9 +14,9 @@
 <meta property="og:title" content="收尬意｜把收藏變成你的 3D 圖鑑">
 <meta property="og:description" content="公仔、徽章、扭蛋都能收進圖鑑。挑幾件最喜歡的上展，分享給朋友看。">
 <meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="en_US">
-<link rel="alternate" hreflang="zh-Hant" href="https://fox-loop.github.io/shougayi/"><link rel="alternate" hreflang="zh-Hans" href="https://fox-loop.github.io/shougayi/zh-cn/"><link rel="alternate" hreflang="en" href="https://fox-loop.github.io/shougayi/en/">
-<meta property="og:url" content="https://fox-loop.github.io/shougayi/">
-<meta property="og:image" content="https://fox-loop.github.io/shougayi/icons/og.png?v=3">
+<link rel="alternate" hreflang="zh-Hant" href="https://shougayi.foxloopapps.com/"><link rel="alternate" hreflang="zh-Hans" href="https://shougayi.foxloopapps.com/zh-cn/"><link rel="alternate" hreflang="en" href="https://shougayi.foxloopapps.com/en/">
+<meta property="og:url" content="https://shougayi.foxloopapps.com/">
+<meta property="og:image" content="https://shougayi.foxloopapps.com/icons/og.png?v=3">
 <meta property="og:image:alt" content="萊姆綠展台上的立體兔子公仔">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -1847,10 +1847,10 @@ html.pop .up-pill .up-x{border:2px solid #111;color:#111;box-shadow:none}
 </head>
 <body>
 <script>/* 潮玩風試看版：網址在 /try/ 底下時套用 */(function(){try{if(!/[?&]pop=0/.test(location.search))document.documentElement.classList.add('pop')}catch(e){}})();</script>
-<script>/* 網頁版尚未開放：github.io 主網址只顯示「即將推出」，分享連結照常可看；網址加 ?dev=1 解鎖自己用（?dev=0 取消） */
+<script>/* 網頁版尚未開放：github.io／foxloopapps.com 主網址只顯示「即將推出」，分享連結照常可看；網址加 ?dev=1 解鎖自己用（?dev=0 取消） */
 (function(){try{var q=new URLSearchParams(location.search),d=q.get('dev');if(d==='1')localStorage.setItem('cv.dev','1');if(d==='0')localStorage.removeItem('cv.dev');
   if(d!==null){q.delete('dev');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
-  if(/\.github\.io$/.test(location.hostname)&&!/[#&](share|access_token|error)=/.test(location.hash)&&localStorage.getItem('cv.dev')!=='1')document.documentElement.classList.add('prelaunch')}catch(e){}})();</script>
+  if(/(\.github\.io|foxloopapps\.com)$/.test(location.hostname)&&!/[#&](share|access_token|error)=/.test(location.hash)&&localStorage.getItem('cv.dev')!=='1')document.documentElement.classList.add('prelaunch')}catch(e){}})();</script>
 <div id="soon"><div class="soon-c"><img alt="" src="icons/icon-192.png"><h1>收尬意</h1><b class="soon-en">ShouGaYi</b><p id="soonT">即將推出</p><small id="soonS">你的 3D 收藏圖鑑</small></div></div>
 <script>(function(){if(!document.documentElement.classList.contains('prelaunch'))return;var l=(localStorage.getItem('cv.lang')||navigator.language||'').toLowerCase(),T=/^zh-(cn|sg|hans)/.test(l)?['即将推出','你的 3D 收藏图鉴']:/^zh/.test(l)?null:['Coming soon','Your 3D Collection Showcase'];if(T){document.getElementById('soonT').textContent=T[0];document.getElementById('soonS').textContent=T[1]}})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#00c2ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs></svg>
@@ -4307,7 +4307,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r117';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r118';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});

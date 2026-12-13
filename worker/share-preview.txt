@@ -4,9 +4,9 @@
  * GET /s/<分享ID>/og.jpg  → 轉送分享封面圖（存在分享者自己的 Google 雲端硬碟）
  * 需要的設定：
  *   API_KEY（Secret）：Google API 金鑰（就是 cloud.json 裡的 apiKey）
- *   APP_URL（變數，可省略）：App 網址，預設 https://fox-loop.github.io/shougayi/
+ *   APP_URL（變數，可省略）：App 網址，預設 https://shougayi.foxloopapps.com/
  */
-const DEF_APP = 'https://fox-loop.github.io/shougayi/';
+const DEF_APP = 'https://shougayi.foxloopapps.com/';
 const T = {
   'zh-TW': { t: (o, tl, n) => `${o ? o + '的' : ''}${tl ? '「' + tl + '」' : ''}圖鑑｜分享了 ${n} 件`, q: (q) => `已收藏 ${q} 件`, d: '公仔、徽章、扭蛋都能收進圖鑑。點開看 3D 收藏，也來打造你的圖鑑吧！', x: '這個分享連結已過期', xd: '分享者設定的期限到了。你也可以用收尬意打造自己的 3D 圖鑑。', site: '收尬意｜ShouGaYi' },
   'zh-CN': { t: (o, tl, n) => `${o ? o + '的' : ''}${tl ? '“' + tl + '”' : ''}图鉴｜分享了 ${n} 件`, q: (q) => `已收藏 ${q} 件`, d: '公仔、徽章、扭蛋都能收进图鉴。点开看 3D 收藏，也来打造你的图鉴吧！', x: '这个分享链接已过期', xd: '分享者设置的期限到了。你也可以用收尬意打造自己的 3D 图鉴。', site: '收尬意｜ShouGaYi' },
