@@ -789,9 +789,6 @@ body.ads .app{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 button.sw{width:52px;height:32px}button.sw::after{display:none}
 button.sw[aria-checked=true]{background:var(--acc)}
 
-#soon .soon-en{display:block;margin-top:-6px;font-size:14px;letter-spacing:.08em;color:#7b8594}
-#soon{display:none}html.prelaunch body>*:not(#soon):not(script){display:none!important}html.prelaunch #soon{display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 38%,#eef4ff,#fff 60%)}
-.soon-c{text-align:center;padding:24px}.soon-c img{width:112px;height:112px;border-radius:28px;box-shadow:0 18px 40px rgba(47,107,255,.18)}.soon-c h1{margin:22px 0 6px;font-size:34px;font-weight:900;letter-spacing:.04em}.soon-c p{display:inline-block;margin:6px 0 10px;padding:7px 18px;border-radius:99px;background:linear-gradient(135deg,#2f6bff,#16c2e0);color:#fff;font-weight:800;font-size:15px}.soon-c small{display:block;color:var(--mute,#8a96a8);font-weight:700}
 #pSet .ver{margin:18px 0 0;text-align:center;font:700 12px "Space Grotesk",sans-serif;color:#b3bdcc;letter-spacing:.04em}
 #arUi{position:fixed;inset:0;z-index:50;touch-action:none}
 #arUi .ar-pct{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 22px);transform:translateX(-50%);padding:6px 14px;border-radius:99px;background:rgba(11,18,32,.55);color:#fff;font:800 14px "Space Grotesk",sans-serif;opacity:0;transition:opacity .3s;pointer-events:none}#arUi .ar-pct.on{opacity:1}
@@ -1143,7 +1140,7 @@ body.ads nav{bottom:calc(62px + 50px + 14px + env(safe-area-inset-bottom))}
 .app{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}body.ads .app{padding-bottom:calc(200px + env(safe-area-inset-bottom))!important}
 #bSet,nav div>#toHome,body:has(#pSeries.on) nav div>#toHome{display:none!important}
 .app:has(#pSet.on) nav,body:has(#pSet.on) nav{display:block!important}body:has(#pSet.on) nav div>#spLink{display:none!important}
-html.viewer .tabbar,html.sharing .tabbar,html.prelaunch .tabbar{display:none}
+html.viewer .tabbar,html.sharing .tabbar{display:none}
 html.viewer .adbar{bottom:0}
 /* 展台分頁：只看展示區；我的收藏分頁：搜尋＋系列 */
 html:not(.tab-col) #pHome:not(.blank) .search,html:not(.tab-col) #pHome:not(.blank) #seriesBlock,html:not(.tab-col) #pHome:not(.blank) #searchBlock,html:not(.tab-col) #pHome:not(.blank) .wave{display:none!important}
@@ -1685,20 +1682,19 @@ html.pop .shwrap img{border:2.5px solid #111;border-radius:18px;box-shadow:4px 4
 html.pop .guide{background:#fff;border:2.5px solid #111;box-shadow:5px 5px 0 #111}
 html.pop .guide li i{background:#d8ff3d!important;color:#111!important;border:2px solid #111}
 /* 載入畫面（分享連結開啟時）、登入頁、即將推出 */
-html.pop #shLoad,html.pop .gate,html.pop #soon{background:radial-gradient(120% 60% at 0% 0%,#e9ffb0 0%,rgba(233,255,176,0) 55%),radial-gradient(90% 50% at 100% 100%,#ffd1f0 0%,rgba(255,209,240,0) 60%),#f4f5ee}
+html.pop #shLoad,html.pop .gate{background:radial-gradient(120% 60% at 0% 0%,#e9ffb0 0%,rgba(233,255,176,0) 55%),radial-gradient(90% 50% at 100% 100%,#ffd1f0 0%,rgba(255,209,240,0) 60%),#f4f5ee}
 html.pop .gate::before{display:none}
-html.pop #shLoad img,html.pop .gate-logo img,html.pop .soon-c img{border:3px solid #111;box-shadow:5px 5px 0 #111;border-radius:24px;animation:mBob 2.6s ease-in-out infinite}
+html.pop #shLoad img,html.pop .gate-logo img{border:3px solid #111;box-shadow:5px 5px 0 #111;border-radius:24px;animation:mBob 2.6s ease-in-out infinite}
 html.pop #shLoad i{width:44px;height:14px;border:0;border-radius:0;background:radial-gradient(circle,#111 0 5px,transparent 6px) 0 50%/15px 14px repeat-x;animation:popDots 1s steps(3) infinite}
 @keyframes popDots{0%{width:14px}100%{width:59px}}
 html.pop #shLoad b{color:#111;font-weight:900;font-size:16px}
 html.pop .sh-cta,html.pop #shLoad .sh-cta{background:#d8ff3d;color:#111;border:2.5px solid #111;box-shadow:4px 4px 0 #111}
 html.pop .sh-cta img{border:2px solid #111}
 html.pop .sh-retry{background:#111;color:#d8ff3d;border-radius:99px;font-weight:900;padding:0 22px;min-height:44px}
-html.pop .gate h1,html.pop .soon-c h1{font-weight:900;transform:rotate(-3deg)}
+html.pop .gate h1{font-weight:900;transform:rotate(-3deg)}
 html.pop .gbtn{border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-weight:900}
 html.pop .guestb{background:#fff;border:2px solid #111;font-weight:900}
 html.pop .gate-note{border:2px dashed #111;border-radius:14px;background:#fff}
-html.pop #soonT{display:inline-block;background:#111;color:#d8ff3d;padding:4px 14px;border-radius:99px;font-weight:900}
 /* 分享檢視頁 */
 html.pop .sh-by{font-weight:800;color:#111}
 
@@ -1759,7 +1755,7 @@ html.pop .ed-row .ed-share span,html.pop .ed-row .ed-show span{white-space:nowra
 #spShare,#spLk{white-space:nowrap}
 #pSeries .sh h2{min-width:0;overflow:hidden;text-overflow:ellipsis}html:lang(en) #pSeries .sh h2{font-size:19px}
 html:lang(zh-Hans) body{font-family:"Noto Sans SC","Noto Sans TC",system-ui,sans-serif}
-#soon .soon-c,#shLoad b{text-align:center}
+#shLoad b{text-align:center}
 #shLoad{padding:0 24px;box-sizing:border-box;text-align:center}
 @media (max-height:599.98px) and (min-width:480px) and (orientation:landscape),(min-width:820px) and (orientation:landscape){html:not(.tab-col) #pHome.on.nmcard:not(.blank)>#hmStick{--sw:max(150px,min(100dvh - 200px,56vw - 60px,420px))}}
 /* r102：頁首固定在頂端（半透明＋模糊），點 logo 平滑捲回頂端 */
@@ -1862,12 +1858,6 @@ html.pop .up-pill .up-x{border:2px solid #111;color:#111;box-shadow:none}
 </head>
 <body>
 <script>/* 潮玩風試看版：網址在 /try/ 底下時套用 */(function(){try{if(!/[?&]pop=0/.test(location.search))document.documentElement.classList.add('pop')}catch(e){}})();</script>
-<script>/* 網頁版尚未開放：github.io／foxloopapps.com 主網址只顯示「即將推出」，分享連結照常可看；網址加 ?dev=1 解鎖自己用（?dev=0 取消） */
-(function(){try{var q=new URLSearchParams(location.search),d=q.get('dev');if(d==='1')localStorage.setItem('cv.dev','1');if(d==='0')localStorage.removeItem('cv.dev');
-  if(d!==null){q.delete('dev');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
-  if(/(\.github\.io|foxloopapps\.com)$/.test(location.hostname)&&!/[#&](share|access_token|error)=/.test(location.hash)&&localStorage.getItem('cv.dev')!=='1')document.documentElement.classList.add('prelaunch')}catch(e){}})();</script>
-<div id="soon"><div class="soon-c"><img alt="" src="icons/icon-192.png"><h1>收尬意</h1><b class="soon-en">ShouGaYi</b><p id="soonT">即將推出</p><small id="soonS">你的 3D 收藏圖鑑</small></div></div>
-<script>(function(){if(!document.documentElement.classList.contains('prelaunch'))return;var l=(localStorage.getItem('cv.lang')||navigator.language||'').toLowerCase(),T=/^zh-(cn|sg|hans)/.test(l)?['即将推出','你的 3D 收藏图鉴']:/^zh/.test(l)?null:['Coming soon','Your 3D Collection Showcase'];if(T){document.getElementById('soonT').textContent=T[0];document.getElementById('soonS').textContent=T[1]}})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#00c2ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs></svg>
 <div id="wish" hidden aria-live="polite"><div class="w-bg"></div>
 <i class="w-f f1"><svg viewBox="0 0 40 40"><path d="M20 2c1.8 9.6 6.4 14.2 16 16-9.6 1.8-14.2 6.4-16 16-1.8-9.6-6.4-14.2-16-16C13.6 16.2 18.2 11.6 20 2z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f2"><svg viewBox="0 0 40 40"><path d="M20 35S4 25 4 14.5A8.5 8.5 0 0 1 20 10a8.5 8.5 0 0 1 16 4.5C36 25 20 35 20 35z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f3"><svg viewBox="0 0 40 40"><path d="M20 2c1.8 9.6 6.4 14.2 16 16-9.6 1.8-14.2 6.4-16 16-1.8-9.6-6.4-14.2-16-16C13.6 16.2 18.2 11.6 20 2z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f4"><svg viewBox="0 0 40 40"><path d="M20 2c1.8 9.6 6.4 14.2 16 16-9.6 1.8-14.2 6.4-16 16-1.8-9.6-6.4-14.2-16-16C13.6 16.2 18.2 11.6 20 2z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f5"><svg viewBox="0 0 40 40"><path d="M20 35S4 25 4 14.5A8.5 8.5 0 0 1 20 10a8.5 8.5 0 0 1 16 4.5C36 25 20 35 20 35z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f6"><svg viewBox="0 0 40 40"><path d="M20 2c1.8 9.6 6.4 14.2 16 16-9.6 1.8-14.2 6.4-16 16-1.8-9.6-6.4-14.2-16-16C13.6 16.2 18.2 11.6 20 2z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i>
@@ -4399,8 +4389,8 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r123';$('#appVer').textContent='v'+APP_VER;
-(async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
+const APP_VER='2026.12.13-r124';$('#appVer').textContent='v'+APP_VER;
+(async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
   const shId=shareId();
