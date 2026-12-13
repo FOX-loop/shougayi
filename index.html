@@ -2942,7 +2942,9 @@ function pxFlat(o,T,l){
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(vi>65535?new THREE.Uint32BufferAttribute(ind,1):new THREE.Uint16BufferAttribute(ind,1));geo.computeVertexNormals();
   const mat=new THREE.MeshBasicMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,toneMapped:false});return {geo,mat,pxo:[c.x-V/2+(W/2+cx0)*PS,c.y+V/2-(H/2+cy0)*PS,c.z]}}
 // 3D 像素：表面依面積取樣（含貼圖顏色）→ 格子平均色 → 只產生朝外的面
-function pxVox(o,l){const box=new THREE.Box3().setFromObject(o),sz=box.getSize(new THREE.Vector3()),N=PX_VOX[l-1],cell=Math.max(sz.x,sz.y,sz.z)/N||1;
+// 「保色」材質（照片底色壓暗＋自發光補回）轉積木時：不乘壓暗底色，改乘這個係數，打光後亮度接近原本
+const PX_KEEP=.42;let pxKeepHit=false;
+function pxVox(o,l){pxKeepHit=false;const box=new THREE.Box3().setFromObject(o),sz=box.getSize(new THREE.Vector3()),N=PX_VOX[l-1],cell=Math.max(sz.x,sz.y,sz.z)/N||1;
   const cnt=[Math.ceil(sz.x/cell)+1,Math.ceil(sz.y/cell)+1,Math.ceil(sz.z/cell)+1],acc=new Map(),A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),P=new THREE.Vector3(),uv=new THREE.Vector2(),E1=new THREE.Vector3(),E2=new THREE.Vector3();
   const meshes=[];o.traverseVisible(m=>{if(m.isMesh&&m.geometry?.attributes?.position)meshes.push(m)});let area=0;const tris=[];
   for(const m of meshes){const ge=m.geometry,pos=ge.attributes.position,idx=ge.index,n=idx?idx.count:pos.count,mats=[].concat(m.material),groups=Array.isArray(m.material)&&ge.groups.length?ge.groups:[{start:0,count:n,materialIndex:0}];
@@ -2955,7 +2957,7 @@ function pxVox(o,l){const box=new THREE.Box3().setFromObject(o),sz=box.getSize(n
     if(mt.map&&ge.attributes.uv){const td=pxTex(mt.map);if(td){const U=ge.attributes.uv;uv.set(U.getX(a)*u+U.getX(b)*v+U.getX(c)*w,U.getY(a)*u+U.getY(b)*v+U.getY(c)*w).applyMatrix3(td.m);let x=uv.x-Math.floor(uv.x),y=uv.y-Math.floor(uv.y);if(td.f)y=1-y;const k=(Math.min(td.h-1,Math.floor(y*td.h))*td.w+Math.min(td.w-1,Math.floor(x*td.w)))*4;r=pxLin[td.d[k]];gg=pxLin[td.d[k+1]];bb=pxLin[td.d[k+2]];al=td.d[k+3]/255}}
     if(al<.45)return null;
     if(mt.vertexColors&&ge.attributes.color){const K=ge.attributes.color;r*=K.getX(a)*u+K.getX(b)*v+K.getX(c)*w;gg*=K.getY(a)*u+K.getY(b)*v+K.getY(c)*w;bb*=K.getZ(a)*u+K.getZ(b)*v+K.getZ(c)*w}
-    if(mt.color&&!(mt.emissiveMap&&mt.emissiveMap===mt.map)){r*=mt.color.r;gg*=mt.color.g;bb*=mt.color.b}return [r,gg,bb]};
+    if(mt.emissiveMap&&mt.emissiveMap===mt.map){pxKeepHit=true;const k=PX_KEEP;r*=k;gg*=k;bb*=k}else if(mt.color){r*=mt.color.r;gg*=mt.color.g;bb*=mt.color.b}return [r,gg,bb]};
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   for(let t=0;t<tris.length;t+=6){const m=tris[t],mt=tris[t+1],a=tris[t+2],b=tris[t+3],c=tris[t+4],e=tris[t+5]*dens;let k=Math.floor(e)+(rnd()<e%1?1:0);if(!k)continue;const pos=m.geometry.attributes.position;
     A.fromBufferAttribute(pos,a).applyMatrix4(m.matrixWorld);B.fromBufferAttribute(pos,b).applyMatrix4(m.matrixWorld);C.fromBufferAttribute(pos,c).applyMatrix4(m.matrixWorld);
@@ -2972,7 +2974,7 @@ function pxVox(o,l){const box=new THREE.Box3().setFromObject(o),sz=box.getSize(n
     for(const f of F){const nx=ix+f.n[0],ny=iy+f.n[1],nz=iz+f.n[2];if(nx>=0&&ny>=0&&nz>=0&&nx<X&&ny<Y&&nz<cnt[2]&&acc.has((nz*Y+ny)*X+nx))continue;
       for(const p of f.q){pos.push(box.min.x+(ix+p[0])*cell,box.min.y+(iy+p[1])*cell,box.min.z+(iz+p[2])*cell);nor.push(...f.n);colr.push(r,g,b)}ind.push(vi,vi+1,vi+2,vi,vi+2,vi+3);vi+=4}}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colr,3));geo.setIndex(vi>65535?new THREE.Uint32BufferAttribute(ind,1):new THREE.Uint16BufferAttribute(ind,1));
-  return {geo,mat:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,envMapIntensity:.8})}}
+  const kp=pxKeepHit;pxKeepHit=false;return {geo,mat:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,envMapIntensity:kp?.35:.8,toneMapped:!kp})}}
 // 新增／編輯：預覽顯示所選風格，原始物件留著給擺正與存檔用
 let pvSrc=null,pvPK='',pxSt={m:0,l:3},pxCh=false;
 function pvShow(o){const old=pvSrc;pvSrc=o;if(o)o.traverse(n=>n.userData.keep=true);let d=o;pvPK='';
@@ -4736,7 +4738,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r150';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r151';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
