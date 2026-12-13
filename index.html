@@ -2955,7 +2955,7 @@ function pxVox(o,l){const box=new THREE.Box3().setFromObject(o),sz=box.getSize(n
     if(mt.map&&ge.attributes.uv){const td=pxTex(mt.map);if(td){const U=ge.attributes.uv;uv.set(U.getX(a)*u+U.getX(b)*v+U.getX(c)*w,U.getY(a)*u+U.getY(b)*v+U.getY(c)*w).applyMatrix3(td.m);let x=uv.x-Math.floor(uv.x),y=uv.y-Math.floor(uv.y);if(td.f)y=1-y;const k=(Math.min(td.h-1,Math.floor(y*td.h))*td.w+Math.min(td.w-1,Math.floor(x*td.w)))*4;r=pxLin[td.d[k]];gg=pxLin[td.d[k+1]];bb=pxLin[td.d[k+2]];al=td.d[k+3]/255}}
     if(al<.45)return null;
     if(mt.vertexColors&&ge.attributes.color){const K=ge.attributes.color;r*=K.getX(a)*u+K.getX(b)*v+K.getX(c)*w;gg*=K.getY(a)*u+K.getY(b)*v+K.getY(c)*w;bb*=K.getZ(a)*u+K.getZ(b)*v+K.getZ(c)*w}
-    if(mt.color){r*=mt.color.r;gg*=mt.color.g;bb*=mt.color.b}return [r,gg,bb]};
+    if(mt.color&&!(mt.emissiveMap&&mt.emissiveMap===mt.map)){r*=mt.color.r;gg*=mt.color.g;bb*=mt.color.b}return [r,gg,bb]};
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   for(let t=0;t<tris.length;t+=6){const m=tris[t],mt=tris[t+1],a=tris[t+2],b=tris[t+3],c=tris[t+4],e=tris[t+5]*dens;let k=Math.floor(e)+(rnd()<e%1?1:0);if(!k)continue;const pos=m.geometry.attributes.position;
     A.fromBufferAttribute(pos,a).applyMatrix4(m.matrixWorld);B.fromBufferAttribute(pos,b).applyMatrix4(m.matrixWorld);C.fromBufferAttribute(pos,c).applyMatrix4(m.matrixWorld);
@@ -4736,7 +4736,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r149';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r150';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
