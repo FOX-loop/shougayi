@@ -813,7 +813,9 @@ html.pop .pv-rig{background:#fff!important;color:#111!important;border:2.5px sol
 #dRig .rg-pts{display:flex;gap:6px;padding:0 4px}#dRig .rg-pts i{position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;border:2px solid #111;background:#fff}
 #dRig .rg-pts [data-k=h] i{background:#d8ff3d}#dRig .rg-pts [data-k=r] i{background:#ff6b2c}#dRig .rg-pts [data-k=l] i{background:#ff7ad9}#dRig .rg-pts [data-k=fr] i{background:#2f6bff}#dRig .rg-pts [data-k=fl] i{background:#9b7bff}#dRig .rg-pts{width:100%;justify-content:center;order:-1;margin-bottom:4px}
 #dRig .rg-pts .dot.on{background:#111!important;color:#fff!important}#dRig .rg-pts .dot.set:not(.on) i{box-shadow:0 0 0 2px #fff}
-#dRig #rgPlay.on,#dRig .rg-ok{background:#d8ff3d!important;color:#111}#dRig #rgPlay:disabled{opacity:.35}#arUi #fxPet:not([hidden]){display:grid}#fxPet.on{background:#d8ff3d!important;color:#111}
+#dRig #rgPlay.on,#dRig .rg-ok{background:#d8ff3d!important;color:#111}#dRig #rgPlay:disabled{opacity:.35}#arUi #fxPet:not([hidden]){display:grid}
+/* r134：小寵物鈕放到 AR 上方自動旋轉鈕旁邊，像素風格出現滑桿時下方工具列才不會把它擠出畫面 */
+#arUi #fxPet{position:fixed!important;top:calc(env(safe-area-inset-top) + 14px);left:78px;z-index:6}#fxPet.on{background:#d8ff3d!important;color:#111}
 .px-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.px-row[hidden]{display:none}
 .px-row>span{font-size:13px;font-weight:700;color:var(--mute);min-width:64px}
 .px-row .seg{display:flex;gap:2px;margin:0;padding:3px;border-radius:99px;background:#f1f5fb}
@@ -4551,7 +4553,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r133';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r134';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
