@@ -3868,8 +3868,14 @@ function rigOK(){const o=pvSrc;if(!o||o.userData.gs||pv?.flat)return false;if((p
 function rigUI(){const b=$('#bRig');if(!b)return;b.hidden=!rigOK();b.classList.toggle('on',!!dRig)}
 const RGC={h:'#d8ff3d',r:'#ff6b2c',l:'#ff7ad9',fr:'#2f6bff',fl:'#9b7bff',rj:'#ff6b2c',lj:'#ff7ad9'},RGK=['h','r','l','fr','fl','rj','lj'];
 function rgDot(k){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.beginPath();x.arc(32,32,24,0,7);x.fillStyle=k.endsWith('j')?'#fff':RGC[k];x.fill();if(k.endsWith('j')){x.lineWidth=12;x.strokeStyle=RGC[k];x.beginPath();x.arc(32,32,17,0,7);x.stroke()}x.lineWidth=7;x.strokeStyle='#111';x.stroke();x.beginPath();x.arc(32,32,6,0,7);x.fillStyle='#111';x.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
-function rgMarks(){const g=rv?.obj;if(!g)return;if(RG.mk){g.remove(RG.mk);RG.mk.traverse(m=>{m.material?.map?.dispose();m.material?.dispose()})}const G=new THREE.Group();RG.mk=G;g.add(G);g.updateMatrixWorld(true);
+function rgMarks(){const g=rv?.obj;if(!g)return;if(RG.mk){g.remove(RG.mk);RG.mk.traverse(m=>{if(m.isMesh)m.geometry?.dispose();m.material?.map?.dispose();m.material?.dispose()})}const G=new THREE.Group();RG.mk=G;g.add(G);g.updateMatrixWorld(true);
   for(const k of RGK){const p=RG.pts[k];if(!p)continue;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:rgDot(k),depthTest:false,transparent:true}));s.renderOrder=20;s.position.copy(g.worldToLocal(RG.o.localToWorld(new THREE.Vector3(p[0],p[1],p[2]))));s.scale.setScalar(.075/g.scale.x);G.add(s)}
+  // 骨架線：照實際產生的骨頭畫出連線（中心→頭、中心→肩→手、中心→腳）
+  if(Object.keys(RG.pts).length){const B=rigLimbs(RG.o,{...RG.pts,q:RG.q?1:0,k:RG.kr});if(B){const hold=new THREE.Group();hold.matrixAutoUpdate=false;hold.matrix.copy(g.matrixWorld.clone().invert().multiply(RG.o.matrixWorld));G.add(hold);
+    const C=B.C,V=a=>new THREE.Vector3(a[0],a[1],a[2]),segs=[],rr=B.sz*.006,mt=new THREE.MeshBasicMaterial({color:0x111111,depthTest:false,depthWrite:false,transparent:true,opacity:.85}),jm=new THREE.MeshBasicMaterial({color:0xffffff,depthTest:false,depthWrite:false,transparent:true});
+    if(B.head)segs.push([C,B.head.N],[B.head.N,B.head.H]);for(const a of B.arms)segs.push([C,a.S],[a.S,a.P]);for(const f of [RG.pts.fr,RG.pts.fl])if(f)segs.push([C,V(f)]);
+    for(const [a,b] of segs){const d=b.clone().sub(a),L=d.length();if(L<1e-6)continue;const m=new THREE.Mesh(new THREE.CylinderGeometry(rr,rr,L,6),mt);m.renderOrder=16;m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());hold.add(m)}
+    const jn=[C,...(B.head?[B.head.N]:[]),...B.arms.map(a=>a.S)];for(const p of jn){const m=new THREE.Mesh(new THREE.SphereGeometry(rr*1.6,12,8),jm);m.renderOrder=18;m.position.copy(p);hold.add(m);const o=new THREE.Mesh(new THREE.SphereGeometry(rr*2.8,12,8),mt);o.renderOrder=17;o.position.copy(p);hold.add(o)}}}
   // 影響範圍：選中的頭／手臂畫半透明膠囊（模型座標）
   const kk=RG.k?.replace('j',''),LB=['h','r','l'].includes(kk)&&RG.pts[kk]?rigLimbs(RG.o,{...RG.pts,q:RG.q?1:0,k:RG.kr}):null;
   if(LB){const sg=kk==='h'?LB.head&&{S:LB.head.N,P:LB.head.H,rad:LB.head.rad}:LB.arms.find(a=>a.k===kk);
@@ -4724,7 +4730,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r146';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r147';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
