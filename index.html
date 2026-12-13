@@ -2618,7 +2618,7 @@ function chamfer(inside,W,H,t){const N=W*H,d=new Float32Array(N),s2=Math.SQRT2;f
   for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const i=y*W+x;let v=d[i];if(!v)continue;if(x<W-1)v=Math.min(v,d[i+1]+1);if(y<H-1){v=Math.min(v,d[i+W]+1);if(x<W-1)v=Math.min(v,d[i+W+1]+s2);if(x>0)v=Math.min(v,d[i+W-1]+s2)}d[i]=v}
   return d}
 // 貼圖：去掉半透明毛邊，把邊緣顏色往外延伸（側邊拉伸時才不會出現白邊）
-function bleedCv(src,max=1024,er=8){const k=Math.min(1,max/Math.max(src.width,src.height)),W=Math.max(2,Math.round(src.width*k)),H=Math.max(2,Math.round(src.height*k));
+function bleedCv(src,max=1024,er=8,soft=false){const k=Math.min(1,max/Math.max(src.width,src.height)),W=Math.max(2,Math.round(src.width*k)),H=Math.max(2,Math.round(src.height*k));
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,W,H);
   const id=x.getImageData(0,0,W,H),d=id.data,ok=new Uint8Array(W*H);let am=0;for(let i=0;i<W*H;i++)am=Math.max(am,d[i*4+3]);
   // 只取確定是物體的像素（去背工具的透明度可能整片都不到 255），再往內縮一點避開毛邊
@@ -2629,7 +2629,18 @@ function bleedCv(src,max=1024,er=8){const k=Math.min(1,max/Math.max(src.width,sr
   for(let i=0;i<W*H;i++){d[i*4+3]=O[i]?255:0}
   x.putImageData(id,0,0);const core=document.createElement('canvas');core.width=W;core.height=H;core.getContext('2d').drawImage(c,0,0);
   x.globalCompositeOperation='destination-over';for(let s=1;s<=48;s=Math.ceil(s*1.5))for(let a=0;a<8;a++){const t=a*Math.PI/4;x.drawImage(core,Math.round(Math.cos(t)*s),Math.round(Math.sin(t)*s))}
-  n=n||1;x.fillStyle=`rgb(${r/n|0},${g/n|0},${b/n|0})`;x.fillRect(0,0,W,H);return c}
+  n=n||1;x.fillStyle=`rgb(${r/n|0},${g/n|0},${b/n|0})`;x.fillRect(0,0,W,H);
+  if(!soft)return c;
+  // 側邊會把輪廓附近的貼圖拉長：輪廓內一圈改用柔化過的顏色，避免毛絨紋路被拉成條紋
+  const sm=document.createElement('canvas');sm.width=Math.max(2,Math.round(W/28));sm.height=Math.max(2,Math.round(H/28));const sx=sm.getContext('2d');sx.imageSmoothingQuality='high';sx.drawImage(c,0,0,sm.width,sm.height);
+  const out=document.createElement('canvas');out.width=W;out.height=H;const ox=out.getContext('2d');ox.imageSmoothingQuality='high';ox.drawImage(sm,0,0,W,H);
+  const band=Math.max(2,Math.round(Math.max(W,H)*.045)),O2=keep(er+band).o,sh=document.createElement('canvas');sh.width=W;sh.height=H;const shx=sh.getContext('2d');shx.drawImage(c,0,0);
+  const sd=shx.getImageData(0,0,W,H);for(let i=0;i<W*H;i++)sd.data[i*4+3]=O2[i]?255:0;shx.putImageData(sd,0,0);
+  const fe=document.createElement('canvas');fe.width=W;fe.height=H;const fx=fe.getContext('2d');
+  // 銳利區塊邊緣淡出（縮小再放大的 alpha 當羽化）
+  const am2=document.createElement('canvas');am2.width=Math.max(2,Math.round(W/10));am2.height=Math.max(2,Math.round(H/10));am2.getContext('2d').drawImage(sh,0,0,am2.width,am2.height);
+  fx.drawImage(am2,0,0,W,H);fx.globalCompositeOperation='source-in';fx.drawImage(sh,0,0);fx.globalCompositeOperation='source-over';
+  ox.drawImage(fe,0,0);return out}
 function puffy(F,Bf,w,h,amt){
   const R=256,Rw=Math.max(8,Math.round(R*w)),Rh=Math.max(8,Math.round(R*h)),N=Rw*Rh;
   const mc=document.createElement('canvas');mc.width=Rw;mc.height=Rh;const mx=mc.getContext('2d',{willReadFrequently:true});mx.drawImage(F,0,0,Rw,Rh);
@@ -2655,7 +2666,7 @@ function puffy(F,Bf,w,h,amt){
   const geo=(sg,idx)=>{const P=pos.slice();if(sg<0)for(let i=2;i<P.length;i+=3)P[i]=-P[i];const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('uv',new THREE.BufferAttribute(uv.slice(),2));g.setIndex(idx);g.computeVertexNormals();return g};
   const tex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
   const mat=t=>new THREE.MeshStandardMaterial({map:t,color:0x4a4a4a,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.8,roughness:.95,metalness:0,envMapIntensity:.4,toneMapped:false});
-  const grp=new THREE.Group();grp.add(new THREE.Mesh(geo(1,iF),mat(tex(bleedCv(F)))),new THREE.Mesh(geo(-1,iB),mat(tex(bleedCv(Bf)))));
+  const grp=new THREE.Group();grp.add(new THREE.Mesh(geo(1,iF),mat(tex(bleedCv(F,1024,8,true)))),new THREE.Mesh(geo(-1,iB),mat(tex(bleedCv(Bf,1024,8,true)))));
   grp.userData.cut=true;grp.userData.two=true;grp.userData.puffy=true;return grp}
 function twoSided(fi,bi,adj){const F=cropAlpha(fi),B0=cropAlpha(bi),a=F.width/F.height,w=a>=1?1:a,h=a>=1?1/a:1,T=thick(adj)/100;
   if(adj?.m===1){const Bf=document.createElement('canvas');Bf.width=F.width;Bf.height=F.height;drawBack(Bf.getContext('2d'),B0,Bf.width,Bf.height,adj,false);return puffy(F,Bf,w,h,puff(adj))}
@@ -4697,7 +4708,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r142';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r143';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
