@@ -1,5 +1,6 @@
 /* 收尬意 ShouGaYi 個人分享連結預覽（Cloudflare Worker）
  * GET /s/<分享ID>         → 輸出含專屬 og 標題／縮圖的頁面，再轉到 App 的 #share=<ID>
+ * 分享資料讀 Drive 檔案的 properties（公開欄位；appProperties 用 API 金鑰讀不到）
  * GET /s/<分享ID>/og.jpg  → 轉送分享封面圖（存在分享者自己的 Google 雲端硬碟）
  * 需要的設定：
  *   API_KEY（Secret）：Google API 金鑰（就是 cloud.json 裡的 apiKey）
@@ -14,12 +15,12 @@ const T = {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 async function meta(id, env, app) {
-  const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?fields=appProperties,trashed&key=${encodeURIComponent(env.API_KEY)}`, {
+  const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?fields=properties,appProperties,trashed&key=${encodeURIComponent(env.API_KEY)}`, {
     headers: { Referer: app }, cf: { cacheTtl: 300, cacheEverything: true },
   });
   if (!r.ok) return null;
   const j = await r.json();
-  return j.trashed ? null : j.appProperties || {};
+  return j.trashed ? null : { ...(j.appProperties || {}), ...(j.properties || {}) };
 }
 
 function page({ title, desc, img, url, go, lang }) {
