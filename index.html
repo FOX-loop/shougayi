@@ -383,6 +383,9 @@ dialog.ori{display:none;flex-direction:column;background:#f5f1ea}dialog.ori[open
 .o-ur{position:absolute;left:14px;bottom:12px;display:flex;gap:8px;z-index:2}
 .o-ur button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(11,18,32,.1)}
 .o-ur button:disabled{opacity:.35}.o-ur svg{width:20px;height:20px}
+.o-eye{position:absolute;right:14px;bottom:12px;z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(11,18,32,.1)}.o-eye svg{width:24px;height:24px}.o-eye.on{background:#ff6b2c;color:#fff}
+.o-chip{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:2;padding:6px 14px;border-radius:999px;background:#111;color:#fff;font:800 18px "Space Grotesk",sans-serif;display:flex;align-items:center;gap:8px;pointer-events:none}.o-chip[hidden]{display:none}.o-chip i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px "Space Grotesk",sans-serif;font-style:normal;color:#fff}
+.o-val .o-q{align-self:center;width:52px;height:44px;border-radius:14px;background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:1px;margin:0 8px}.o-q svg{width:16px;height:16px}.o-q b{font:800 13px "Space Grotesk",sans-serif}.o-q:active{transform:scale(.92)}.o-q[hidden]{display:none}
 .o-sheet{background:#fff;border-radius:28px 28px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px;box-shadow:0 -10px 30px rgba(11,18,32,.06)}
 .o-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
 .o-top button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
@@ -1647,6 +1650,9 @@ html.pop .pk-l button{background:#fff;border:2px solid #d9dbd2;box-shadow:none}
 html.pop .pk-l button.on{border-color:#111;box-shadow:3px 3px 0 #111}
 html.pop .o-tabs button{background:#fff;border:2px solid #111;color:#111}
 html.pop .o-tabs button.on{background:#111;color:#d8ff3d;box-shadow:3px 3px 0 #ff6b2c}
+html.pop .o-val .o-q{background:#fff;border:2px solid #111;color:#111;box-shadow:2px 2px 0 #111}
+html.pop .o-eye{border:2px solid #111;box-shadow:3px 3px 0 #111;color:#111}html.pop .o-eye.on{background:#ff6b2c;color:#111}
+html.pop .o-ur button{border:2px solid #111;box-shadow:2px 2px 0 #111;color:#111}
 html.pop #dGrp .gd-o{background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111}
 html.pop #dGrp .gd-o.del{border-color:#e5484d;box-shadow:3px 3px 0 #e5484d;background:#fff}
 /* 吉祥物選擇 */
@@ -2056,11 +2062,11 @@ html.pop .up-pill .up-x{border:2px solid #111;color:#111;box-shadow:none}
   </div>
 </dialog>
 <dialog id="dOri" class="full ori">
-  <div class="ov" id="oriView"><div class="o-ur"><button type="button" id="oUndo" aria-label="復原"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button><button type="button" id="oRedo" aria-label="重做"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button></div></div>
+  <div class="ov" id="oriView"><div class="o-ur"><button type="button" id="oUndo" aria-label="復原"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button><button type="button" id="oRedo" aria-label="重做"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button></div><div class="o-chip" id="oChip" hidden></div><button type="button" class="o-eye" id="oFront" aria-label="看正面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   <div class="o-sheet">
     <div class="o-top"><button type="button" id="oCancel" aria-label="取消"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" id="oReset" aria-label="重設"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></button><button type="button" id="oDone" class="ok" aria-label="完成"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
     <div class="o-tabs" id="oTabs"><button type="button" data-t="x" class="on"><i class="ax x">X</i></button><button type="button" data-t="y"><i class="ax y">Y</i></button><button type="button" data-t="z"><i class="ax z">Z</i></button><button type="button" data-t="s" aria-label="大小"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5"/><path d="M4 4l6 6M20 20l-6-6"/></svg></button></div>
-    <div class="o-val"><input type="number" id="oNum" inputmode="numeric" step="1"><span id="oUnit">°</span></div>
+    <div class="o-val"><button type="button" class="o-q" id="oQm" aria-label="-90°"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><b>90</b></button><input type="number" id="oNum" inputmode="numeric" step="1"><span id="oUnit">°</span><button type="button" class="o-q" id="oQp" aria-label="+90°"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg><b>90</b></button></div>
     <input type="range" id="oRange" min="-180" max="180" step="1" value="0">
   </div>
 </dialog>
@@ -2249,7 +2255,7 @@ class Viewer{
     const box=o.userData.gs?o.getBoundingBox(true).clone().applyMatrix4(o.matrixWorld):new THREE.Box3().setFromObject(o),s=new THREE.Vector3();box.getSize(s);const c=box.getCenter(new THREE.Vector3());
     o.position.sub(c);g.scale.setScalar(this.fill*(o.userData.sz||1)/Math.max(s.x,s.y,s.z,1e-6));g.position.set(0,0,0);
     // 展示櫃：物件底部貼齊底座上緣
-    if(this.base!=null&&!o.userData.gs){g.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(g);if(isFinite(b2.min.y))g.position.y=this.base-b2.min.y}}
+    if(this.base!=null&&!o.userData.gs){g.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(g,true);if(isFinite(b2.min.y))g.position.y=this.base-b2.min.y}}
   // 擺正用參考線：地面格線＋中心十字（不會出現在縮圖裡）
   guide(){const g=new THREE.GridHelper(1.6,8,0x9fb4d8,0xd6e0f0);g.position.y=-.55;g.material.transparent=true;g.material.opacity=.7;
     const ax=new THREE.Group();const l=(a,b,c)=>new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:.55}));
@@ -3549,7 +3555,7 @@ function openItem(it,opt){if(it?.ex)return;
   itOpt=opt||{};editI=it||null;pend=null;backPend=undefined;adjPend=undefined;relPend=undefined;backUI(false);$('#fItem').reset();$('#iMsg').textContent='';
   $('#iFileT').textContent=it?.file?(it.fname||t('更換檔案')):t('選擇檔案');$('#iFileT').classList.toggle('on',!!it?.file);$('#dItemT').textContent=it?t('編輯收藏'):t('新增收藏');$('#bDel').hidden=!it;$('#bDel').textContent=t('刪除');delete $('#bDel').dataset.armed;$('#iName').value=it?.name||'';$('#iNote').value=it?.note||'';$('#iDate').value=it&&!it.want?it.date||'':today();
   seriesOpts(it?.seriesId||cur.s);
-  $('#dItem').showModal();document.activeElement?.blur?.();dirty.set($('#dItem'),false);if(!pv){pv=new Viewer($('#pv'),{keep:true,still:true});pv.edit=true;pv.guide()}pv.size();
+  $('#dItem').showModal();document.activeElement?.blur?.();dirty.set($('#dItem'),false);if(!pv){pv=new Viewer($('#pv'),{keep:true,still:true});pv.edit=true;pv.guide()}if(!pv.live&&!pv.flat){pv.live=true;pv.loop()}pv.size();
   pvShow(null);$('#pvMsg').textContent='';relUI();matUI(!!it?.file);
   dRot=(it?.rot||[0,0,0]).map(wrap);dSz=it?.sz||1;pxSt=it?.px?{m:it.px.m,l:it.px.l||3}:{m:0,l:3};pxCh=false;oriUI();oriCh=false;
   $('#iPrice').value=it?.price??'';$('#iPlace').value=it?.place||'';$('#iDup').value=it?.dup||'';setState(it?.want?'want':'own');$('#iMore').open=!!(it&&((it.price!=null&&it.price!=='')||it.place||it.dup||it.note));
@@ -3624,6 +3630,19 @@ function edInit(){if(ed)return;ed=new Viewer($('#oriView'),{still:true,fill:1.05
     const hit=new THREE.Mesh(new THREE.TorusGeometry(R,.08,6,64),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.userData.ax=a;
     const r=new THREE.Group();r.add(m,hit);if(a==='x')r.rotation.y=Math.PI/2;if(a==='y')r.rotation.x=Math.PI/2;m.renderOrder=5;g.add(r);ed.rings[a]={m,hit}}
   ed.gz=g;ed.scene.add(g);ed.box=new THREE.Box3Helper(new THREE.Box3(),0xb8c6dc);ed.scene.add(ed.box);
+  // 展台地面（萊姆綠圓台＋陰影）、正面箭頭、外框正面上色：一眼看出哪裡是地面、哪邊是正面（正面＝展台與縮圖看到的方向 +Z）
+  {const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+   x.fillStyle='rgba(216,255,61,.55)';x.beginPath();x.arc(128,128,124,0,7);x.fill();
+   const sh=x.createRadialGradient(128,128,0,128,128,90);sh.addColorStop(0,'rgba(17,17,17,.38)');sh.addColorStop(1,'rgba(17,17,17,0)');x.fillStyle=sh;x.beginPath();x.arc(128,128,90,0,7);x.fill();
+   x.lineWidth=5;x.strokeStyle='#111';x.beginPath();x.arc(128,128,122,0,7);x.stroke();
+   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+   const fl=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));fl.rotation.x=-Math.PI/2;fl.renderOrder=-1;
+   const sp=new THREE.Shape();sp.moveTo(-.09,0);sp.lineTo(.09,0);sp.lineTo(.09,.13);sp.lineTo(.2,.13);sp.lineTo(0,.32);sp.lineTo(-.2,.13);sp.lineTo(-.09,.13);sp.closePath();
+   const ag=new THREE.ShapeGeometry(sp),ar=new THREE.Group(),am=new THREE.Mesh(ag,new THREE.MeshBasicMaterial({color:0xff6b2c,toneMapped:false,side:THREE.DoubleSide,depthWrite:false}));
+   const ao=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(sp.getPoints().map(p=>new THREE.Vector3(p.x,p.y,0))),new THREE.LineBasicMaterial({color:0x111111}));ar.add(am,ao);ar.rotation.x=-Math.PI/2;
+   const ff=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xff6b2c,transparent:true,opacity:.1,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));
+   const fe=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-.5,-.5,0),new THREE.Vector3(.5,-.5,0),new THREE.Vector3(.5,.5,0),new THREE.Vector3(-.5,.5,0)]),new THREE.LineBasicMaterial({color:0xff6b2c}));
+   const fr=new THREE.Group();fr.add(ff,fe);ed.stage={fl,ar,fr};ed.scene.add(fl,ar,fr)}
   const el=ed.r.domElement,rc=new THREE.Raycaster(),v=new THREE.Vector2();let drag=null;
   const ndc=e=>{const b=el.getBoundingClientRect();v.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);rc.setFromCamera(v,ed.cam)};
   const ang=a=>{const n=new THREE.Vector3(a==='x'?1:0,a==='y'?1:0,a==='z'?1:0),p=new THREE.Vector3();if(!rc.ray.intersectPlane(new THREE.Plane(n,0),p))return null;
@@ -3632,13 +3651,22 @@ function edInit(){if(ed)return;ed=new Viewer($('#oriView'),{still:true,fill:1.05
     const dev=x=>{const q=x.point,k='xyz'.indexOf(x.object.userData.ax),c=q.getComponent(k);return Math.abs(Math.sqrt(Math.max(0,q.lengthSq()-c*c))-R)+Math.abs(c)};const h=hs.reduce((m,x)=>dev(x)<dev(m)?x:m);
     const a=h.object.userData.ax,s0=ang(a);if(s0==null)return;e.stopImmediatePropagation();ed.ctl.enabled=false;el.setPointerCapture?.(e.pointerId);drag={a,last:s0,acc:0};oSetTab(a)},true);
   el.addEventListener('pointermove',e=>{if(!drag)return;ndc(e);const s1=ang(drag.a);if(s1==null)return;let d=s1-drag.last;d=Math.atan2(Math.sin(d),Math.cos(d));drag.last=s1;
-    const k='xyz'.indexOf(drag.a);drag.acc+=d*180/Math.PI;const st=Math.trunc(drag.acc);if(st){drag.acc-=st;dRot[k]=wrap(dRot[k]+st);oApply()}});
-  const up=()=>{if(!drag)return;drag=null;ed.ctl.enabled=true;oPush()};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+    const k='xyz'.indexOf(drag.a);drag.acc+=d*180/Math.PI;const st=Math.trunc(drag.acc);if(st){drag.acc-=st;dRot[k]=wrap(dRot[k]+st);oApply()}oChip(drag.a)});
+  const up=()=>{if(!drag)return;drag=null;ed.ctl.enabled=true;oPush();oChip()};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
-function oBox(){const g=ed.obj;if(!g){ed.box.visible=false;return}const o=g.children[0];g.updateMatrixWorld(true);
-  const b=o.userData.gs?o.getBoundingBox(true).clone().applyMatrix4(o.matrixWorld):new THREE.Box3().setFromObject(o);ed.box.box.copy(b);ed.box.visible=true}
+function oBox(){const g=ed.obj,S=ed.stage;if(!g){ed.box.visible=false;S.fl.visible=S.ar.visible=S.fr.visible=false;return}const o=g.children[0];g.updateMatrixWorld(true);
+  const b=o.userData.gs?o.getBoundingBox(true).clone().applyMatrix4(o.matrixWorld):new THREE.Box3().setFromObject(o);ed.box.box.copy(b);ed.box.visible=true;
+  const sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),y=b.min.y-.004,r=Math.max(.5,Math.hypot(sz.x,sz.z)*.62);
+  S.fl.position.set(c.x,y,c.z);S.fl.scale.setScalar(r*2);S.ar.position.set(c.x,y+.002,Math.max(b.max.z+.06,c.z+r*.72));
+  S.fr.position.set(c.x,c.y,b.max.z);S.fr.scale.set(Math.max(sz.x,.01),Math.max(sz.y,.01),1);S.fl.visible=S.ar.visible=S.fr.visible=true}
+// 拖環時在畫面上方顯示目前角度
+function oChip(a){const el=$('#oChip');if(!a){el.hidden=true;return}el.innerHTML=`<i class="ax ${a}">${a.toUpperCase()}</i>${dRot['xyz'.indexOf(a)]}°`;el.hidden=false}
+// 鏡頭切到正面（跟展台/縮圖同一個方向）↔ 回到斜上方
+function oCam(front){const c=ed.cam,t=ed.ctl.target,d=c.position.distanceTo(t),p0=c.position.clone(),p1=front?new THREE.Vector3(0,d*.08,d):new THREE.Vector3(1.7,1.2,3.1).setLength(d),q0=t.clone(),T=performance.now();
+  $('#oFront').classList.toggle('on',front);ed.front=front;
+  const st=()=>{const k=Math.min(1,(performance.now()-T)/380),e=1-Math.pow(1-k,3);c.position.lerpVectors(p0,p1,e);t.lerpVectors(q0,new THREE.Vector3(),e);c.lookAt(t);if(k<1)requestAnimationFrame(st)};st()}
 function oApply(){ed.orient([...dRot],dSz);oBox();oUI()}
-function oUI(){const s=oTab==='s';$('#oRange').min=s?50:-180;$('#oRange').max=s?150:180;
+function oUI(){const s=oTab==='s';$('#oQm').hidden=$('#oQp').hidden=s;$('#oRange').min=s?50:-180;$('#oRange').max=s?150:180;
   const v=s?Math.round(dSz*100):dRot['xyz'.indexOf(oTab)];$('#oRange').value=v;if(document.activeElement!==$('#oNum'))$('#oNum').value=v;$('#oUnit').textContent=s?'%':'°';
   $('#oTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===oTab));
   for(const a of 'xyz')ed.rings[a].m.material.opacity=oTab===a?1:.3;
@@ -3646,20 +3674,23 @@ function oUI(){const s=oTab==='s';$('#oRange').min=s?50:-180;$('#oRange').max=s?
 function oSetTab(t){oTab=t;oUI()}
 function oPush(){const st=JSON.stringify([dRot,dSz]);if(oHist[oPos]===st)return;oHist=oHist.slice(0,oPos+1);oHist.push(st);oPos=oHist.length-1;oUI()}
 function oLoad(i){oPos=i;[dRot,dSz]=JSON.parse(oHist[i]);oApply()}
-function openOri(){if(!pv?.obj)return;edInit();if(pvSrc&&pv.obj.children[0]!==pvSrc){pv.set(pvSrc);pvPK=''}const o=pv.obj.children[0];
+function openOri(){if(!pv?.obj)return;edInit();if(!ed.live&&!ed.flat){ed.live=true;ed.loop()}if(pvSrc&&pv.obj.children[0]!==pvSrc){pv.set(pvSrc);pvPK=''}const o=pv.obj.children[0];
   oSave=JSON.stringify([dRot,dSz]);oHist=[oSave];oPos=0;oTab='x';
-  $('#dOri').showModal();ed.size();pv.obj.remove(o);ed.set(o);{const a=ed.cam.aspect||1,h=Math.tan(15*Math.PI/180),d=1.02/Math.min(h,h*a)+.4;ed.cam.position.set(1.7,1.2,3.1).setLength(d);ed.ctl.maxDistance=Math.max(7,d*1.6)}ed.ctl.target.set(0,0,0);ed.ctl.update();ed.ctl.saveState();oApply()}
+  $('#dOri').showModal();ed.size();pv.obj.remove(o);ed.set(o);{const a=ed.cam.aspect||1,h=Math.tan(15*Math.PI/180),d=1.02/Math.min(h,h*a)+.4;ed.cam.position.set(1.7,1.2,3.1).setLength(d);ed.ctl.maxDistance=Math.max(7,d*1.6)}ed.ctl.target.set(0,0,0);ed.ctl.update();ed.ctl.saveState();ed.front=false;$('#oFront').classList.remove('on');oChip();oApply()}
 function closeOri(keep){if(!ed?.obj){$('#dOri').close();return}const o=ed.obj.children[0];ed.obj.remove(o);ed.scene.remove(ed.obj);ed.obj=null;
   if(!keep)[dRot,dSz]=JSON.parse(oSave);else if(oSave!==JSON.stringify([dRot,dSz])){oriCh=true;dirty.set($('#dItem'),true)}
-  pv.obj.add(o);applyOri();$('#dOri').close()}
+  pv.obj.add(o);applyOri();$('#dOri').close();if(!ed.flat)ed.live=false}
 $('#bOri').onclick=openOri;
 $('#oTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)oSetTab(b.dataset.t)};
 $('#oRange').oninput=e=>{const v=+e.target.value;if(oTab==='s')dSz=v/100;else dRot['xyz'.indexOf(oTab)]=v;oApply()};
 $('#oRange').onchange=()=>oPush();
 $('#oNum').onchange=e=>{let v=parseFloat(e.target.value);if(!isFinite(v)){oUI();return}if(oTab==='s')dSz=Math.min(3,Math.max(.2,v/100));else dRot['xyz'.indexOf(oTab)]=wrap(v);oApply();oPush();e.target.blur()};
-$('#oUndo').onclick=()=>{if(oPos>0)oLoad(oPos-1)};$('#oRedo').onclick=()=>{if(oPos<oHist.length-1)oLoad(oPos+1)};
+$('#oUndo').onclick=()=>{if(oPos>0)oLoad(oPos-1)};
+for(const [id,n] of [['#oQm',-90],['#oQp',90]])$(id).onclick=()=>{if(oTab==='s')return;const k='xyz'.indexOf(oTab);dRot[k]=wrap(dRot[k]+n);oApply();oPush();oChip(oTab);clearTimeout(oChip.t);oChip.t=setTimeout(()=>oChip(),900)};
+$('#oFront').onclick=()=>oCam(!ed.front);$('#oRedo').onclick=()=>{if(oPos<oHist.length-1)oLoad(oPos+1)};
 $('#oReset').onclick=()=>{dRot=[0,0,0];dSz=1;oApply();oPush()};
 $('#oCancel').onclick=()=>closeOri(false);$('#oDone').onclick=()=>closeOri(true);
+$('#dItem').addEventListener('close',()=>setTimeout(()=>{if($('#dItem').open||!pv)return;pvShow(null);if(!pv.flat)pv.live=false},0));
 $('#dOri')._hasCancel=true;$('#dOri').addEventListener('cancel',e=>{e.preventDefault();closeOri(false)});
 
 
@@ -4449,7 +4480,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r128';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r129';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
