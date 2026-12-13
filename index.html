@@ -2850,7 +2850,8 @@ async function arWeb(it){
     if(model&&onSurf)model.visible=!(lost&&tm-lostT>250);
     if(anchor&&model&&!(act1>0)){const ap=fr?.getPose(anchor.anchorSpace,r.xr.getReferenceSpace());if(ap){const q=ap.transform.position;model.position.set(q.x,q.y,q.z);surfY=q.y}}
     {const dt=tPrev?Math.min(.1,(tm-tPrev)/1000):0,tg=turbo?16.76:1.2;rate+=(tg-rate)*Math.min(1,dt*(turbo?2.5:4));if(spin&&model&&!pin&&dt)model.rotation.y+=dt*rate}tPrev=tm;pet?.tick();
-    if(model&&!model.visible&&performance.now()-T0>2500)front();ret.visible=ret.visible&&!onSurf;r.render(sc,cam)}catch(e){msg.textContent=String(e?.message||e)}});
+    // 還沒放到桌面才浮在鏡頭前；放好後追蹤短暫中斷（快速轉手機）只先藏起來，恢復後回到原位，不再跳到鏡頭前
+    if(model&&!seen&&!model.visible&&performance.now()-T0>2500)front();ret.visible=ret.visible&&!onSurf;r.render(sc,cam)}catch(e){msg.textContent=String(e?.message||e)}});
   // 結束順序：先停畫面、釋放 hit-test／錨點，再結束 session；等 Chrome 收完相機與 XR 畫面後才釋放模型、恢復其他 3D 畫面、關閉對話框
   let ending=false;const stop=()=>{if(ending)return;ending=true;arWeb.swap=null;arWeb.petSet=null;$('#dFull').append($('#fxUi'));r.setAnimationLoop(null);try{hts.cancel?.()}catch(_){}try{tts?.cancel?.()}catch(_){}try{anchor?.delete?.()}catch(_){}anchor=null};
   const end=()=>{stop();pct.remove();ui.hidden=true;setTimeout(()=>{try{sc.traverse(m=>{m.geometry?.dispose();[].concat(m.material||[]).forEach(x=>{x.map?.dispose();x.dispose()})});pm.dispose()}catch(e){console.warn(e)}resume();dispatchEvent(new Event('arend'))},400)};
@@ -4389,7 +4390,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r124';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r125';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
