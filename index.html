@@ -799,7 +799,13 @@ button.sw[aria-checked=true]{background:var(--acc)}
 #arUi #arSpin{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:16px;pointer-events:auto}#arUi #arSpin.on{background:#2f6bff;color:#fff}#arUi #arSpin.on svg{animation:cutSp 2s linear infinite}
 #arUi small{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 24px);text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .fv-top #bAR{pointer-events:auto}
-#fxPet[hidden]{display:none}#fxPet.on{background:#d8ff3d!important;color:#111}
+/* r123：潮玩風把 .dot／按鈕底色鎖成白色，切換狀態原本的白字白圖示會看不見；各狀態補上潮玩風配色 */
+html.pop #arUi #arSpin.on{background:#d8ff3d!important;color:#111}
+html.pop .pv-rel.on{background:#d8ff3d!important}
+html.pop #dGrp .gd-o.del.armed{background:#e5484d;color:#fff;border-color:#111}
+html.pop .det-b.got{background:#c9f0b8;color:#1f5130}
+html.pop .det-b.pri.off{background:#fff;color:#111}
+#fxPet,#fxPet[hidden]{display:none}#arUi #fxPet:not([hidden]){display:grid}#fxPet.on{background:#d8ff3d!important;color:#111}
 .px-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.px-row[hidden]{display:none}
 .px-row>span{font-size:13px;font-weight:700;color:var(--mute);min-width:64px}
 .px-row .seg{display:flex;gap:2px;margin:0;padding:3px;border-radius:99px;background:#f1f5fb}
@@ -816,7 +822,7 @@ button.sw[aria-checked=true]{background:var(--acc)}
 #fxUi input[type=range]{width:84px;accent-color:#2f6bff;margin:0 6px 0 2px}#fxUi input[type=range][hidden]{display:none}
 #fxEye{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:5;pointer-events:auto}
 #fxEye .e2,html.fxh #fxEye .e1{display:none}html.fxh #fxEye .e2{display:block}html.fxh #fxEye{opacity:.45}
-html.fxh #fxBar,html.fxh .fv-top,html.fxh #arSpin,html.fxh #arX{visibility:hidden!important}
+html.fxh #fxBar,html.fxh .fv-top,html.fxh #arSpin,html.fxh #arX,html.fxh #fxPet{visibility:hidden!important}
 #fxUi[hidden]{display:none}
 #arUi small{bottom:calc(env(safe-area-inset-bottom) + 76px)!important}
 #fullMsg{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 20px);text-align:center;font-size:13px;color:#d33;pointer-events:none}html.noGL #fullMsg{color:#7b8594;font-weight:600}
@@ -2063,7 +2069,7 @@ html.pop .up-pill .up-x{border:2px solid #111;color:#111;box-shadow:none}
   <button type="button" class="det-b pri" id="detEx"></button>
   <div class="det-r2"><button type="button" class="det-b" id="detMasc"></button><button type="button" class="det-b" id="detEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg><span>編輯</span></button></div>
 </div></dialog>
-<dialog id="dFull" class="full"><div class="fv" id="fullView"></div><div id="arUi" hidden><div class="ar-ret" id="arHint"></div><button type="button" class="dot" id="arSpin" aria-label="自動旋轉" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button><button type="button" class="dot" id="arX" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button><small id="arMsg"></small></div><div id="fxUi"><div class="fx-bar" id="fxBar"><div class="seg" id="fxSeg"><button type="button" data-p="0" aria-label="原本"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 9.5c1-1.6 2.6-2.4 4.5-2.2"/></svg></button><button type="button" data-p="2" aria-label="平面像素"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="3"/><rect x="6" y="6" width="12" height="3"/><rect x="3" y="9" width="18" height="6"/><rect x="6" y="15" width="12" height="3"/><rect x="9" y="18" width="6" height="3"/></svg></button><button type="button" data-p="3" aria-label="3D 像素"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.2v8.6L12 20l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V20M8.2 5.1v8.6l7.6 4.2M15.8 5.1v8.6L8.2 17.9M4.5 11.5l7.5 4.2 7.5-4.2"/></svg></button></div><input type="range" id="fxL" min="1" max="5" step="1" value="3" aria-label="像素大小" hidden></div><button type="button" class="dot" id="fxEye" aria-label="隱藏按鈕" aria-pressed="false"><svg class="e1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17.6 17.6 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><small id="fullMsg"></small><div class="fv-top"><b id="fullName"></b><button type="button" class="dot" id="fxPet" aria-label="小寵物" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.2" rx="4.6" ry="3.8"/><ellipse cx="5.6" cy="11" rx="2" ry="2.5"/><ellipse cx="18.4" cy="11" rx="2" ry="2.5"/><ellipse cx="9" cy="6.6" rx="2" ry="2.6"/><ellipse cx="15" cy="6.6" rx="2" ry="2.6"/></svg></button><button type="button" class="dot" id="bAR" aria-label="AR" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.2v8.6L12 20l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V20"/></svg></button><button type="button" class="dot" id="fullX" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></dialog>
+<dialog id="dFull" class="full"><div class="fv" id="fullView"></div><div id="arUi" hidden><div class="ar-ret" id="arHint"></div><button type="button" class="dot" id="arSpin" aria-label="自動旋轉" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button><button type="button" class="dot" id="arX" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button><small id="arMsg"></small></div><div id="fxUi"><div class="fx-bar" id="fxBar"><div class="seg" id="fxSeg"><button type="button" data-p="0" aria-label="原本"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 9.5c1-1.6 2.6-2.4 4.5-2.2"/></svg></button><button type="button" data-p="2" aria-label="平面像素"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="3"/><rect x="6" y="6" width="12" height="3"/><rect x="3" y="9" width="18" height="6"/><rect x="6" y="15" width="12" height="3"/><rect x="9" y="18" width="6" height="3"/></svg></button><button type="button" data-p="3" aria-label="3D 像素"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.2v8.6L12 20l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V20M8.2 5.1v8.6l7.6 4.2M15.8 5.1v8.6L8.2 17.9M4.5 11.5l7.5 4.2 7.5-4.2"/></svg></button></div><input type="range" id="fxL" min="1" max="5" step="1" value="3" aria-label="像素大小" hidden></div><button type="button" class="dot" id="fxEye" aria-label="隱藏按鈕" aria-pressed="false"><svg class="e1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17.6 17.6 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="dot" id="fxPet" aria-label="小寵物" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.2" rx="4.6" ry="3.8"/><ellipse cx="5.6" cy="11" rx="2" ry="2.5"/><ellipse cx="18.4" cy="11" rx="2" ry="2.5"/><ellipse cx="9" cy="6.6" rx="2" ry="2.6"/><ellipse cx="15" cy="6.6" rx="2" ry="2.6"/></svg></button></div><small id="fullMsg"></small><div class="fv-top"><b id="fullName"></b><button type="button" class="dot" id="bAR" aria-label="AR" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.2v8.6L12 20l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V20"/></svg></button><button type="button" class="dot" id="fullX" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></dialog>
 <dialog id="dShare" class="share"><form method="dialog">
   <h3>分享卡</h3>
   <p class="sh-scope" id="shScope"></p><div class="sh-st" id="shSt"><button type="button" data-st="B"><b>英雄海報</b><small>適合發限動</small></button><button type="button" data-st="C"><b>收藏卡冊</b><small>適合給朋友慢慢逛</small></button><button type="button" data-st="A"><b>散落貼紙</b><small>適合每件都想秀</small></button></div><div class="sh-hero"><button type="button" class="sh-hb" id="shHeroB">更換主打收藏</button><div class="sh-hl" id="shHero" hidden></div></div><div class="shwrap"><img id="shImg" alt="系列分享卡"><p class="msg" id="shMsg">製作中…</p></div>
@@ -2249,7 +2255,7 @@ class Viewer{
 }
 /* ---------- r120 小寵物模式：沒有骨架的收藏也能動（呼吸、蹦跳、點一下壓扁回彈、轉圈、冒愛心星星、閒著會打瞌睡） ----------
    做法：在物件外層插兩層空群組（P 在物件底部中心當支點，Q 抵銷位移），只動 P 的縮放／旋轉／高度，不影響外面的位置、手勢縮放與 AR 擺放 */
-let PET=false;
+let PET=(()=>{try{return localStorage.getItem('cv.pet')==='1'}catch(_){return false}})();
 const petTex=(()=>{const C={};return k=>{if(C[k])return C[k];const S=128,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.lineJoin='round';x.lineCap='round';x.lineWidth=9;x.strokeStyle='#111';
   const fs=f=>{x.fillStyle=f;x.fill();x.stroke()};
   if(k==='heart'){x.beginPath();x.moveTo(64,104);x.bezierCurveTo(14,72,10,36,36,26);x.bezierCurveTo(50,21,60,30,64,42);x.bezierCurveTo(68,30,78,21,92,26);x.bezierCurveTo(118,36,114,72,64,104);x.closePath();fs('#ff7ad9')}
@@ -2687,12 +2693,12 @@ $('#pkList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d
   save();renderPick();renderHome()};
 $('#pkDone').onclick=()=>$('#dShow').close();
 $('#dShow').addEventListener('click',e=>{if(e.target===$('#dShow'))$('#dShow').close()});
-async function openFull(pick,pet){PET=!!pet;
+async function openFull(pick){
   const id=main?.showing;const it=pick||I().find(i=>i.id===id)||(id===DEMO_I.id?DEMO_I:null);if(!it)return;
   $('#fullName').textContent=dName(it);arIt=it;paintAR();fxInit(it);$('#fullMsg').textContent='';$('#dFull').showModal();
   if(!fullV){fullV=new Viewer($('#fullView'));Object.assign(fullV.ctl,{enablePan:true,minDistance:.3,maxDistance:9,screenSpacePanning:true});fullV.ctl.touches={ONE:0,TWO:2}}
   if(fullV.flat){fullV.fallback=thumb(it)||'';$('#fullMsg').textContent=it.file?t('這個瀏覽器無法顯示 3D，只能看照片'):t('這件收藏沒有照片或 3D 模型，顯示文字卡')}document.documentElement.classList.toggle('noGL',!!fullV.flat);
-  fullV.petOn=PET;petPaint(it);fullV.live||(fullV.live=true,fullV.loop());fullV.size();fullV.set(null);
+  petPaint(it);fullV.live||(fullV.live=true,fullV.loop());fullV.size();fullV.set(null);
   try{fullV.set(await fxBuild(it))}catch(e){console.warn(e)}
 }
 
@@ -2813,7 +2819,9 @@ async function arWeb(it){
   let pet=null;arObj(it).then(g=>{model=g;nat=g.scale.x;g.visible=false;place(g);if(PET)pet=new Pet(g,shadow)}).catch(()=>{msg.textContent=t('讀取失敗')});
   // 換顯示風格：保留位置、角度與手勢縮放比例
   arWeb.swap=async()=>{if(!model)return;const g=await arObj(it);if(ending||!model){dispObj(g);return}const k=model.scale.x/nat;nat=g.scale.x;g.scale.setScalar(nat*k);g.position.copy(model.position);g.rotation.y=model.rotation.y;g.visible=model.visible;model.remove(shadow);sc.remove(model);dispObj(model);model=g;if(base)base=nat;place(g);pet=PET?new Pet(g,shadow):null};
-  ui.append($('#fxUi'));
+  ui.append($('#fxUi'));petPaint(it);
+  // 小寵物開關（只在 AR 工具列）：開＝模型外層加上動作，關＝拿掉
+  arWeb.petSet=on=>{if(!model)return;if(on&&!pet){pet=new Pet(model,shadow);setTimeout(()=>pet?.poke(),200)}else if(!on&&pet){pet.off();pet=null}};
   r.xr.setReferenceSpaceType('local');await r.xr.setSession(ses);
   const ref=await ses.requestReferenceSpace('viewer');const hts=await ses.requestHitTestSource({space:ref});
   // 手指點／拖的位置也做 hit-test：點地面＝放到那裡，按住拖＝跟著手指移動
@@ -2854,7 +2862,7 @@ async function arWeb(it){
     {const dt=tPrev?Math.min(.1,(tm-tPrev)/1000):0,tg=turbo?16.76:1.2;rate+=(tg-rate)*Math.min(1,dt*(turbo?2.5:4));if(spin&&model&&!pin&&dt)model.rotation.y+=dt*rate}tPrev=tm;pet?.tick();
     if(model&&!model.visible&&performance.now()-T0>2500)front();ret.visible=ret.visible&&!onSurf;r.render(sc,cam)}catch(e){msg.textContent=String(e?.message||e)}});
   // 結束順序：先停畫面、釋放 hit-test／錨點，再結束 session；等 Chrome 收完相機與 XR 畫面後才釋放模型、恢復其他 3D 畫面、關閉對話框
-  let ending=false;const stop=()=>{if(ending)return;ending=true;arWeb.swap=null;$('#dFull').append($('#fxUi'));r.setAnimationLoop(null);try{hts.cancel?.()}catch(_){}try{tts?.cancel?.()}catch(_){}try{anchor?.delete?.()}catch(_){}anchor=null};
+  let ending=false;const stop=()=>{if(ending)return;ending=true;arWeb.swap=null;arWeb.petSet=null;$('#dFull').append($('#fxUi'));r.setAnimationLoop(null);try{hts.cancel?.()}catch(_){}try{tts?.cancel?.()}catch(_){}try{anchor?.delete?.()}catch(_){}anchor=null};
   const end=()=>{stop();pct.remove();ui.hidden=true;setTimeout(()=>{try{sc.traverse(m=>{m.geometry?.dispose();[].concat(m.material||[]).forEach(x=>{x.map?.dispose();x.dispose()})});pm.dispose()}catch(e){console.warn(e)}resume();dispatchEvent(new Event('arend'))},400)};
   ses.addEventListener('end',end,{once:true});$('#arX').onclick=()=>{stop();ses.end().catch(()=>{})};
 }
@@ -2920,8 +2928,8 @@ async function arHome(it){if(!arOK(it))return;
   $('#fullName').textContent=dName(it);$('#fullMsg').textContent='';arIt=it;paintAR();fxInit(it);$('#dFull').showModal();addEventListener('arend',()=>$('#dFull').close(),{once:true});
   try{await arWeb(it)}catch(err){console.warn(err);$('#dFull').close();$('#mainMsg').textContent=t('這個環境無法使用 AR');setTimeout(()=>$('#mainMsg').textContent='',3000)}}
 $('#fullX').onclick=()=>$('#dFull').close();
-function petPaint(it){const b=$('#fxPet');b.hidden=!it?.file||it.kind==='gs'||!!fullV?.flat;b.classList.toggle('on',PET);b.setAttribute('aria-pressed',String(PET))}
-$('#fxPet').onclick=()=>{PET=!PET;fullV?.petMode(PET);petPaint(arIt);if(PET)setTimeout(()=>fullV?.pet?.poke(),250)};
+function petPaint(it){const b=$('#fxPet');b.hidden=!it?.file||it.kind==='gs';b.classList.toggle('on',PET);b.setAttribute('aria-pressed',String(PET))}
+$('#fxPet').onclick=()=>{PET=!PET;try{localStorage.setItem('cv.pet',PET?'1':'0')}catch(_){}arWeb.petSet?.(PET);petPaint(arIt)};$('#fxPet').addEventListener('beforexrselect',e=>e.preventDefault());
 $('#dFull').addEventListener('close',()=>{if(fullV){fullV.set(null);fullV.live=false}});
 async function showMain(it){
   if(!main)return;main.showing=it?.id;$('#mainMsg').textContent='';
@@ -4370,7 +4378,7 @@ function paintMasc(){const it=mascIt();let u=it&&mascCut.get(it.id+':'+(it.upd||
   if(it&&it.kind==='img'&&it.file&&!mascCut.has(it.id+':'+(it.upd||0))){const k=it.id+':'+(it.upd||0);mascCut.set(k,null);blobImg(it.file).then(im=>{const c=cropAlpha(texSrc(im,800));const d=c.toDataURL('image/png');mascCut.set(k,d);if(mascIt()?.id===it.id)paintMasc()}).catch(()=>{})}$('#mascImg').src=u||'';$('#masc').hidden=!u;{const b=$('#tbMasc');if(b){const bd=b.closest('.tb-badge');if(b.dataset.u!==(u||'')){b.dataset.u=u||'';bd.classList.remove('cut');if(u){b.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(b,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let tr=0;for(const [px,py] of [[0,0],[23,0],[0,23],[23,23],[12,0],[0,12],[23,12],[12,23]])if(d[(py*24+px)*4+3]<16)tr++;bd.classList.toggle('cut',tr>=5)}catch(_){}}}b.src=u||''}b.hidden=!u;bd.classList.toggle('m',!!u)}}$('#mascSetImg').src=u||'';$('#mascSetImg').hidden=!u;$('#mascSetSub').textContent=it?it.name:t('還沒有選');
   $('#mcStat').textContent=realS().length?t('{s} 個系列 · {n} 件收藏',{s:realS().length,n:realI().filter(i=>!i.want).length}):'';try{paintRep()}catch(_){}}
 const HI=['hi!','嗨～','yo!','♥'];
-$('#masc').onclick=()=>{const m=$('#masc');m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump');$('#mascHi').textContent=HI[(HI.indexOf($('#mascHi').textContent)+1)%HI.length];try{navigator.vibrate?.(15)}catch(_){}const it=mascIt();if(it&&!document.querySelector('dialog[open]'))setTimeout(()=>openFull(it,true),320)};
+$('#masc').onclick=()=>{const m=$('#masc');m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump');$('#mascHi').textContent=HI[(HI.indexOf($('#mascHi').textContent)+1)%HI.length];try{navigator.vibrate?.(15)}catch(_){}};
 $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascPool().map(i=>`<button type="button" class="${i.id===cur0?'on':''}" data-m="${esc(i.id)}"><i style="${bg(thumb(i))}"></i><b>${esc(i.name)}</b></button>`).join('');$('#dMasc').showModal()};
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;prefSet('cv.mascot',b.dataset.m);paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{prefSet('cv.mascot','0');paintMasc();$('#dMasc').close()};
@@ -4391,7 +4399,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r122';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r123';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
