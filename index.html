@@ -3663,9 +3663,9 @@ async function ogCover(sel){const its=items.filter(i=>sel.get(i.seriesId)?.has(i
   const rg=x.createRadialGradient(600,330,0,600,330,320);rg.addColorStop(0,'rgba(255,255,255,.85)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
   K.star(x,300,470,26,'#fff',.2);K.star(x,900,300,22,'#ff6b2c',-.2);K.heart(x,920,500,26,'#ff7ad9',.2);K.star(x,250,300,16,'#fff',-.3);
   if(hero){x.save();x.translate(600,330);x.rotate(-.04);await K.sticker(x,thumb(hero),440,1.1);x.restore()}
-  const nm=ss.length===1?ss[0].name:(ss.map(z=>z.name).join('、')||t('我的收藏'));x.save();x.translate(40,100);x.rotate(-.05);K.bigTitle(x,apCut(nm,30),0,0,330,64);x.restore();
-  const on=prof().name;if(on){x.save();x.translate(44,128);x.rotate(-.05);x.font=`900 26px ${F}`;const tt=t('{n} 分享了',{n:on});K.tag(x,tt,(x.measureText(tt).width+29)/2,0,26,'#ff7ad9','#fff',300);x.restore()}
-  const n=its.length;K.logo02(x,1080,110,.2,.12,String(n),t('件'));K.icon(x,36,H-100,64);
+  const nm=ss.length===1?ss[0].name:(ss.map(z=>z.name).join('、')||t('我的收藏'));x.save();x.translate(100,124);x.rotate(-.05);K.bigTitle(x,apCut(nm,30),0,0,560,64);x.restore();
+  const on=prof().name;if(on){x.save();x.translate(104,152);x.rotate(-.05);x.font=`900 26px ${F}`;const tt=t('{n} 分享了',{n:on});K.tag(x,tt,(x.measureText(tt).width+29)/2,0,26,'#ff7ad9','#fff',300);x.restore()}
+  const n=its.length;K.logo02(x,1050,124,.2,.12,String(n),t('件'));K.icon(x,96,H-112,64);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.88))}
 async function upCover(tok,blob){const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:`ShouGaYi-cover-${Date.now().toString(36)}.jpg`,mimeType:'image/jpeg'})],{type:'application/json'}));fd.append('file',blob);
   const id=(await xhr('POST','https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',tok,fd,null)).id;await xhr('POST',`https://www.googleapis.com/drive/v3/files/${id}/permissions`,tok,JSON.stringify({role:'reader',type:'anyone'}),'application/json');return id}
@@ -4307,7 +4307,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r116';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r117';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
