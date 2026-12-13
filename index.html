@@ -1809,6 +1809,15 @@ html.pop .ed-row .ed-show,html.pop .ed-row .ed-share{flex:0 0 auto;width:min(160
 html.pop .pv,html.pop:root[data-skin] .pv{border-radius:26px;border:2.5px solid #111;box-shadow:4px 4px 0 #111;background:radial-gradient(60% 50% at 50% 46%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,#e9ffb0 0%,#ffe0f4 60%,#d9ccff 100%)}
 html.pop .pv-w button,html.pop .pv-ori,html.pop .pv-cut,html.pop .pv-rel,html.pop .pv-align{background:#fff!important;color:#111!important;border:2.5px solid #111!important;box-shadow:2px 2px 0 #111!important}
 html.pop .px-row>span{color:#111;font-weight:800}
+/* r115：下拉重新整理（取代瀏覽器原生下拉，避免重複觸發） */
+html,body{overscroll-behavior-y:none}
+#ptr{position:fixed;left:50%;top:0;z-index:60;width:46px;height:46px;margin-left:-23px;display:grid;place-items:center;border-radius:50%;background:#d8ff3d;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111;pointer-events:none;opacity:0;transform:translateY(-60px);will-change:transform}
+#ptr svg{width:22px;height:22px;transition:transform .15s}
+#ptr.ok{background:#ff6b2c;color:#fff}
+#ptr.ok svg{transform:rotate(180deg)}
+#ptr.back{transition:transform .25s ease,opacity .25s}
+#ptr.go{background:#ff7ad9;color:#111}#ptr.go svg{animation:ptrSpin .6s linear infinite}
+@keyframes ptrSpin{to{transform:rotate(360deg)}}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -4253,7 +4262,22 @@ $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{l
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
 $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.href=a.getAttribute('href').split('?')[0]+'?lang='+LANG},true);
-const APP_VER='2026.12.11-r114';$('#appVer').textContent='v'+APP_VER;
+/* r115：下拉重新整理。頁面在頂端、沒有開對話框時，往下拉超過門檻放開就重新載入 */
+{const P=document.createElement('div');P.id='ptr';P.setAttribute('aria-hidden','true');P.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="M6 11l6 6 6-6"/></svg>';document.body.append(P);
+ const TH=72,MAX=120;let s=null,pull=0,busy=false;
+ const blocked=t=>t.closest?.('dialog,.fv,.ori,#arUi,input,textarea,select,[contenteditable]')||document.querySelector('dialog[open],#arUi:not([hidden])');
+ const innerScrolled=t=>{for(let e=t;e&&e!==document.body&&e!==document.documentElement;e=e.parentElement){if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))return true}return false};
+ const show=y=>{P.style.transform=`translateY(${y-56}px)`;P.style.opacity=Math.min(1,y/40);P.querySelector('svg').style.transform=P.classList.contains('ok')?'':`rotate(${Math.round(y/TH*150)}deg)`};
+ const reset=()=>{P.classList.add('back');P.classList.remove('ok');P.style.transform='translateY(-60px)';P.style.opacity=0;P.querySelector('svg').style.transform='';setTimeout(()=>P.classList.remove('back'),260)};
+ addEventListener('touchstart',e=>{s=null;if(busy||e.touches.length!==1)return;if((document.scrollingElement||document.documentElement).scrollTop>0||scrollY>0)return;if(blocked(e.target)||innerScrolled(e.target))return;const t=e.touches[0];s={x:t.clientX,y:t.clientY,t:performance.now(),on:false}},{passive:true});
+ addEventListener('touchmove',e=>{if(!s)return;if(e.touches.length!==1){if(s.on)reset();s=null;return}const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+  if(!s.on){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
+   // 只認快速、明顯的往下拉：橫滑（縮圖列、轉 3D）或長按拖移都不算
+   if(dy<=0||Math.abs(dx)*1.3>dy||performance.now()-s.t>450||scrollY>0){s=null;return}s.on=true;s.y=t.clientY;P.classList.remove('back')}
+  pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
+ const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
+ addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
+const APP_VER='2026.12.13-r115';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
