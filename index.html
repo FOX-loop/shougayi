@@ -2291,15 +2291,20 @@ const smoothK=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(
 function autoSkin(o,R){const V=a=>new THREE.Vector3(a[0],a[1],a[2]);o.updateMatrixWorld(true);const inv=o.matrixWorld.clone().invert(),ms=[];
   o.traverse(m=>{if(m.isMesh&&!m.isSkinnedMesh&&m.geometry?.attributes?.position)ms.push(m)});if(!ms.length||!(R?.h||R?.l||R?.r))return false;
   const box=new THREE.Box3(),M=new THREE.Matrix4();for(const m of ms){m.geometry.computeBoundingBox();box.union(m.geometry.boundingBox.clone().applyMatrix4(M.multiplyMatrices(inv,m.matrixWorld)))}
-  const C=box.getCenter(new THREE.Vector3()),mk=n=>{const b=new THREE.Bone();b.name=n;return b},root=mk('root'),bones=[root],W=[];root.position.copy(C);
-  if(R.h){const H=V(R.h),N=H.clone().lerp(C,.5),hd=mk('head'),he=mk('headEnd');hd.position.copy(N).sub(C);he.position.copy(H).sub(N);root.add(hd);hd.add(he);bones.push(hd,he);
-    const d=H.clone().sub(C).normalize(),band=Math.max(1e-5,H.distanceTo(N)*.35);W.push({i:1,f:v=>smoothK(-band,band,v.clone().sub(N).dot(d))})}
+  const C=box.getCenter(new THREE.Vector3()),mk=n=>{const b=new THREE.Bone();b.name=n;return b},root=mk('root'),bones=[root];root.position.copy(C);
+  // r132：權重改成「離哪根骨頭近就跟誰動」（點到線段距離的反比四次方），整塊掃描的布偶也能平順變形；頭和手只影響支點外側
+  const SEG=[],seg=(a,b,i,gate)=>SEG.push({a,b,i,gate,ab:b.clone().sub(a),l2:Math.max(1e-10,a.distanceToSquared(b))});
+  const H=R.h&&V(R.h),N=H?H.clone().lerp(C,.5):C.clone(),Bt=new THREE.Vector3(C.x,box.min.y+(box.max.y-box.min.y)*.2,C.z);
+  seg(Bt,N,0,null);
+  if(H){const hd=mk('head'),he=mk('headEnd');hd.position.copy(N).sub(C);he.position.copy(H).sub(N);root.add(hd);hd.add(he);bones.push(hd,he);const d=H.clone().sub(N),L=d.length()||1e-5;d.normalize();seg(N,H,1,{o:N,d,a:-.25*L,b:.2*L})}
   [R.r,R.l].forEach((a,k)=>{if(!a)return;const P=V(a),S=P.clone().lerp(C,.4),nm=k?'Left':'Right',ar=mk(nm+'Arm'),hn=mk(nm+'Hand');ar.position.copy(S).sub(C);hn.position.copy(P).sub(S);root.add(ar);ar.add(hn);const i=bones.length;bones.push(ar,hn);
-    const d=P.clone().sub(S),L=d.length()||1e-5;d.normalize();const band=L*.25,rr=L*.6;W.push({i,f:v=>{const q=v.clone().sub(S),t=q.dot(d);return smoothK(-band,band,t)*(1-smoothK(rr*.6,rr*1.1,q.addScaledVector(d,-t).length()))}})});
+    const d=P.clone().sub(S),L=d.length()||1e-5;d.normalize();seg(S,P,i,{o:S,d,a:-.1*L,b:.3*L})});
+  const sz=box.getSize(new THREE.Vector3()).length()||1,q=new THREE.Vector3(),eps=Math.pow(sz*.02,2);
+  const wOf=v=>{const out=[];for(const g of SEG){q.copy(v).sub(g.a);const t=Math.min(1,Math.max(0,q.dot(g.ab)/g.l2));const d2=v.distanceToSquared(q.copy(g.a).addScaledVector(g.ab,t));let w=1/Math.pow(d2+eps,2);
+      if(g.gate){w*=smoothK(g.gate.a,g.gate.b,q.copy(v).sub(g.gate.o).dot(g.gate.d))}out.push([g.i,w])}let t=0;for(const x of out)t+=x[1];if(!(t>0))return [[0,1]];for(const x of out)x[1]/=t;return out};
   o.add(root);o.updateMatrixWorld(true);const sk=new THREE.Skeleton(bones),v=new THREE.Vector3();
   for(const m of ms){const g=m.geometry.clone(),pos=g.attributes.position,n=pos.count,si=new Uint16Array(n*4),sw=new Float32Array(n*4),T=new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld);
-    for(let j=0;j<n;j++){v.fromBufferAttribute(pos,j).applyMatrix4(T);let ws=[];for(const w of W){const x=w.f(v);if(x>1e-3)ws.push([w.i,x])}ws.sort((a,b)=>b[1]-a[1]);ws=ws.slice(0,3);let t=0;for(const x of ws)t+=x[1];if(t>1){for(const x of ws)x[1]/=t;t=1}
-      sw[j*4]=1-t;ws.forEach((x,k)=>{si[j*4+1+k]=x[0];sw[j*4+1+k]=x[1]})}
+    for(let j=0;j<n;j++){v.fromBufferAttribute(pos,j).applyMatrix4(T);const ws=wOf(v);ws.slice(0,4).forEach((x,k)=>{si[j*4+k]=x[0];sw[j*4+k]=x[1]})}
     g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4));
     const s2=new THREE.SkinnedMesh(g,m.material);s2.name=m.name;s2.position.copy(m.position);s2.quaternion.copy(m.quaternion);s2.scale.copy(m.scale);s2.frustumCulled=false;s2.userData.autoSkin=true;
     const pa=m.parent;pa.children[pa.children.indexOf(m)]=s2;s2.parent=pa;m.parent=null;for(const c of [...m.children])s2.add(c);s2.updateMatrixWorld(true);s2.bind(sk,s2.matrixWorld)}
@@ -2323,12 +2328,12 @@ function petRig(root){let holder=null,clips=[],soft=false;root.traverse(o=>{if(!
   const turn=(b,x,y,z,ang)=>{if(!b||!ang)return;root.getWorldQuaternion(fr);ax.set(x,y,z).applyQuaternion(fr);b.parent.getWorldQuaternion(q1);b.getWorldQuaternion(q2);q2.premultiply(new THREE.Quaternion().setFromAxisAngle(ax,ang));b.quaternion.copy(q1.invert().multiply(q2));b.updateMatrixWorld(true)};
   let wv=null;const wave=()=>{if(!arm||wv)return !!arm;wv=performance.now();return true};
   return {anim:false,poke:()=>wave(),idle:()=>wave(),tick(dt,T,sl){for(const [b,q] of rest)b.quaternion.copy(q);root.updateMatrixWorld(true);
-      {const k=soft?.7:1;if(head)turn(head,0,1,0,sl?0:.32*k*Math.sin(T*.7)),turn(head,1,0,0,sl?.3*k:.07*k*Math.sin(T*1.3+1))}
+      if(head){if(soft){turn(head,0,0,1,sl?.18:.13*Math.sin(T*.9));turn(head,0,1,0,sl?0:.1*Math.sin(T*.55+2));turn(head,1,0,0,sl?.15:.05*Math.sin(T*1.3+1))}else{turn(head,0,1,0,sl?0:.32*Math.sin(T*.7));turn(head,1,0,0,sl?.35:.07*Math.sin(T*1.3+1))}}
       // 手臂：T 字姿勢的模型先放下來（約往下 70°）；揮手時舉到斜上方並擺動前臂
       let e=0;if(wv){const u=(performance.now()-wv)/2400;if(u>=1)wv=null;else e=Math.min(1,u*5,(1-u)*5)}
       const aim=(a,f,ang)=>{if(!a||!f)return 0;root.getWorldQuaternion(fr).invert();a.getWorldPosition(va);f.getWorldPosition(vb);vb.sub(va).applyQuaternion(fr);const s=Math.sign(vb.x)||1,tx=s*Math.cos(ang),ty=Math.sin(ang);turn(a,0,0,1,Math.atan2(vb.x*ty-vb.y*tx,vb.x*tx+vb.y*ty));return s};
       // 自己綁的簡易骨架：手不用放下，揮手只從原本位置往上抬再擺動
-      if(soft){if(e&&arm&&fore){root.getWorldQuaternion(fr).invert();arm.getWorldPosition(va);fore.getWorldPosition(vb);vb.sub(va).applyQuaternion(fr);const s=Math.sign(vb.x)||1;turn(arm,0,0,1,s*(.6+.22*Math.sin(T*12))*e)}return}
+      if(soft){if(e&&arm&&fore){root.getWorldQuaternion(fr).invert();arm.getWorldPosition(va);fore.getWorldPosition(vb);vb.sub(va).applyQuaternion(fr);const s=Math.sign(vb.x)||1;turn(arm,0,0,1,s*(.65+.28*Math.sin(T*11))*e)}return}
       const s1=aim(arm,fore,-1.2+2.25*e);aim(arm2,fore2,-1.2);if(e&&fore)turn(fore,0,0,1,s1*(.5+.45*Math.sin(T*13))*e)},
     off(){for(const [b,q] of rest)b.quaternion.copy(q)}}}
 class Pet{
@@ -4544,7 +4549,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r131';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r132';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
