@@ -2561,7 +2561,7 @@ async function build0(it){
   if(it.demo)return demoPin();
   if(it.kind==='gs'&&it.file)return splat(it.file,it.fname||'model.ply');
   if(it.kind==='glb'){const buf=await it.file.arrayBuffer();const g=await new Promise((ok,no)=>loader.parse(buf,'',ok,no));if(g.animations?.length)Object.defineProperty(g.scene.userData,'clips',{value:g.animations,enumerable:false,configurable:true});if(it.rig)Object.defineProperty(g.scene.userData,'rigPts',{value:it.rig,enumerable:false,configurable:true});return g.scene}
-  if(it.kind==='img'&&it.file)return photoCard(it.file,it.back,it.backAdj,it.rel);
+  if(it.kind==='img'&&it.file){const o=await photoCard(it.file,it.back,it.backAdj,it.rel);if(it.rig&&o?.userData.puffy)Object.defineProperty(o.userData,'rigPts',{value:it.rig,enumerable:false,configurable:true});return o}
   if(!it.file){const c=nameCv(it),t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const g=new THREE.Mesh(new THREE.PlaneGeometry(.8,1),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,toneMapped:false}));g.userData.still=true;return g}
   return null;
 }
@@ -2656,7 +2656,7 @@ function puffy(F,Bf,w,h,amt){
   const tex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
   const mat=t=>new THREE.MeshStandardMaterial({map:t,color:0x4a4a4a,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.8,roughness:.95,metalness:0,envMapIntensity:.4,toneMapped:false});
   const grp=new THREE.Group();grp.add(new THREE.Mesh(geo(1,iF),mat(tex(bleedCv(F)))),new THREE.Mesh(geo(-1,iB),mat(tex(bleedCv(Bf)))));
-  grp.userData.cut=true;grp.userData.two=true;return grp}
+  grp.userData.cut=true;grp.userData.two=true;grp.userData.puffy=true;return grp}
 function twoSided(fi,bi,adj){const F=cropAlpha(fi),B0=cropAlpha(bi),a=F.width/F.height,w=a>=1?1:a,h=a>=1?1/a:1,T=thick(adj)/100;
   if(adj?.m===1){const Bf=document.createElement('canvas');Bf.width=F.width;Bf.height=F.height;drawBack(Bf.getContext('2d'),B0,Bf.width,Bf.height,adj,false);return puffy(F,Bf,w,h,puff(adj))}
   const B=document.createElement('canvas');B.width=F.width;B.height=F.height;drawBack(B.getContext('2d'),B0,B.width,B.height,adj,true);
@@ -3844,7 +3844,7 @@ $('#dOri')._hasCancel=true;$('#dOri').addEventListener('cancel',e=>{e.preventDef
 
 /* r131：自己綁簡易骨架（只給沒有骨架的 3D 模型）：在模型上點頭、兩隻手，存成收藏資料 it.rig（模型座標），AR 小寵物時自動生成骨架 */
 let dRig=null,rigCh=false,rv=null;const RG={k:'h',pts:{},o:null,mk:null,prev:null,q:false};
-function rigOK(){const o=pvSrc;if(!o||o.userData.gs||pv?.flat)return false;if((pend?pend.kind:editI?.kind)!=='glb')return false;let sk=false;o.traverse(m=>{if(m.isSkinnedMesh)sk=true});return !sk}
+function rigOK(){const o=pvSrc;if(!o||o.userData.gs||pv?.flat)return false;if((pend?pend.kind:editI?.kind)!=='glb'&&!o.userData.puffy)return false;let sk=false;o.traverse(m=>{if(m.isSkinnedMesh)sk=true});return !sk}
 function rigUI(){const b=$('#bRig');if(!b)return;b.hidden=!rigOK();b.classList.toggle('on',!!dRig)}
 const RGC={h:'#d8ff3d',r:'#ff6b2c',l:'#ff7ad9',fr:'#2f6bff',fl:'#9b7bff'},RGK=['h','r','l','fr','fl'];
 function rgDot(k){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.beginPath();x.arc(32,32,24,0,7);x.fillStyle=RGC[k];x.fill();x.lineWidth=7;x.strokeStyle='#111';x.stroke();x.beginPath();x.arc(32,32,6,0,7);x.fillStyle='#111';x.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
@@ -4697,7 +4697,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r141';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r142';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
