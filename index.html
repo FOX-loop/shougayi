@@ -2929,7 +2929,7 @@ async function arWeb(it){
   let nT=0,pin=null,base=0;const pct=document.createElement('div');pct.className='ar-pct';ui.append(pct);let pctT=0;
   const tw=e=>{const [a,b]=e.touches;return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),a:Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX)}};
   ui.addEventListener('touchstart',e=>{nT=e.touches.length;if(nT===2&&model){if(!base)base=model.scale.x;const w=tw(e);pin={d:w.d,a:w.a,s:model.scale.x,r:model.rotation.y}}},{passive:true});
-  ui.addEventListener('touchmove',e=>{nT=e.touches.length;if(pin&&nT===2&&model){const w=tw(e);const k=Math.min(8,Math.max(.2,pin.s*w.d/pin.d/base));model.scale.setScalar(base*k);model.rotation.y=pin.r-(w.a-pin.a);
+  ui.addEventListener('touchmove',e=>{nT=e.touches.length;if(pin&&nT===2&&model){const w=tw(e);const k=Math.min(8,Math.max(.05,pin.s*w.d/pin.d/base));model.scale.setScalar(base*k);model.rotation.y=pin.r-(w.a-pin.a);
     pct.textContent=Math.round(k*100)+'%';pct.classList.add('on');clearTimeout(pctT);pctT=setTimeout(()=>pct.classList.remove('on'),900)}},{passive:true});
   ui.addEventListener('touchend',e=>{nT=e.touches.length;if(nT<2)pin=null},{passive:true});
   ui.addEventListener('touchcancel',()=>{nT=0;pin=null},{passive:true});
@@ -4563,7 +4563,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r135';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r136';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
