@@ -2620,9 +2620,13 @@ function chamfer(inside,W,H,t){const N=W*H,d=new Float32Array(N),s2=Math.SQRT2;f
 // 貼圖：去掉半透明毛邊，把邊緣顏色往外延伸（側邊拉伸時才不會出現白邊）
 function bleedCv(src,max=1024,er=8){const k=Math.min(1,max/Math.max(src.width,src.height)),W=Math.max(2,Math.round(src.width*k)),H=Math.max(2,Math.round(src.height*k));
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,W,H);
-  const id=x.getImageData(0,0,W,H),d=id.data,ok=new Uint8Array(W*H);for(let i=0;i<W*H;i++)ok[i]=d[i*4+3]>=250?1:0;
-  let r=0,g=0,b=0,n=0;for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X;let o=ok[i];if(o)for(const[dx,dy]of[[er,0],[-er,0],[0,er],[0,-er]]){const qx=X+dx,qy=y+dy;if(qx<0||qy<0||qx>=W||qy>=H||!ok[qy*W+qx]){o=0;break}}
-    d[i*4+3]=o?255:0;if(o){r+=d[i*4];g+=d[i*4+1];b+=d[i*4+2];n++}}
+  const id=x.getImageData(0,0,W,H),d=id.data,ok=new Uint8Array(W*H);let am=0;for(let i=0;i<W*H;i++)am=Math.max(am,d[i*4+3]);
+  // 只取確定是物體的像素（去背工具的透明度可能整片都不到 255），再往內縮一點避開毛邊
+  const th=am*.9;for(let i=0;i<W*H;i++)ok[i]=d[i*4+3]>=th&&d[i*4+3]>0?1:0;er=Math.max(1,Math.round(er*Math.max(W,H)/1024));
+  const keep=e=>{let r=0,g=0,b=0,n=0;const o=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X;let v=ok[i];if(v&&e)for(const[dx,dy]of[[e,0],[-e,0],[0,e],[0,-e]]){const qx=X+dx,qy=y+dy;if(qx<0||qy<0||qx>=W||qy>=H||!ok[qy*W+qx]){v=0;break}}
+    o[i]=v;if(v){r+=d[i*4];g+=d[i*4+1];b+=d[i*4+2];n++}}return {o,r,g,b,n}};
+  let K=keep(er);if(K.n<W*H*.02)K=keep(0);const {o:O}=K;let {r,g,b,n}=K;
+  for(let i=0;i<W*H;i++){d[i*4+3]=O[i]?255:0}
   x.putImageData(id,0,0);const core=document.createElement('canvas');core.width=W;core.height=H;core.getContext('2d').drawImage(c,0,0);
   x.globalCompositeOperation='destination-over';for(let s=1;s<=48;s=Math.ceil(s*1.5))for(let a=0;a<8;a++){const t=a*Math.PI/4;x.drawImage(core,Math.round(Math.cos(t)*s),Math.round(Math.sin(t)*s))}
   n=n||1;x.fillStyle=`rgb(${r/n|0},${g/n|0},${b/n|0})`;x.fillRect(0,0,W,H);return c}
@@ -2647,7 +2651,7 @@ function puffy(F,Bf,w,h,amt){
   const iF=[],iB=[];for(let j=0;j<Gh;j++)for(let i=0;i<Gw;i++){const a=j*(Gw+1)+i,b=a+1,c=a+Gw+1,d=c+1;if(Math.max(S[a],S[b],S[c],S[d])<=0)continue;iF.push(a,c,b,b,c,d);iB.push(a,b,c,b,d,c)}
   const geo=(sg,idx)=>{const P=pos.slice();if(sg<0)for(let i=2;i<P.length;i+=3)P[i]=-P[i];const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('uv',new THREE.BufferAttribute(uv.slice(),2));g.setIndex(idx);g.computeVertexNormals();return g};
   const tex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
-  const mat=t=>new THREE.MeshStandardMaterial({map:t,color:0x707070,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.6,roughness:.95,metalness:0,envMapIntensity:.4,toneMapped:false});
+  const mat=t=>new THREE.MeshStandardMaterial({map:t,color:0x4a4a4a,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.8,roughness:.95,metalness:0,envMapIntensity:.4,toneMapped:false});
   const grp=new THREE.Group();grp.add(new THREE.Mesh(geo(1,iF),mat(tex(bleedCv(F)))),new THREE.Mesh(geo(-1,iB),mat(tex(bleedCv(Bf)))));
   grp.userData.cut=true;grp.userData.two=true;return grp}
 function twoSided(fi,bi,adj){const F=cropAlpha(fi),B0=cropAlpha(bi),a=F.width/F.height,w=a>=1?1:a,h=a>=1?1/a:1,T=thick(adj)/100;
@@ -4690,7 +4694,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r139';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r140';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
