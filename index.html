@@ -2809,7 +2809,15 @@ function pxFlat(o,T,l){
   for(let i=0;i<N*N;i++){const a=p[i*4+3];if(a>110){on[i]=1;const A=p[i*4],G=p[i*4+1],B=p[i*4+2],L=(A+G+B)/3;p[i*4]=q(Math.max(0,(L+(A-L)*1.35)*1.08));p[i*4+1]=q(Math.max(0,(L+(G-L)*1.35)*1.08));p[i*4+2]=q(Math.max(0,(L+(B-L)*1.35)*1.08));p[i*4+3]=255}else p[i*4+3]=0}
   for(let yy=0;yy<N;yy++)for(let xx=0;xx<N;xx++){const i=yy*N+xx;if(on[i])continue;const n=[xx>0&&i-1,xx<N-1&&i+1,yy>0&&i-N,yy<N-1&&i+N].find(k=>k!==false&&on[k]);if(n===undefined)continue;p[i*4]=p[n*4]*.3;p[i*4+1]=p[n*4+1]*.3;p[i*4+2]=p[n*4+2]*.35;p[i*4+3]=255}
   x.putImageData(D,0,0);const tc=cropAlpha(t),tex=new THREE.CanvasTexture(tc);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.colorSpace=THREE.SRGBColorSpace;
-  const geo=new THREE.PlaneGeometry(V*tc.width/N,V*tc.height/N),mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.5,side:THREE.DoubleSide,toneMapped:false});return {geo,mat}}
+  // r135：加厚的像素立牌：每個像素變成有厚度的小方塊，正面跟平面像素一樣，側面是一格一格的邊（顏色取同一格像素）
+  const W=tc.width,H=tc.height,PS=V/N,TD=PS*2.5,al=tc.getContext('2d').getImageData(0,0,W,H).data,on2=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&al[(y*W+x)*4+3]>127;
+  const pos=[],uv=[],ind=[];let vi=0;const quad=(a,b,c,d,u,v)=>{pos.push(...a,...b,...c,...d);uv.push(u,v,u,v,u,v,u,v);ind.push(vi,vi+1,vi+2,vi,vi+2,vi+3);vi+=4};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!on2(x,y))continue;const x0=(x-W/2)*PS,x1=x0+PS,y1=(H/2-y)*PS,y0=y1-PS,z0=-TD/2,z1=TD/2,u=(x+.5)/W,v=1-(y+.5)/H;
+    quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],u,v);quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],u,v);
+    if(!on2(x-1,y))quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],u,v);if(!on2(x+1,y))quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],u,v);
+    if(!on2(x,y-1))quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],u,v);if(!on2(x,y+1))quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],u,v)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(vi>65535?new THREE.Uint32BufferAttribute(ind,1):new THREE.Uint16BufferAttribute(ind,1));geo.computeVertexNormals();
+  const mat=new THREE.MeshBasicMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,toneMapped:false});return {geo,mat}}
 // 3D 像素：表面依面積取樣（含貼圖顏色）→ 格子平均色 → 只產生朝外的面
 function pxVox(o,l){const box=new THREE.Box3().setFromObject(o),sz=box.getSize(new THREE.Vector3()),N=PX_VOX[l-1],cell=Math.max(sz.x,sz.y,sz.z)/N||1;
   const cnt=[Math.ceil(sz.x/cell)+1,Math.ceil(sz.y/cell)+1,Math.ceil(sz.z/cell)+1],acc=new Map(),A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),P=new THREE.Vector3(),uv=new THREE.Vector2(),E1=new THREE.Vector3(),E2=new THREE.Vector3();
@@ -2819,7 +2827,7 @@ function pxVox(o,l){const box=new THREE.Box3().setFromObject(o),sz=box.getSize(n
       for(let i=gr.start;i+2<Math.min(n,gr.start+gr.count);i+=3){const a=idx?idx.getX(i):i,b=idx?idx.getX(i+1):i+1,c=idx?idx.getX(i+2):i+2;
         A.fromBufferAttribute(pos,a).applyMatrix4(m.matrixWorld);B.fromBufferAttribute(pos,b).applyMatrix4(m.matrixWorld);C.fromBufferAttribute(pos,c).applyMatrix4(m.matrixWorld);
         const ar=E1.subVectors(B,A).cross(E2.subVectors(C,A)).length()/2;if(!(ar>0))continue;area+=ar;tris.push(m,mt,a,b,c,ar)}}}
-  if(!tris.length)return null;const dens=Math.min(4/(cell*cell),300000/area);
+  if(!tris.length)return null;const dens=Math.min(8/(cell*cell),500000/area);
   const col=(m,mt,a,b,c,u,v,w)=>{const ge=m.geometry;let r=1,gg=1,bb=1,al=1;
     if(mt.map&&ge.attributes.uv){const td=pxTex(mt.map);if(td){const U=ge.attributes.uv;uv.set(U.getX(a)*u+U.getX(b)*v+U.getX(c)*w,U.getY(a)*u+U.getY(b)*v+U.getY(c)*w).applyMatrix3(td.m);let x=uv.x-Math.floor(uv.x),y=uv.y-Math.floor(uv.y);if(td.f)y=1-y;const k=(Math.min(td.h-1,Math.floor(y*td.h))*td.w+Math.min(td.w-1,Math.floor(x*td.w)))*4;r=pxLin[td.d[k]];gg=pxLin[td.d[k+1]];bb=pxLin[td.d[k+2]];al=td.d[k+3]/255}}
     if(al<.45)return null;
@@ -2830,12 +2838,14 @@ function pxVox(o,l){const box=new THREE.Box3().setFromObject(o),sz=box.getSize(n
     A.fromBufferAttribute(pos,a).applyMatrix4(m.matrixWorld);B.fromBufferAttribute(pos,b).applyMatrix4(m.matrixWorld);C.fromBufferAttribute(pos,c).applyMatrix4(m.matrixWorld);
     while(k--){let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}const w=1-u-v;P.set(0,0,0).addScaledVector(A,w).addScaledVector(B,u).addScaledVector(C,v);const cl=col(m,mt,a,b,c,w,u,v);if(!cl)continue;
       const ix=Math.min(cnt[0]-1,Math.floor((P.x-box.min.x)/cell)),iy=Math.min(cnt[1]-1,Math.floor((P.y-box.min.y)/cell)),iz=Math.min(cnt[2]-1,Math.floor((P.z-box.min.z)/cell)),key=(iz*cnt[1]+iy)*cnt[0]+ix;
-      const s=acc.get(key);if(s){s[0]+=cl[0];s[1]+=cl[1];s[2]+=cl[2];s[3]++}else acc.set(key,[cl[0],cl[1],cl[2],1])}}
+      const dk=.2126*cl[0]+.7152*cl[1]+.0722*cl[2]<.045;let s=acc.get(key);if(!s)acc.set(key,s=[0,0,0,0,0,0,0,0]);s[0]+=cl[0];s[1]+=cl[1];s[2]+=cl[2];s[3]++;if(dk){s[4]+=cl[0];s[5]+=cl[1];s[6]+=cl[2];s[7]++}}}
   if(!acc.size)return null;
   const F=pxVox.F||(pxVox.F=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(n=>{const ax=n.findIndex(v=>v),s=n[ax]>0?1:0,o2=[0,1,2].filter(i=>i!==ax);let q=[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>{const p=[0,0,0];p[ax]=s;p[o2[0]]=a;p[o2[1]]=b;return p});
     const cr=new THREE.Vector3().subVectors(new THREE.Vector3(...q[1]),new THREE.Vector3(...q[0])).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...q[2]),new THREE.Vector3(...q[0])));if(cr.dot(new THREE.Vector3(...n))<0)q=q.reverse();return {n,q}}));
   const pos=[],nor=[],colr=[],ind=[],X=cnt[0],Y=cnt[1];let vi=0;
-  for(const [key,s] of acc){const ix=key%X,iy=Math.floor(key/X)%Y,iz=Math.floor(key/(X*Y));let r=s[0]/s[3],g=s[1]/s[3],b=s[2]/s[3];const L=(r+g+b)/3,k=1.5,j=1+(((key*2654435761)>>>0)%9-4)*.012;r=Math.max(0,L+(r-L)*k)*j;g=Math.max(0,L+(g-L)*k)*j;b=Math.max(0,L+(b-L)*k)*j;
+  for(const [key,s] of acc){const ix=key%X,iy=Math.floor(key/X)%Y,iz=Math.floor(key/(X*Y));let r=s[0]/s[3],g=s[1]/s[3],b=s[2]/s[3];
+    // r135：格子裡有一成以上是深色（眼睛、嘴巴、描線），而且跟整格平均差很多，就用深色，不讓臉部細線被平均掉
+    if(s[7]&&s[7]/s[3]>=.1){const dr=s[4]/s[7],dg=s[5]/s[7],db=s[6]/s[7];if(.2126*r+.7152*g+.0722*b>3*(.2126*dr+.7152*dg+.0722*db)+.02){r=dr;g=dg;b=db}}const L=(r+g+b)/3,k=1.5,j=1+(((key*2654435761)>>>0)%9-4)*.012;r=Math.max(0,L+(r-L)*k)*j;g=Math.max(0,L+(g-L)*k)*j;b=Math.max(0,L+(b-L)*k)*j;
     for(const f of F){const nx=ix+f.n[0],ny=iy+f.n[1],nz=iz+f.n[2];if(nx>=0&&ny>=0&&nz>=0&&nx<X&&ny<Y&&nz<cnt[2]&&acc.has((nz*Y+ny)*X+nx))continue;
       for(const p of f.q){pos.push(box.min.x+(ix+p[0])*cell,box.min.y+(iy+p[1])*cell,box.min.z+(iz+p[2])*cell);nor.push(...f.n);colr.push(r,g,b)}ind.push(vi,vi+1,vi+2,vi,vi+2,vi+3);vi+=4}}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colr,3));geo.setIndex(vi>65535?new THREE.Uint32BufferAttribute(ind,1):new THREE.Uint16BufferAttribute(ind,1));
@@ -4553,7 +4563,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r134';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r135';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
