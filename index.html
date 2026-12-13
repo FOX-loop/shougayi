@@ -2384,14 +2384,16 @@ function petRig(root){{let ph=null;root.traverse(o=>{if(!ph&&o.userData?.pxOf&&!
   // 四腳趴姿：待機搖頭晃腦、屁股輕扭；點一下隨機：抬一隻前腳撥一撥／扭屁股／甩頭
   if(hips){let ac=null;const go=()=>{if(ac)return true;const ks=[];if(arm||arm2)ks.push('paw','paw');ks.push('wig');if(head)ks.push('shake');const k=ks[Math.floor(Math.random()*ks.length)];ac={k,t:performance.now(),a:k==='paw'?(arm&&arm2?(Math.random()<.5?arm:arm2):arm||arm2):null};return true};
     const fw=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
-    return {anim:false,poke:go,idle:go,tick(dt,T,sl){for(const [b,q] of rest)b.quaternion.copy(q);root.updateMatrixWorld(true);root.getWorldQuaternion(fr).invert();
+    const demos=[...(arm?['pr']:[]),...(arm2?['pl']:[]),'wig',...(head?['shake']:[])];
+    return {anim:false,poke:go,idle:go,demos,demo(k){ac={k:k[0]==='p'?'paw':k,t:performance.now(),a:k==='pr'?arm:k==='pl'?arm2:null}},tick(dt,T,sl){for(const [b,q] of rest)b.quaternion.copy(q);root.updateMatrixWorld(true);root.getWorldQuaternion(fr).invert();
       if(head){head.getWorldPosition(vb);hips.getWorldPosition(va);fw.copy(vb).sub(va).applyQuaternion(fr).setY(0)}else fw.set(0,0,1);if(fw.lengthSq()<1e-8)fw.set(0,0,1);fw.normalize();
       let e=0;if(ac){const u=(performance.now()-ac.t)/2200;if(u>=1)ac=null;else e=Math.min(1,u*5,(1-u)*5)}
       turn(hips,0,1,0,sl?0:.05*Math.sin(T*1.7)+(ac?.k==='wig'?.3*Math.sin(T*12)*e:0));
       if(head){const s1=ac?.k==='shake'?.42*Math.sin(T*15)*e:0;turn(head,0,1,0,sl?0:.16*Math.sin(T*.8)+s1);const ax2=new THREE.Vector3().crossVectors(up,fw);turn(head,ax2.x,0,ax2.z,sl?.28:.06*Math.sin(T*1.2+1));if(!sl)turn(head,fw.x,0,fw.z,.07*Math.sin(T*.6+2))}
       if(ac?.k==='paw'&&ac.a&&e){const a=ac.a,f=a.children.find(c=>c.isBone);if(f){a.getWorldPosition(va);f.getWorldPosition(vb);vb.sub(va).applyQuaternion(fr).normalize();ax.crossVectors(vb,fw);if(ax.lengthSq()<1e-6)ax.crossVectors(vb,up);ax.normalize();turn(a,ax.x,ax.y,ax.z,(.85+.3*Math.sin(T*11))*e)}}},
       off(){for(const [b,q] of rest)b.quaternion.copy(q)}}}
-  return {anim:false,poke:()=>wave(),idle:()=>wave(),tick(dt,T,sl){for(const [b,q] of rest)b.quaternion.copy(q);root.updateMatrixWorld(true);
+  const A2=[[arm,fore],[arm2,fore2]].filter(x=>x[0]&&x[1]),demos=soft?[...(A2[0]?['r']:[]),...(A2[1]?['l','both']:[])]:(arm?['r']:[]);
+  return {anim:false,poke:()=>wave(),idle:()=>wave(),demos,demo(k){wv=performance.now();wa=k==='both'?A2:k==='l'?[A2[1]]:[A2[0]]},tick(dt,T,sl){for(const [b,q] of rest)b.quaternion.copy(q);root.updateMatrixWorld(true);
       if(head){if(soft){turn(head,0,0,1,sl?.18:.13*Math.sin(T*.9));turn(head,0,1,0,sl?0:.1*Math.sin(T*.55+2));turn(head,1,0,0,sl?.15:.05*Math.sin(T*1.3+1))}else{turn(head,0,1,0,sl?0:.32*Math.sin(T*.7));turn(head,1,0,0,sl?.35:.07*Math.sin(T*1.3+1))}}
       // 手臂：T 字姿勢的模型先放下來（約往下 70°）；揮手時舉到斜上方並擺動前臂
       let e=0;if(wv){const u=(performance.now()-wv)/2400;if(u>=1)wv=null;else e=Math.min(1,u*5,(1-u)*5)}
@@ -2407,7 +2409,11 @@ class Pet{
     const c=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3());this.h=sz.y||1;this.w=Math.max(sz.x,sz.z,this.h*.4);this.top=new THREE.Vector3(c.x,b.max.y,c.z);this.box=b;
     this.P=new THREE.Group();this.Q=new THREE.Group();this.P.position.set(c.x,b.min.y,c.z);this.Q.position.set(-c.x,-b.min.y,-c.z);this.P.add(this.Q);kids.forEach(k=>this.Q.add(k));g.add(this.P);
     this.fx=new THREE.Group();g.add(this.fx);this.parts=[];this.act=null;try{this.rig=petRig(this.Q)}catch(e){console.warn(e);this.rig=null}this.ph=Math.random()*9;this.last=performance.now();this.sleep=false;this.nextIdle=this.last+2500;this.zT=0}
-  off(){this.rig?.off();const g=this.g;[...this.Q.children].forEach(k=>g.add(k));g.remove(this.P);this.parts.forEach(p=>p.s.material.dispose());g.remove(this.fx)}
+  // 綁骨架預覽：把每個動作快速輪流播一次（手→身體反應），播完回到平常待機
+  demo(){clearTimeout(this.dT);const st=[...(this.rig?.demos||[]).map(k=>()=>{this.rig.demo(k);this.emit(Math.random()<.5?'heart':'star',2)}),
+      ()=>{this.act={k:'squish',t:performance.now(),d:1100};this.emit('heart',3)},()=>{this.act={k:'hop',t:performance.now(),d:900};this.emit('star',3)},()=>{this.act={k:'spin',t:performance.now(),d:950};this.emit('note',2)}];
+    let i=0;const nx=()=>{if(i>=st.length){this.last=this.nextIdle=performance.now()+4000;return}this.last=performance.now();this.nextIdle=this.last+9e9;st[i++]();this.dT=setTimeout(nx,1500)};nx()}
+  off(){clearTimeout(this.dT);this.rig?.off();const g=this.g;[...this.Q.children].forEach(k=>g.add(k));g.remove(this.P);this.parts.forEach(p=>p.s.material.dispose());g.remove(this.fx)}
   // 物件在畫面上被點到（ray 是世界座標）
   hit(ray){const b=this.box.clone();b.expandByScalar(Math.max(this.w,this.h)*.08);return !!ray.clone().applyMatrix4(this.g.matrixWorld.clone().invert()).intersectsBox(b)}
   emit(k,n=1){for(let i=0;i<n;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:petTex(k),transparent:true,depthWrite:false}));const z=Math.max(this.h,this.w)*(k==='Z'||k==='!'?.2:.17);s.scale.setScalar(z*.01);
@@ -3884,7 +3890,7 @@ function rgMarks(){const g=rv?.obj;if(!g)return;if(RG.mk){g.remove(RG.mk);RG.mk.
       cap.renderOrder=19;cap.position.copy(sg.S).add(sg.P).multiplyScalar(.5);if(L>1e-6)cap.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());hold.add(cap)}}}
 function rgUI(){{const kk=RG.k?.replace('j',''),on=['h','r','l'].includes(kk)&&!!RG.pts[kk]&&!RG.prev;$('#rgKRow').hidden=!on;if(on){const v=Math.round((RG.kr?.[kk]||1)*100);$('#rgK').value=v;$('#rgKv').textContent=v+'%'}}$('#rgPts').querySelectorAll('[data-k]').forEach(b=>{b.classList.toggle('on',b.dataset.k===RG.k&&!RG.prev);b.classList.toggle('set',!!RG.pts[b.dataset.k])});const any=Object.keys(RG.pts).length>0;$('#rgPlay').disabled=!any;$('#rgPlay').classList.toggle('on',!!RG.prev);$('#rgPlay').setAttribute('aria-pressed',String(!!RG.prev));$('#rgClr').disabled=!any}
 function rgPrev(on){const g=rv?.obj;if(!g||!!RG.prev===on)return;
-  if(on){const c=RG.o.clone(true);Object.defineProperty(c.userData,'rigPts',{value:{...RG.pts,...(RG.q?{q:1}:{}),k:RG.kr||{}},enumerable:false,configurable:true});g.remove(RG.o);g.add(c);RG.mk.visible=false;RG.prev=c;rv.pet=new Pet(g,RG.mk);setTimeout(()=>rv.pet?.poke(),250)}
+  if(on){const c=RG.o.clone(true);Object.defineProperty(c.userData,'rigPts',{value:{...RG.pts,...(RG.q?{q:1}:{}),k:RG.kr||{}},enumerable:false,configurable:true});g.remove(RG.o);g.add(c);RG.mk.visible=false;RG.prev=c;rv.pet=new Pet(g,RG.mk);setTimeout(()=>rv.pet?.demo(),250)}
   else{rv.pet?.off();rv.pet=null;g.remove(RG.prev);RG.prev.traverse(m=>{if(m.userData?.autoSkin)m.geometry.dispose()});RG.prev=null;g.add(RG.o);RG.mk.visible=true}rgUI()}
 function openRig(){if(!pv?.obj||!pvSrc||!rigOK())return;
   if(!rv){rv=new Viewer($('#rigView'),{still:true,fill:1});rv.edit=true;rv.home=function(){this.ctl.reset()};const el=rv.r.domElement;let dn=null;
@@ -4730,7 +4736,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.13-r148';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.13-r149';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
