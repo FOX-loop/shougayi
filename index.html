@@ -4191,7 +4191,7 @@ async function reload(){
   series=(await store.all('series')).sort((a,b)=>(a.order??a.created)-(b.order??b.created));
   items=await store.all('items');
   if(!fsOn()&&fsWait()){document.documentElement.classList.add('fsync');fsPaint()}
-  if(!fsOn()&&localStorage.getItem('cv.ex')===null){const fresh=!series.length&&!items.length;try{localStorage.setItem('cv.ex',fresh?'1':'0')}catch(_){}if(fresh&&!cur.sh.length){cur.sh=[EX_ID];cur.s=EX_ID}}
+  if(!fsOn()&&localStorage.getItem('cv.ex')===null){const fresh=!series.length&&!items.length;try{localStorage.setItem('cv.ex',fresh?'1':'0');if(!fresh)localStorage.setItem('cv.guide','1')}catch(_){}if(fresh&&!cur.sh.length){cur.sh=[EX_ID];cur.s=EX_ID}}
   if(exOn()&&!fsOn()){const ex=await exData().catch(e=>{console.warn(e);return null});if(ex){series.push(ex.s);items.push(...ex.i)}}
   render();
 }
@@ -4446,7 +4446,8 @@ async function initGoogle(){
   if(!getMode()&&!GAuth.linked())showGate(true);
   if(gaOn){
     if(getMode()==='google'&&!GAuth.linked()){showGate(true);if(r&&r.error&&r.error!=='access_denied'){$('#gateErr').textContent=t('登入沒有完成，請再試一次');$('#gateErr').hidden=false}}
-    else{showGate(false);if(!GAuth.fresh())GAuth.silent().then(paintAcct)}
+    // r156：還沒選登入或遊客（例如從 Google 帳號選擇頁按返回）就維持登入頁，不能被這裡關掉
+    else if(getMode()||GAuth.linked()){showGate(false);if(GAuth.linked()&&!GAuth.fresh())GAuth.silent().then(paintAcct)}
     setInterval(()=>{if(!document.hidden&&GAuth.linked()&&!GAuth.fresh())GAuth.silent().then(paintAcct)},60000);
   }
   paintAcct();paintProf();window.__fsPend=0;if(fsOn()&&!GAuth.linked())fsEnd();else if(fsOn())Cloud.soon(300);
@@ -4800,7 +4801,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.14-r155';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.14-r156';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
