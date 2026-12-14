@@ -4319,7 +4319,7 @@ const Cloud=(()=>{
     if(ixId&&sy.rver&&String(ver)===String(sy.rver)&&dirty0<=(sy.dirty||0)){last=Date.now();try{localStorage.setItem('cv.synced',String(last))}catch(_){}if(state!=='ok'){state='ok';paint()}return}
     state='run';paint();let rm={series:[],items:[],tomb:{}};
     if(ixId){try{rm=await (await req(tok,`${API}/${ixId}?alt=media`)).json()}catch(e){if(e.st!==404)throw e}}
-    // r153：第一次同步先看雲端有沒有資料：有→壓暗顯示進度、拿掉範例；沒有→直接進首頁（全新的話顯示範例＋引導）
+    // r154：第一次同步先看雲端有沒有資料：有→壓暗顯示進度、拿掉範例；沒有→直接進首頁（全新的話顯示範例＋引導）
     const fsW=r=>1+(r?.f?4:0)+(r?.b?4:0);let fsTot=0,fsDone=0;
     if(fsOn()){const has=(rm.series||[]).length+(rm.items||[]).length>0;await fsDecide(has);
       if(has){for(const S of ['series','items'])for(const r of rm[S]||[])fsTot+=fsW(r);fsProg(0)}}
@@ -4790,7 +4790,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.14-r153';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.14-r154';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
