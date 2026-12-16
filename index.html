@@ -2219,7 +2219,8 @@ const LANGS=['zh-TW','zh-CN','en'];
 try{const ql=new URLSearchParams(location.search).get('lang');if(ql&&['zh-TW','zh-CN','en'].includes(ql)){localStorage.setItem('cv.lang',ql);history.replaceState(history.state,'',location.pathname+location.hash)}}catch(_){}
 function pickLang(){try{const v=localStorage.getItem('cv.lang');if(LANGS.includes(v))return v}catch(_){}for(const l of (navigator.languages||[navigator.language||''])){const x=(l||'').toLowerCase();if(/^zh-(cn|sg|hans)/.test(x)||x==='zh-hans')return 'zh-CN';if(x.startsWith('zh'))return 'zh-TW';if(x.startsWith('en'))return 'en'}return 'en'}
 let LANG=pickLang();
-function t(k,o){const m=I18N[LANG];let v=m&&k in m?m[k]:k;if(o)v=v.replace(/\{(\w+)\}/g,(_,x)=>o[x]??'');return v}
+const tU=n=>LANG==='en'&&+n===1?'item':t('件');
+function t(k,o){const m=I18N[LANG];let v=m&&k in m?m[k]:k;if(o&&LANG==='en')v=v.replace(/\{(\w+)\}( (?:active )?)(items|files|places|links|series)\b/g,(z,x,sp,w)=>+o[x]===1&&w!=='series'?'{'+x+'}'+sp+w.slice(0,-1):z);if(o)v=v.replace(/\{(\w+)\}/g,(_,x)=>o[x]??'');return v}
 const I18N_ATTR=['placeholder','aria-label','alt','title'];
 function i18nDom(root=document.body,boot=false){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
@@ -3382,7 +3383,7 @@ function renderSP(){
   $('#spEdit').hidden=!!(s.demo||s.ex);$('#spExDel').hidden=!s.ex;
   $('#spArc').style.strokeDashoffset=String(100-(q.t?q.p:1)*100);$('#spArc').style.display=q.n?'':'none';
   {const as=document.querySelector('#pSeries .alb-sum');as.dataset.q=q.t?t('已收藏 {n} / {t} 件',{n:q.n,t:q.t}):VIEW?t('分享了 {n} 件',{n:q.n}):t('共 {n} 件',{n:q.n});as.classList.toggle('no-bar',!q.t);as.style.setProperty('--p',q.t?Math.min(1,q.n/q.t):0)}
-  $('#spPct').innerHTML=VIEW?(q.t?`${q.n}<small>/${q.t}</small>`:`${q.n}<small>${t('件')}</small>`):q.t?`${Math.round(q.p*100)}<small>%</small>`:`${q.n}<small>${t('件')}</small>`;
+  $('#spPct').innerHTML=VIEW?(q.t?`${q.n}<small>/${q.t}</small>`:`${q.n}<small>${tU(q.n)}</small>`):q.t?`${Math.round(q.p*100)}<small>%</small>`:`${q.n}<small>${tU(q.n)}</small>`;
   const rows=VIEW?[]:[[t('已收藏'),q.t?`${q.n} / ${q.t}`:t('{n} 件',{n:q.n})]];
   if(d.first)rows.push([t('開始於'),fmtD(d.first)]);
   if(q.t&&q.n>=q.t&&d.last)rows.push([t('完成於'),fmtD(d.last)]);
@@ -3509,7 +3510,7 @@ async function cardB(d){const {s,q}=d;const its=(d.all||d.l).filter(i=>!i.want&&
   // 放射星芒
   x.save();x.translate(540,700);x.beginPath();const sp=22;for(let k=0;k<sp*2;k++){const r=k%2?250:330,a=k/(sp*2)*Math.PI*2;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fillStyle=LIME;x.fill();x.lineWidth=7;x.strokeStyle=K;x.lineJoin='round';x.stroke();x.restore();
   // 標題
-  x.save();x.translate(70,70);x.rotate(-.06);x.font=`900 32px ${F}`;const tt='SHOUGAYI · '+fmtD(today());tag(x,tt,(x.measureText(tt).width+36)/2,0,32,K,LIME);x.restore();
+  x.save();x.translate(70,70);x.rotate(-.06);x.font=`900 32px ${F}`;const tt='SHOUGAYI · '+fmtD(today());tag(x,tt,(x.measureText(tt).width+36)/2,0,32,K,LIME,760);x.restore();
   x.save();x.translate(64,290);x.rotate(-.06);const fs=bigTitle(x,s.name,0,0,800,150);x.restore();
   x.save();x.translate(640,350);x.rotate(.05);tag(x,t('有 {n} 件收藏！',{n:q.n}),0,0,40,'#fff',K,400);x.restore();
   // 主角
@@ -3521,7 +3522,7 @@ async function cardB(d){const {s,q}=d;const its=(d.all||d.l).filter(i=>!i.want&&
   // 點綴
   star(x,930,430,34,LIME,.2);star(x,150,470,24,'#fff',-.3);heart(x,960,1010,34,PINK,.2);star(x,110,980,28,LIME,-.2);star(x,860,560,18,ORG,.4);
   // 右上 logo 貼紙寫件數
-  logo02(x,900,150,.26,.12,String(q.n),q.t&&s.id!=='show'?'/ '+q.t+' '+t('件'):t('件'));
+  logo02(x,900,150,.26,.12,String(q.n),q.t&&s.id!=='show'?'/ '+q.t+' '+tU(q.t):tU(q.n));
   return c}
 
 /* C：收藏卡冊款——螢光綠外框、白色卡冊頁，收藏做成編號收藏卡整齊排列，有進度條 */
@@ -3587,7 +3588,7 @@ async function cardA(d){const {s,q}=d;const its=(d.all||d.l).filter(i=>!i.want&&
   // 右下 logo 貼紙：件數
   x.save();x.translate(W-330,60);x.rotate(.1);const sc=.3;x.scale(sc,sc);x.translate(-100,-150);const p2=new Path2D(SHAPE02);
   x.save();x.translate(34,46);x.fillStyle='#ff6b2c';x.fill(p2);x.lineWidth=26;x.strokeStyle=K;x.lineJoin='round';x.stroke(p2);x.restore();x.fillStyle='#d8ff3d';x.fill(p2);x.lineWidth=26;x.strokeStyle=K;x.stroke(p2);
-  x.rotate(-.1);x.fillStyle=K;x.textAlign='center';x.font=`900 230px ${F}`;x.fillText(String(q.n),505,600);x.font=`900 92px ${F}`;x.fillText(q.t&&s.id!=='show'?'/ '+q.t+' '+t('件'):t('件'),505,740);x.restore();x.textAlign='left';
+  x.rotate(-.1);x.fillStyle=K;x.textAlign='center';x.font=`900 230px ${F}`;x.fillText(String(q.n),505,600);x.font=`900 92px ${F}`;x.fillText(q.t&&s.id!=='show'?'/ '+q.t+' '+tU(q.t):tU(q.n),505,740);x.restore();x.textAlign='left';
   // 底部品牌
   {x.font=`900 30px ${F}`;const bt='SHOUGAYI · '+t('收尬意'),bw=x.measureText(bt).width;x.font=`700 24px ${F}`;const dt=fmtD(today()),dw=x.measureText(dt).width;x.fillStyle=K;rrect(x,70,H-104,bw+dw+70,58,29);x.fill();x.fillStyle='#d8ff3d';x.font=`900 30px ${F}`;x.fillText(bt,98,H-64);x.fillStyle='#fff';x.font=`700 24px ${F}`;x.fillText(dt,98+bw+16,H-66)}
   return c}
@@ -4093,7 +4094,7 @@ async function ogCover(sel){const its=items.filter(i=>sel.get(i.seriesId)?.has(i
   if(hero){x.save();x.translate(600,330);x.rotate(-.04);await K.sticker(x,thumb(hero),440,1.1);x.restore()}
   const nm=ss.length===1?ss[0].name:(ss.map(z=>z.name).join('、')||t('我的收藏'));x.save();x.translate(100,124);x.rotate(-.05);K.bigTitle(x,apCut(nm,30),0,0,560,64);x.restore();
   const on=prof().name;if(on){x.save();x.translate(104,152);x.rotate(-.05);x.font=`900 26px ${F}`;const tt=t('{n} 分享了',{n:on});K.tag(x,tt,(x.measureText(tt).width+29)/2,0,26,'#ff7ad9','#fff',300);x.restore()}
-  const n=its.length;K.logo02(x,1050,124,.2,.12,String(n),t('件'));K.icon(x,96,H-112,64);
+  const n=its.length;K.logo02(x,1050,124,.2,.12,String(n),tU(n));K.icon(x,96,H-112,64);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.88))}
 async function upCover(tok,blob){const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:`ShouGaYi-cover-${Date.now().toString(36)}.jpg`,mimeType:'image/jpeg'})],{type:'application/json'}));fd.append('file',blob);
   const id=(await xhr('POST','https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',tok,fd,null)).id;await xhr('POST',`https://www.googleapis.com/drive/v3/files/${id}/permissions`,tok,JSON.stringify({role:'reader',type:'anyone'}),'application/json');return id}
@@ -4614,7 +4615,7 @@ function paintDetEx(){const it=detIt,b=$('#detEx');if(!it)return;const can=!it.e
   const on=onShow(it);b.className='det-b pri'+(on?' off':'');b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>${t(on?'移出展覽':'加入展覽')}</span>`}
 async function openDet(it){detIt=it;const sr=S().find(x=>x.id===it.seriesId);
   $('#detName').textContent=dName(it);$('#detSt').textContent=t(it.want?'想要':'已收');$('#detSt').classList.toggle('w',!!it.want);
-  $('#detSer').textContent=sr?.name||'';const no=it.slot?'No.'+String(it.slot).padStart(2,'0')+(sr?.total?' / '+t('共 {t} 款',{t:sr.total}):''):'';$('#detNo').textContent=no;$('#detNoR').hidden=!no;$('#detDt').textContent=it.date&&!it.want?fmtD(it.date):'';$('#detDtR').hidden=!(it.date&&!it.want);
+  $('#detSer').textContent=sr?.name||'';const no=it.slot?'No.'+String(it.slot).padStart(2,'0')+(sr?.total?(LANG==='en'?' of '+sr.total:' / '+t('共 {t} 款',{t:sr.total})):''):'';$('#detNo').textContent=no;$('#detNoR').hidden=!no;$('#detDt').textContent=it.date&&!it.want?fmtD(it.date):'';$('#detDtR').hidden=!(it.date&&!it.want);
   $('#detFull').hidden=!it.file;paintDetEx();$('#dDet').showModal();$('#dDet').scrollTop=0;document.activeElement?.blur?.();
   if(!detV)detV=new Viewer($('#detView'),{fill:1.05});
   if(detV.flat)detV.fallback=thumb(it)||'';
@@ -4843,7 +4844,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.14-r158';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.16-r159';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
