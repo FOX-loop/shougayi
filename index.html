@@ -16,8 +16,8 @@
 <meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="en_US">
 <link rel="alternate" hreflang="zh-Hant" href="https://shougayi.foxloopapps.com/"><link rel="alternate" hreflang="zh-Hans" href="https://shougayi.foxloopapps.com/zh-cn/"><link rel="alternate" hreflang="en" href="https://shougayi.foxloopapps.com/en/">
 <meta property="og:url" content="https://shougayi.foxloopapps.com/">
-<meta property="og:image" content="https://shougayi.foxloopapps.com/icons/og.png?v=4">
-<meta property="og:image:alt" content="萊姆綠展台上的立體兔子公仔">
+<meta property="og:image" content="https://shougayi.foxloopapps.com/icons/og.png?v=5">
+<meta property="og:image:alt" content="收尬意圖示：寫著「收」的牛皮紙檔案夾，旁邊是「來看看我的收藏，也來打造你的吧！」">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=4">
@@ -2414,6 +2414,90 @@ html.book #dDet #detEx{display:none!important}
 
 html.book #dDet .bk-exn{margin:14px 0 4px;padding:8px 12px;border-left:3px solid #b8432f;background:rgba(184,67,47,.06);color:#6b4a35;font:400 13px/1.6 "LXGW WenKai TC","Noto Sans TC",sans-serif}
 html.book #dDet .bk-exn[hidden]{display:none}
+/* r169 分享連結頁（朋友打開）：收藏冊風格 */
+html.book.viewer .page{padding-right:0!important}
+html.book.viewer .app>.top{display:flex!important;align-items:center;gap:10px;padding:22px 6px 2px!important;height:auto!important;position:static!important}
+html.book.viewer .top .ava{width:34px!important;height:34px!important;background:url(icons/icon.svg?v=4) center/cover!important;box-shadow:0 1px 3px rgba(80,50,20,.25)!important;border-radius:9px!important}
+html.book.viewer .top .ava::after{content:none!important}
+html.book.viewer .top #hTitle{font-size:0!important;transform:none!important}
+html.book.viewer .top #hTitle::after{content:none!important}
+html.book.viewer .top #hTitle::before{content:attr(data-vw)!important;font:900 19px/1 "Noto Serif TC","Noto Serif SC",serif!important;letter-spacing:3px;color:#3a2a1e}
+html.book.viewer #bSet,html.book.viewer #bkTabs,html.book.viewer #bkClose,html.book.viewer #bkCh .wax,html.book.viewer #bkCh [data-chedit],html.book.viewer #bkCh [data-chshare],html.book.viewer #bkHero .hq [data-t="edit"]{display:none!important}
+html.book.viewer:not(.multi) #bkCh [data-chback]{visibility:hidden}
+html.book.viewer .sh-by{margin:4px 8px 6px!important;padding:0 0 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;border-bottom:1px solid #e3d5bb!important;font:400 15px/1.5 "LXGW WenKai TC",serif!important;color:#6b5240!important;text-align:left!important}
+html.book.viewer #pSeries.on{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 2px!important;margin:0!important}
+html.book.viewer #bkCh .bar{height:40px}
+html.book .sh-cta,html.book.viewer .sh-cta,html.book #shLoad .sh-cta{gap:14px;margin:34px 4px 18px;padding:14px 16px 14px 14px;border:1px solid #d9c6a3!important;border-radius:6px;background:#fbf6ea!important;color:#3a2a1e!important;box-shadow:0 1px 2px rgba(80,55,25,.12)!important;font:600 15px/1.4 "Noto Serif TC","Noto Serif SC",serif!important;text-decoration:none}
+html.book .sh-cta img{width:44px!important;height:44px!important;border:0!important;border-radius:11px!important;box-shadow:0 1px 3px rgba(80,50,20,.25)!important}
+html.book .sh-cta svg{color:#8a5a2b}
+html.book .sh-cta:active{transform:translateY(1px)}
+html.book #shLoad{background:#f4ecd8!important}
+html.book #shLoad img{width:76px;height:76px;border:0!important;border-radius:18px!important;box-shadow:0 2px 6px rgba(80,50,20,.22)!important;animation:none!important}
+html.book #shLoad i{width:26px;height:26px;border:2px solid #e3d5bb!important;border-top-color:#8a5a2b!important;border-radius:50%!important;background:none!important;animation:shSpin .9s linear infinite!important}
+html.book #shLoad b{font:600 15px/1.5 "Noto Serif TC","Noto Serif SC",serif!important;color:#5a4636!important}
+html.book #shLoad .sh-retry{border:1px solid #d9c6a3;border-radius:99px;background:#fbf6ea;color:#5a4330;padding:8px 18px;font:500 14px "Noto Sans TC",sans-serif}
+/* r169 收藏月報（限動式）：收藏冊紙頁風格 */
+html.book #dRep,html.book #dRep::backdrop{background:#2b1d12}
+html.book #dRep .rp{--rb:#f4ecd8;color:#3a2a1e;font-family:"Noto Sans TC","Noto Sans SC",sans-serif}
+html.book #dRep .rp.org{--rb:#efe2c6}html.book #dRep .rp.pink{--rb:#f3e7d3}html.book #dRep .rp.vio{--rb:#ece4d4}html.book #dRep .rp.paper,html.book #dRep .rp.lime{--rb:#f4ecd8}
+html.book #dRep .rp.ink{--rb:#3b2417;color:#f3e6c8}
+html.book #dRep .rp::before{background:repeating-linear-gradient(transparent 0 31px,rgba(150,120,80,.12) 31px 32px)!important;animation:none!important;inset:0!important}
+html.book #dRep .rp.ink::before{background:none!important}
+html.book #dRep .rp-bars i{background:rgba(90,60,30,.18)}html.book #dRep .rp-bars b{background:#6b5240}
+html.book #dRep .rp.ink .rp-bars i{background:rgba(243,230,200,.2)}html.book #dRep .rp.ink .rp-bars b{background:#ecc97f}
+html.book #dRep .rp-brand,html.book #dRep .rp.ink .rp-brand{background:none;color:inherit;padding:0;font:900 15px/1 "Noto Serif TC","Noto Serif SC",serif;letter-spacing:4px;opacity:.75}
+html.book #dRep .rp-x{border:1px solid #d9c6a3;border-radius:50%;background:#fbf6ea;box-shadow:0 1px 2px rgba(80,55,25,.12);color:#5a4330}
+html.book #dRep .rp-k,html.book #dRep .rp.ink .rp-k{background:none;color:inherit;opacity:.7;padding:0;transform:none;border-radius:0;font:500 15px/1.4 "Noto Sans TC","Noto Sans SC",sans-serif;letter-spacing:4px}
+html.book #dRep .rp-big,html.book #dRep .rp-t{font-family:"Noto Serif TC","Noto Serif SC",serif;letter-spacing:0}
+html.book #dRep .rp-num,html.book #dRep .rp.ink .rp-num{font:900 132px/.95 "Noto Serif TC","Noto Serif SC",serif;letter-spacing:-.02em;-webkit-text-stroke:0;color:inherit;text-shadow:none}
+html.book #dRep .rp.ink .rp-num{color:#ecc97f}
+html.book #dRep .rp-u{font:600 20px "Noto Serif TC","Noto Serif SC",serif}
+html.book #dRep .rp-tag,html.book #dRep .rp-tag.up{transform:none!important;border:1px solid #d9c6a3;border-radius:99px;background:#fbf6ea;box-shadow:none;color:#5a4330;font:500 14px "Noto Sans TC","Noto Sans SC",sans-serif;padding:5px 12px}
+html.book #dRep .rp-tag.up{color:#8a3a20;border-color:#e2b8a0}
+html.book #dRep .rp-thumbs i,html.book #dRep .rp-pol,html.book #dRep .rp-pol i{border:0;border-radius:2px}
+html.book #dRep .rp-thumbs i{border:5px solid #fffdf7;box-shadow:0 2px 5px rgba(80,50,20,.22)}
+html.book #dRep .rp-rank li,html.book #dRep .rp-sum div,html.book #dRep .rp-mo,html.book #dRep .rp-bar{border:1px solid #e0d0b0;border-radius:6px;background:#fbf7ec;box-shadow:0 1px 3px rgba(80,50,20,.1);color:#3a2a1e}
+html.book #dRep .rp-rank em,html.book #dRep .rp-sum div.n b,html.book #dRep .rp-mo small{font-family:"Noto Serif TC","Noto Serif SC",serif}
+html.book #dRep .rp-bar b{background:#8a5a2b;border-right:0}
+html.book #dRep .rp-pol{background:#fffdf7;padding:10px 10px 14px;box-shadow:0 3px 8px rgba(80,50,20,.2);color:#3a2a1e}
+html.book #dRep .rp-pol small{color:#b8432f}html.book #dRep .rp-pol b{font:400 16px "LXGW WenKai TC",serif}
+html.book #dRep .rp-mo b{border:0;background:#e3d5bb}html.book #dRep .rp-mo b.has{background:#c9a26a}html.book #dRep .rp-mo b.hot{background:#b8432f}
+html.book #dRep .rp-pers{background:none;border:0;box-shadow:none;padding:0;color:#b8432f;font-family:"LXGW WenKai TC",serif;font-weight:700}
+html.book #dRep .rp.ink .rp-pers{color:#ecc97f}
+html.book #dRep .rp-acts button{border:1px solid #d9c6a3;border-radius:99px;background:#fbf6ea;color:#5a4330;box-shadow:none;font:600 16px "Noto Sans TC","Noto Sans SC",sans-serif}
+html.book #dRep .rp-acts .pri{background:#3b2417;border-color:#3b2417;color:#f3d38a}
+html.book #dRep .rp.ink .rp-acts .pri{background:#ecc97f;border-color:#ecc97f;color:#3b2417}
+html.book #dRep .rp-sw button{border:1px solid #d9c6a3;border-radius:50%;background:#fbf6ea;box-shadow:none;color:#5a4330}
+html.book #dRep .rp-say{border:1px solid #d9c6a3!important;background:#fffdf7!important;box-shadow:0 2px 6px rgba(80,50,20,.15)!important;color:#3a2a1e!important;font-family:"LXGW WenKai TC",serif!important;font-weight:400!important;transform:none!important}
+html.book #dRep .rp-m img{filter:drop-shadow(0 8px 10px rgba(60,35,15,.25))}
+html.book #dRep .rp-deco{opacity:.9}
+html.book #dRep .rp-st.cut img{filter:drop-shadow(0 4px 6px rgba(60,35,15,.28))}
+html.book #dRep .rp-st.br{display:none!important}
+html.book #dRep .rp-st.sq img{border:6px solid #fffdf7;border-radius:2px;box-shadow:0 3px 8px rgba(80,50,20,.25)}
+html.book #dRep .rp-conf i{border:0;border-radius:1px}
+/* r169 分享卡對話框 */
+html.book #dShare h3{font:900 22px "Noto Serif TC","Noto Serif SC",serif!important}
+html.book #dShare .sh-scope{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;font:400 14px/1.5 "LXGW WenKai TC",serif!important;color:#6b5240!important}
+html.book #dShare .sh-st{gap:8px}
+html.book #dShare .sh-st button{border:1px solid #d9c6a3!important;border-radius:8px!important;background:#fbf6ea!important;box-shadow:none!important;color:#5a4330!important;transform:none!important}
+html.book #dShare .sh-st button b{font:600 15px "Noto Serif TC","Noto Serif SC",serif!important}
+html.book #dShare .sh-st button small{font:400 11px "Noto Sans TC","Noto Sans SC",sans-serif!important;color:#9a8068!important}
+html.book #dShare .sh-st button.on{background:#3b2417!important;border-color:#3b2417!important;color:#f3d38a!important}
+html.book #dShare .sh-st button.on small{color:#d9c09a!important}
+html.book #dShare .sh-hb{border:1px solid #d9c6a3!important;border-radius:99px!important;background:#fbf6ea!important;box-shadow:none!important;color:#5a4330!important;font:500 13px "Noto Sans TC","Noto Sans SC",sans-serif!important}
+html.book #dShare .shwrap{border:0!important;border-radius:4px!important;background:none!important;box-shadow:0 4px 16px rgba(80,50,20,.16)!important;padding:0!important;overflow:hidden}
+html.book #dShare .shwrap img{display:block;border-radius:0!important;border:0!important;box-shadow:none!important}
+html.book #dShare .foot .btn{border:1px solid #d9c6a3!important;border-radius:99px!important;background:#fbf6ea!important;box-shadow:none!important;color:#5a4330!important;font:600 15px "Noto Sans TC","Noto Sans SC",sans-serif!important;transform:none!important}
+html.book #dShare .foot .btn.pri{background:#3b2417!important;border-color:#3b2417!important;color:#f3d38a!important}
+html.book #dShare .sh-hl button{border:1px solid #d9c6a3!important;border-radius:6px!important;box-shadow:none!important}
+html.book #dShare .sh-hl button.on{outline:2px solid #8a5a2b!important;outline-offset:1px}
+/* r169 設定頁修正 */
+html.book .bk-colo .stamp{position:static!important;left:auto!important;bottom:auto!important;border-radius:6px!important;width:58px!important;height:58px!important;border-width:2px!important;box-shadow:none!important;background:none!important;padding:0!important}
+html.book .bk-colo{padding-bottom:6px}
+html.book #pSet .acct.lang .acct-tx{flex:none;min-width:3em}html.book #pSet .acct.lang .acct-tx b{white-space:nowrap}
+html.book #pSet .acct.lang .seg{margin-left:auto}
+html.book #pSet .acct.lang .seg button{white-space:nowrap;padding-left:10px;padding-right:10px}
+html.book #pSet .acct:has(.bak-b){flex-wrap:wrap}html.book #pSet .acct:has(.bak-b) .acct-tx{flex:1 1 calc(100% - 70px)}html.book #pSet .acct:has(.bak-b) .bak-b{margin-left:auto}
 </style>
 </head>
 <body>
@@ -2630,7 +2714,7 @@ html.book #dDet .bk-exn[hidden]{display:none}
 <dialog id="dFull" class="full"><div class="fv" id="fullView"></div><div id="arUi" hidden><div class="ar-ret" id="arHint"></div><button type="button" class="dot" id="arSpin" aria-label="自動旋轉" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button><button type="button" class="dot" id="arX" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button><small id="arMsg"></small></div><div id="fxUi"><div class="fx-bar" id="fxBar"><div class="seg" id="fxSeg"><button type="button" data-p="0" aria-label="原本"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 9.5c1-1.6 2.6-2.4 4.5-2.2"/></svg></button><button type="button" data-p="2" aria-label="平面像素"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="3"/><rect x="6" y="6" width="12" height="3"/><rect x="3" y="9" width="18" height="6"/><rect x="6" y="15" width="12" height="3"/><rect x="9" y="18" width="6" height="3"/></svg></button><button type="button" data-p="3" aria-label="3D 像素"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.2v8.6L12 20l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V20M8.2 5.1v8.6l7.6 4.2M15.8 5.1v8.6L8.2 17.9M4.5 11.5l7.5 4.2 7.5-4.2"/></svg></button></div><input type="range" id="fxL" min="1" max="5" step="1" value="3" aria-label="像素大小" hidden></div><button type="button" class="dot" id="fxEye" aria-label="隱藏按鈕" aria-pressed="false"><svg class="e1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17.6 17.6 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="dot" id="fxPet" aria-label="小寵物模式" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.2" rx="4.6" ry="3.8"/><ellipse cx="5.6" cy="11" rx="2" ry="2.5"/><ellipse cx="18.4" cy="11" rx="2" ry="2.5"/><ellipse cx="9" cy="6.6" rx="2" ry="2.6"/><ellipse cx="15" cy="6.6" rx="2" ry="2.6"/></svg></button></div><small id="fullMsg"></small><div class="fv-top"><b id="fullName"></b><button type="button" class="dot" id="bAR" aria-label="AR" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.2v8.6L12 20l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V20"/></svg></button><button type="button" class="dot" id="fullX" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></dialog>
 <dialog id="dShare" class="share"><form method="dialog">
   <h3>分享卡</h3>
-  <p class="sh-scope" id="shScope"></p><div class="sh-st" id="shSt"><button type="button" data-st="B"><b>英雄海報</b><small>適合發限動</small></button><button type="button" data-st="C"><b>收藏卡冊</b><small>適合給朋友慢慢逛</small></button><button type="button" data-st="A"><b>散落貼紙</b><small>適合每件都想秀</small></button></div><div class="sh-hero"><button type="button" class="sh-hb" id="shHeroB">更換主打收藏</button><div class="sh-hl" id="shHero" hidden></div></div><div class="shwrap"><img id="shImg" alt="系列分享卡"><p class="msg" id="shMsg">製作中…</p></div>
+  <p class="sh-scope" id="shScope"></p><div class="sh-st" id="shSt"><button type="button" data-st="B"><b>封面海報</b><small>適合發限動</small></button><button type="button" data-st="C"><b>圖鑑頁</b><small>適合給朋友慢慢逛</small></button><button type="button" data-st="A"><b>檔案夾</b><small>適合每件都想秀</small></button></div><div class="sh-hero"><button type="button" class="sh-hb" id="shHeroB">更換主打收藏</button><div class="sh-hl" id="shHero" hidden></div></div><div class="shwrap"><img id="shImg" alt="系列分享卡"><p class="msg" id="shMsg">製作中…</p></div>
   <div class="foot"><button type="button" class="btn" id="shDl">下載圖片</button><button type="button" class="btn pri" id="shGo" hidden>分享</button><button class="btn">關閉</button></div>
 </form></dialog>
 
@@ -2676,7 +2760,7 @@ en:{
 '複製圖片':'Copy image','已複製圖片':'Image copied',
 '分享了 {n} 件':'{n} items shared',
 '更多資料':'More details','日期、價格、地點、重複、備註':'Date, price, place, extras, notes',
-'有 {n} 件收藏！':'{n} items collected!','英雄海報':'Hero poster','適合發限動':'Great for Stories','收藏卡冊':'Card binder','適合給朋友慢慢逛':'Great for friends to browse','散落貼紙':'Sticker scatter','適合每件都想秀':'Show off every piece','更換主打收藏':'Change featured item',
+'有 {n} 件收藏！':'{n} items collected!','封面海報':'Cover poster','適合發限動':'Great for Stories','圖鑑頁':'Album page','適合給朋友慢慢逛':'Great for friends to browse','檔案夾':'Case file','適合每件都想秀':'Show off every piece','更換主打收藏':'Change featured item',
 '共 {n} 件':'{n} items','件':'items',
 '下載圖片':'Download image','我的展覽':'My display','這張卡會放 {n} 件：{l}':'This card shows {n} items: {l}','這件收藏沒有照片或 3D 模型，顯示文字卡':'This item has no photo or 3D model, so its text card is shown',
 '收藏成功':'Collected!','{s}有新的收藏！':'New in {s}!',
@@ -2697,7 +2781,7 @@ en:{
 '複製圖片':'复制图片','已複製圖片':'已复制图片',
 '分享了 {n} 件':'分享了 {n} 件',
 '更多資料':'更多资料','日期、價格、地點、重複、備註':'日期、价格、地点、重复、备注',
-'有 {n} 件收藏！':'有 {n} 件收藏！','英雄海報':'英雄海报','適合發限動':'适合发快拍','收藏卡冊':'收藏卡册','適合給朋友慢慢逛':'适合给朋友慢慢逛','散落貼紙':'散落贴纸','適合每件都想秀':'适合每件都想秀','更換主打收藏':'更换主打收藏',
+'有 {n} 件收藏！':'有 {n} 件收藏！','封面海報':'封面海报','適合發限動':'适合发快拍','圖鑑頁':'图鉴页','適合給朋友慢慢逛':'适合给朋友慢慢逛','檔案夾':'档案夹','適合每件都想秀':'适合每件都想秀','更換主打收藏':'更换主打收藏',
 '共 {n} 件':'共 {n} 件','件':'件',
 '下載圖片':'下载图片','我的展覽':'我的展览','這張卡會放 {n} 件：{l}':'这张卡会放 {n} 件：{l}','這件收藏沒有照片或 3D 模型，顯示文字卡':'这件收藏没有照片或 3D 模型，显示文字卡',
 '收藏成功':'收藏成功','{s}有新的收藏！':'{s}有新的收藏！',
@@ -5416,7 +5500,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r168';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.17-r169';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -5653,7 +5737,7 @@ const APP_VER='2026.12.17-r168';$('#appVer').textContent='v'+APP_VER;
     tb.setAttribute('aria-label',T('系列標籤'));rb.setAttribute('aria-label',T('闔上收藏冊，回到封面'));rb.firstElementChild.textContent=T('闔上');
     if(!cv.hidden)paintCover();paintToc();if(pg('pSeries')?.classList.contains('on'))paintCh()}
   const tick=()=>{
-    const ok=typeof BOOTED==='undefined'||BOOTED;
+    const ok=typeof BOOTED==='undefined'||BOOTED||(typeof VIEW!=='undefined'&&VIEW);
     if(!ok)return;
     if(LG()!==lastLG){lastLG=LG();relang()}
     paintTabs();addSndRow();addColo();addGate();nameStep();hookAlb();const ts=JSON.stringify(ser().map(x=>[x.id,x.name,col(x.id),full(x)]));if(ts!==toc.__s){toc.__s=ts;paintToc()}if(!toc.isConnected)paintToc();if(pg('pSeries')?.classList.contains('on')&&!ch.isConnected)paintCh();
@@ -5667,8 +5751,8 @@ const APP_VER='2026.12.17-r168';$('#appVer').textContent='v'+APP_VER;
 ;(function(){
   const H=document.documentElement;if(!H.classList.contains('book'))return;
   const LG=()=>{try{return LANG}catch(_){return 'zh-TW'}};
-  const D={'收藏檔案':['收藏档案','CASE FILE'],'本章展示':['本章展示','Featured'],'上一件':['上一件','Previous'],'下一件':['下一件','Next'],'查看這件收藏':['查看这件收藏','Open this item'],'編輯':['编辑','Edit'],'全螢幕':['全屏','Full screen'],'AR':['AR','AR'],'這是範例收藏，不能編輯。新增你自己的收藏就可以編輯囉。':['这是示例收藏，不能编辑。新增你自己的收藏就可以编辑了。','This is a sample item and can’t be edited. Add your own item to edit it.']};
-  const T=k=>{const l=LG(),d=D[k];return l==='en'?(d?d[1]:k):l==='zh-CN'?(d?d[0]:k):k};
+  const D={'收藏檔案':['收藏档案','CASE FILE'],'本章展示':['本章展示','Featured'],'上一件':['上一件','Previous'],'下一件':['下一件','Next'],'查看這件收藏':['查看这件收藏','Open this item'],'編輯':['编辑','Edit'],'全螢幕':['全屏','Full screen'],'AR':['AR','AR'],'收尬意':['收尬意','ShouGaYi'],'你的 3D 收藏冊':['你的 3D 收藏册','Your 3D collection book'],'已收 {n} / {t} 件':['已收 {n} / {t} 件','{n} of {t} collected'],'共 {n} 件':['共 {n} 件','{n} items'],'已收':['已收','GOT'],'還有 {n} 件':['还有 {n} 件','+{n} more'],'這是範例收藏，不能編輯。新增你自己的收藏就可以編輯囉。':['这是示例收藏，不能编辑。新增你自己的收藏就可以编辑了。','This is a sample item and can’t be edited. Add your own item to edit it.']};
+  const T=(k,v)=>{const l=LG(),d=D[k];let r=l==='en'?(d?d[1]:k):l==='zh-CN'?(d?d[0]:k):k;if(v)r=r.replace(/\{(\w+)\}/g,(m,n)=>n in v?v[n]:m);return r};
   const pg=id=>document.getElementById(id);
   // 詳情檔案夾：夾頁標籤寫編號、抬頭寫「收藏檔案」
   setInterval(()=>{const d=pg('dDet');if(!d||!d.open)return;let it=null;try{it=detIt}catch(_){}const no=it?.slot?'No.'+String(it.slot).padStart(2,'0'):'No.—';if(d.dataset.no!==no)d.dataset.no=no;const h=d.querySelector('.det-top h3');if(h&&h.textContent!==T('收藏檔案')){h.setAttribute('data-i18n-skip','');h.textContent=T('收藏檔案')}
@@ -5756,6 +5840,139 @@ const APP_VER='2026.12.17-r168';$('#appVer').textContent='v'+APP_VER;
   const busy=()=>!!document.querySelector('dialog[open]');
   setInterval(()=>{fixStage();if(busy()){HD.live=false;return}place()},500);
   let mo=null;const hook=()=>{const sp=pg('pSeries');if(sp&&!mo){mo=new MutationObserver(()=>{if(!hero.isConnected||hero.previousElementSibling?.className!=='hd')place()});mo.observe(sp,{childList:true,subtree:true})}};setInterval(hook,1000);
+  // ---- r169 分享卡：收藏冊風格（B 封面海報、C 圖鑑頁、A 檔案夾） ----
+  if(typeof CardKit!=='undefined'){
+    const PAPER='#f4ecd8',SHEET='#fbf7ec',INK='#3a2a1e',BROWN='#6b5240',MUTE='#9a8068',LINE='#e3d5bb',KR='#c9a26a',KRD='#a97f45',RED='#b8432f',PH='#efe4cc';
+    const SERIF='"Noto Serif TC","Noto Serif SC",serif',HAND='"LXGW WenKai TC","Noto Serif TC",serif',SANS='"Noto Sans TC","Noto Sans SC",system-ui,sans-serif';
+    const fit=(x,s,w)=>{if(x.measureText(s).width<=w)return s;let o=s;while(o.length>1&&x.measureText(o+'…').width>w)o=o.slice(0,-1);return o+'…'};
+    const fitFont=(x,s,w,fs,min,font)=>{while(fs>min){x.font=font(fs);if(x.measureText(s).width<=w)break;fs-=2}x.font=font(fs);return fs};
+    const spaced=(x,s,X,Y,sp,align='center')=>{const ch=[...s],w=ch.reduce((a,c)=>a+x.measureText(c).width,0)+sp*(ch.length-1);let cx=align==='center'?X-w/2:align==='right'?X-w:X;const al=x.textAlign;x.textAlign='left';for(const c of ch){x.fillText(c,cx,Y);cx+=x.measureText(c).width+sp}x.textAlign=al};
+    const soft=(x,b=26,y=8,a=.16)=>{x.shadowColor=`rgba(80,50,20,${a})`;x.shadowBlur=b;x.shadowOffsetY=y};
+    const noSh=x=>{x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0};
+    async function photo(x,it,X,Y,w,h){x.save();x.fillStyle=PH;x.fillRect(X,Y,w,h);const u=thumb(it),im=await loadImg(u);
+      if(im){x.beginPath();x.rect(X,Y,w,h);x.clip();
+        const t=document.createElement('canvas');t.width=t.height=8;const tx=t.getContext('2d');tx.drawImage(im,0,0,8,8);const dd=tx.getImageData(0,0,8,8).data;let al=false;for(const k of [0,7,56,63])if(dd[k*4+3]<20){al=true;break}
+        if(al||!it.file){const r=Math.min(w*.84/im.width,h*.84/im.height);x.drawImage(im,X+(w-im.width*r)/2,Y+(h-im.height*r)/2,im.width*r,im.height*r)}
+        else{const r=Math.max(w/im.width,h/im.height);x.drawImage(im,X+(w-im.width*r)/2,Y+(h-im.height*r)/2,im.width*r,im.height*r)}}
+      x.restore()}
+    const corners=(x,X,Y,w,h,s=26,c='#c4ab84')=>{x.fillStyle=c;for(const [a,b,dx,dy] of [[X,Y,1,1],[X+w,Y,-1,1],[X,Y+h,1,-1],[X+w,Y+h,-1,-1]]){x.beginPath();x.moveTo(a-dx*4,b-dy*4);x.lineTo(a+dx*s,b-dy*4);x.lineTo(a-dx*4,b+dy*s);x.closePath();x.fill()}};
+    const clip_=(x,X,Y,s=1)=>{x.save();x.translate(X,Y);x.scale(s,s);x.lineCap='round';x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#8e959c';x.beginPath();x.moveTo(0,70);x.lineTo(0,-10);x.arc(16,-10,16,Math.PI,0);x.lineTo(32,90);x.arc(10,90,22,0,Math.PI);x.lineTo(-12,10);x.stroke();x.restore()};
+    const tape=(x,cx,cy,w,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle='rgba(246,236,206,.86)';x.fillRect(-w/2,-17,w,34);x.fillStyle='rgba(160,130,80,.12)';for(let i=-w/2;i<w/2;i+=9)x.fillRect(i,-17,1.5,34);x.restore()};
+    let ICON=null;const icon=async()=>ICON||(ICON=await loadImg('icons/icon-192.png?v=4'));
+    async function footer(x,X,Y,W_){const ic=await icon();if(ic){x.save();soft(x,6,2,.2);x.beginPath();x.roundRect?x.roundRect(X,Y,60,60,14):x.rect(X,Y,60,60);x.clip();noSh(x);x.drawImage(ic,X,Y,60,60);x.restore()}
+      x.fillStyle=INK;x.textAlign='left';x.font=`900 28px ${SERIF}`;x.fillText(T('收尬意'),X+78,Y+30);x.fillStyle=MUTE;x.font=`400 19px ${SANS}`;x.fillText(T('你的 3D 收藏冊'),X+78,Y+56);
+      x.textAlign='right';x.font=`400 22px ${SANS}`;x.fillText(fmtD(today()),X+W_,Y+40);x.textAlign='left'}
+    const progTxt=(s,q)=>q.t&&s.id!=='show'?T('已收 {n} / {t} 件',{n:q.n,t:q.t}):T('共 {n} 件',{n:q.n});
+    const label=s=>s.id==='show'?t('分享收藏'):t('我的圖鑑');
+    const mk=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;return [c,c.getContext('2d')]};
+    const fonts=async()=>{try{await Promise.all([`900 40px "Noto Serif TC"`,`900 40px "Noto Serif SC"`,`400 40px "LXGW WenKai TC"`].map(f=>document.fonts.load(f,'收藏冊已收件')));await document.fonts.ready}catch(_){}};
+    const pick=d=>{const its=(d.all||d.l).filter(i=>!i.want&&thumb(i));return {its,pics:its.filter(i=>i.file)}};
+
+    // B：封面海報——一件主角收藏放在大拍立得裡，上方章名、下方署名
+    CardKit.B=async function(d){await fonts();const {s,q}=d,{its,pics}=pick(d);const [c,x]=mk();const W=1080,H=1350,cc=col(s.id)||BROWN;
+      x.fillStyle=PAPER;x.fillRect(0,0,W,H);
+      x.fillStyle=MUTE;x.font=`500 24px ${SANS}`;spaced(x,label(s),W/2,118,10);
+      x.fillStyle=INK;fitFont(x,s.name,860,86,48,f=>`900 ${f}px ${SERIF}`);x.textAlign='center';x.fillText(fit(x,s.name,860),W/2,222);
+      x.fillStyle='#8a5a2b';x.fillRect(W/2-34,252,68,3);
+      x.fillStyle=BROWN;x.font=`400 32px ${HAND}`;x.fillText(progTxt(s,q),W/2,312);x.textAlign='left';
+      const hero=pics.find(i=>i.id===CARD_HERO)||pics[0]||its[0];
+      if(hero){x.save();x.translate(W/2,760);x.rotate(-.025);const PW=620,PHh=740;soft(x,40,14,.2);x.fillStyle='#fffdf7';x.fillRect(-PW/2,-PHh/2,PW,PHh);noSh(x);
+        await photo(x,hero,-PW/2+30,-PHh/2+30,PW-60,PW-60);
+        x.fillStyle=INK;x.textAlign='center';x.font=`400 40px ${HAND}`;const nm=cardNm(hero,its.indexOf(hero));x.fillText(fit(x,nm,PW-80),0,PHh/2-82);
+        const meta=[hero.slot?'No.'+String(hero.slot).padStart(2,'0'):'',hero.date?fmtD(hero.date):''].filter(Boolean).join('  ·  ');x.fillStyle=MUTE;x.font=`400 22px ${SANS}`;if(meta)x.fillText(meta,0,PHh/2-38);x.textAlign='left';
+        clip_(x,-PW/2+70,-PHh/2-34,1.1);x.restore()}
+      x.fillStyle=LINE;x.fillRect(90,1196,W-180,2);await footer(x,90,1232,W-180);
+      return c};
+
+    // C：圖鑑頁——一頁紙上 3×2 相角圖鑑格，沒收到的是虛線空格
+    CardKit.C=async function(d){await fonts();const {s,q}=d,{its}=pick(d);const [c,x]=mk();const W=1080,H=1350,cc=col(s.id)||BROWN;
+      x.fillStyle=PAPER;x.fillRect(0,0,W,H);
+      x.save();soft(x,34,10,.14);x.fillStyle=SHEET;x.fillRect(56,56,W-112,H-112);x.restore();
+      const L=120,R=W-120;
+      x.fillStyle=MUTE;x.font=`500 22px ${SANS}`;spaced(x,label(s),L,150,8,'left');
+      x.fillStyle=INK;const pt=progTxt(s,q);x.font=`400 30px ${HAND}`;const pw=x.measureText(pt).width;
+      fitFont(x,s.name,R-L-pw-40,68,40,f=>`900 ${f}px ${SERIF}`);x.fillText(fit(x,s.name,R-L-pw-40),L,232);
+      x.fillStyle=BROWN;x.font=`400 30px ${HAND}`;x.textAlign='right';x.fillText(pt,R,230);x.textAlign='left';
+      x.fillStyle=LINE;x.fillRect(L,266,R-L,3);if(q.t&&s.id!=='show'){x.fillStyle='#8a5a2b';x.fillRect(L,266,(R-L)*Math.min(1,q.n/q.t),3)}
+      const cols=3,gap=40,cw=(R-L-gap*(cols-1))/cols,chh=cw+64,top=318;
+      const slots=Math.min(6,Math.max(its.length,q.t&&s.id!=='show'?q.t:0,1)),shown=its.slice(0,6),extra=its.length-6;
+      const nos=new Set(shown.map(i=>i.slot));let free=1;
+      for(let k=0;k<6&&k<Math.max(slots,shown.length);k++){const X=L+(k%cols)*(cw+gap),Y=top+Math.floor(k/cols)*(chh+34),it=shown[k];
+        if(it){x.save();soft(x,10,3,.18);x.fillStyle='#fffdf7';x.fillRect(X,Y,cw,cw);x.restore();await photo(x,it,X+10,Y+10,cw-20,cw-20);corners(x,X,Y,cw,cw);
+          x.fillStyle=INK;x.textAlign='center';x.font=`600 25px ${SERIF}`;x.fillText(fit(x,cardNm(it,k),cw-10),X+cw/2,Y+cw+44);x.textAlign='left'}
+        else{x.save();x.setLineDash([10,9]);x.lineWidth=2;x.strokeStyle='#cdb894';x.strokeRect(X+1,Y+1,cw-2,cw-2);x.restore();x.fillStyle='#b59c80';x.textAlign='center';
+          if(k===5&&extra>0){x.font=`600 40px ${SERIF}`;x.fillText('+'+extra,X+cw/2,Y+cw/2+14)}
+          else{while(nos.has(free))free++;x.font=`400 26px ${HAND}`;x.fillText('No.'+String(free).padStart(2,'0'),X+cw/2,Y+cw/2+10);free++}x.textAlign='left'}}
+      x.fillStyle=LINE;x.fillRect(L,1110,R-L,2);await footer(x,L,1146,R-L);
+      return c};
+
+    // A：檔案夾——牛皮紙檔案夾上，收藏照片用紙膠帶貼著，左上打字標籤
+    CardKit.A=async function(d){await fonts();const {s,q}=d,{its}=pick(d);const [c,x]=mk();const W=1080,H=1350;
+      x.fillStyle=PAPER;x.fillRect(0,0,W,H);
+      // 後片＋分頁
+      x.save();soft(x,30,10,.18);x.fillStyle=KRD;x.beginPath();x.moveTo(60,170);x.lineTo(60,120);x.quadraticCurveTo(60,100,80,100);x.lineTo(380,100);x.quadraticCurveTo(398,100,408,116);x.lineTo(440,170);x.lineTo(1020,170);x.lineTo(1020,1170);x.lineTo(60,1170);x.closePath();x.fill();x.restore();
+      x.fillStyle='#f3e6c8';x.font=`600 30px ${SERIF}`;x.fillText(fit(x,s.name,300),92,152);
+      // 露出的文件
+      x.save();x.translate(560,230);x.rotate(.018);x.fillStyle=SHEET;x.fillRect(-430,-60,860,200);x.fillStyle=LINE;x.fillRect(-370,-12,300,5);x.fillRect(-370,14,420,5);x.restore();
+      // 前片
+      x.save();soft(x,12,-2,.15);x.fillStyle=KR;x.fillRect(60,250,960,920);x.restore();x.fillStyle='rgba(255,240,210,.35)';x.fillRect(60,250,960,3);
+      // 打字標籤
+      x.save();x.translate(110,300);x.rotate(-.012);soft(x,8,2,.2);x.fillStyle=SHEET;x.fillRect(0,0,560,150);noSh(x);
+      x.fillStyle=MUTE;x.font=`500 20px ui-monospace,Menlo,Consolas,monospace`;spaced(x,T('收藏檔案'),26,40,6,'left');
+      x.fillStyle=INK;fitFont(x,s.name,500,46,28,f=>`900 ${f}px ${SERIF}`);x.fillText(fit(x,s.name,510),26,96);
+      x.fillStyle=BROWN;x.font=`400 26px ${HAND}`;x.fillText(progTxt(s,q),26,134);x.restore();
+      // 印章
+      x.save();x.translate(890,372);x.rotate(-.2);x.strokeStyle=RED;x.globalAlpha=.85;x.lineWidth=5;x.beginPath();x.arc(0,0,66,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(0,0,56,0,7);x.stroke();
+      x.fillStyle=RED;x.textAlign='center';x.font=`900 34px ${SERIF}`;x.fillText(T('已收'),0,0);x.font=`600 22px ${SANS}`;x.fillText(String(q.n),0,32);x.restore();x.textAlign='left';
+      // 照片
+      const shown=its.slice(0,6),n=shown.length,cols=n<=2?n:n<=4?2:3,rows=Math.ceil(n/cols)||1,aw=900,ah=640,cw=aw/cols,rh=ah/rows,ps=Math.min(cw-56,rh-80,330);
+      for(let k=0;k<n;k++){const it=shown[k],cx=60+30+cw*(k%cols)+cw/2,cy=500+rh*Math.floor(k/cols)+rh/2;x.save();x.translate(cx,cy);x.rotate([-.035,.025,-.015,.03,-.025,.015][k]);
+        soft(x,12,4,.22);x.fillStyle='#fffdf7';x.fillRect(-ps/2-12,-ps/2-12,ps+24,ps+64);noSh(x);await photo(x,it,-ps/2,-ps/2,ps,ps);
+        x.fillStyle=INK;x.textAlign='center';x.font=`400 ${Math.round(Math.max(20,ps*.085))}px ${HAND}`;x.fillText(fit(x,cardNm(it,k),ps),0,ps/2+38);x.textAlign='left';
+        tape(x,0,-ps/2-12,ps*.42,[.04,-.05,.03,-.03,.05,-.04][k]);x.restore()}
+      if(its.length>6){x.fillStyle='#5a4330';x.font=`600 28px ${SERIF}`;x.textAlign='right';x.fillText(T('還有 {n} 件',{n:its.length-6}),990,1140);x.textAlign='left'}
+      await footer(x,90,1230,W-180);
+      return c};
+    // ---- r169 收藏月報分享圖：收藏冊風格 ----
+    if(typeof repCard==='function')repCard=async function(){const d=RP.d;await fonts();
+      const W=1080,H=1920,[c0]=[document.createElement('canvas')];c0.width=W;c0.height=H;const x=c0.getContext('2d');
+      x.fillStyle=PAPER;x.fillRect(0,0,W,H);x.save();soft(x,40,12,.14);x.fillStyle=SHEET;x.fillRect(60,60,W-120,H-120);x.restore();
+      const L=130,R=W-130;
+      x.fillStyle=MUTE;x.font=`500 26px ${SANS}`;spaced(x,T('收尬意'),L,178,10,'left');
+      const nm=prof().name;if(nm){x.fillStyle=BROWN;x.font=`400 40px ${HAND}`;x.fillText(fit(x,t('{n} 的',{n:nm}),520),L,256)}
+      const l1=d.k==='m'?monName(d.key):d.key,l2=d.k==='m'?t('收藏月報'):t('收藏回顧');x.fillStyle=INK;
+      fitFont(x,l1,520,110,60,f=>`900 ${f}px ${SERIF}`);x.fillText(fit(x,l1,540),L,nm?386:356);fitFont(x,l2,540,110,60,f=>`900 ${f}px ${SERIF}`);x.fillText(fit(x,l2,560),L,nm?508:478);
+      const mi=await loadImg(document.getElementById('rpMi')?.src);if(mi){const s=Math.min(300/mi.width,300/mi.height),w=mi.width*s,h=mi.height*s;x.save();x.translate(820,400);x.rotate(.05);soft(x,24,12,.22);x.drawImage(mi,-w/2,-h/2,w,h);x.restore()}
+      x.fillStyle=LINE;x.fillRect(L,590,R-L,2);
+      x.fillStyle=MUTE;x.font=`500 34px ${SANS}`;x.fillText(t(d.k==='m'?'這個月你收進了':'今年你收進了'),L,676);
+      x.fillStyle=INK;x.font=`900 210px ${SERIF}`;const ns=String(d.n);x.fillText(ns,L-8,888);const nw=x.measureText(ns).width;x.fillStyle=BROWN;x.font=`600 52px ${SERIF}`;x.fillText(t('件收藏'),L+nw+16,880);
+      const mid=W/2;x.fillStyle=LINE;x.fillRect(L,948,R-L,2);x.fillRect(mid,990,2,150);
+      x.fillStyle=MUTE;x.font=`500 32px ${SANS}`;x.fillText(t('集滿'),L,1030);x.fillText(t('活躍天數'),mid+50,1030);
+      x.fillStyle=INK;x.font=`900 100px ${SERIF}`;x.fillText(String(d.done.length),L,1140);x.fillText(String(d.days),mid+50,1140);
+      x.fillStyle=LINE;x.fillRect(L,1190,R-L,2);let y=1270;
+      if(d.top[0]){x.fillStyle=MUTE;x.font=`500 32px ${SANS}`;x.fillText(t('最常收的系列'),L,y);x.fillStyle=INK;x.font=`900 60px ${SERIF}`;x.fillText(fit(x,d.top[0].s.name,R-L),L,y+82);y+=170}
+      x.fillStyle=MUTE;x.font=`500 32px ${SANS}`;x.fillText(t('收藏人格'),L,y);x.fillStyle=RED;x.font=`400 64px ${HAND}`;x.fillText(fit(x,d.pers.t,R-L),L,y+86);
+      const th=d.got.slice(-5),n=th.length,ps=136,gap=(R-L-ps*5)/4;
+      for(let k=0;k<n;k++){const it=th[k],cx=L+ps/2+k*(ps+gap),cy=1645;x.save();x.translate(cx,cy);x.rotate([-.04,.03,-.02,.04,-.03][k]);soft(x,10,4,.2);x.fillStyle='#fffdf7';x.fillRect(-ps/2-10,-ps/2-10,ps+20,ps+20);noSh(x);await photo(x,it,-ps/2,-ps/2,ps,ps);x.restore()}
+      await footer(x,L,1764,R-L);
+      return c0};
+    // ---- r169 分享連結預覽圖（每個分享各自的封面）：收藏冊風格 ----
+    if(typeof ogCover==='function')ogCover=async function(sel){await fonts();
+      const its=items.filter(i=>sel.get(i.seriesId)?.has(i.id)&&!i.want&&thumb(i)),hero=its.find(i=>i.file)||its[0];const ss=[...sel].filter(([,v])=>v.size).map(([k])=>series.find(x=>x.id===k)).filter(Boolean);
+      const W=1200,H=630,c0=document.createElement('canvas');c0.width=W;c0.height=H;const x=c0.getContext('2d');
+      x.fillStyle=PAPER;x.fillRect(0,0,W,H);x.save();soft(x,30,10,.14);x.fillStyle=SHEET;x.fillRect(40,40,W-80,H-80);x.restore();
+      const L=110,TW=hero?560:900;
+      const on=prof().name;x.fillStyle=MUTE;x.font=`500 22px ${SANS}`;spaced(x,on?t('{n} 分享了',{n:on}):T('收藏檔案'),L,140,on?3:8,'left');
+      const nm=ss.length===1?ss[0].name:(ss.map(z=>z.name).join('、')||t('我的收藏'));x.fillStyle=INK;fitFont(x,nm,TW,84,44,f=>`900 ${f}px ${SERIF}`);x.fillText(fit(x,nm,TW),L-4,250);
+      x.fillStyle='#8a5a2b';x.fillRect(L,290,60,3);
+      x.fillStyle=BROWN;x.font=`400 34px ${HAND}`;x.fillText(t('{n} 件收藏',{n:its.length}),L,356);
+      await footer(x,L,470,TW);
+      if(hero){x.save();x.translate(880,315);x.rotate(.03);const PW=330,PHh=400;soft(x,26,10,.22);x.fillStyle='#fffdf7';x.fillRect(-PW/2,-PHh/2,PW,PHh);noSh(x);
+        await photo(x,hero,-PW/2+18,-PHh/2+18,PW-36,PW-36);x.fillStyle=INK;x.textAlign='center';x.font=`400 26px ${HAND}`;x.fillText(fit(x,cardNm(hero,0),PW-40),0,PHh/2-24);x.textAlign='left';
+        clip_(x,-PW/2+44,-PHh/2-22,.8);x.restore()}
+      return await new Promise(r=>c0.toBlob(r,'image/jpeg',.9))};
+  }
+  setInterval(()=>{if(!H.classList.contains('viewer'))return;const h=pg('hTitle');if(h&&h.dataset.vw!==T('收尬意'))h.dataset.vw=T('收尬意')},500);
   {const d=pg('dDet');if(d)d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})}
 })();
 

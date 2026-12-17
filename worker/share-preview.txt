@@ -34,9 +34,11 @@ function page({ title, desc, img, url, go, lang }) {
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0;url=${esc(go)}">
 <script>location.replace(${JSON.stringify(go)})</script>
-<style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#d8ff3d;font:700 16px system-ui,sans-serif}a{color:#111}</style>
+<style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#f4ecd8;font:600 16px "Noto Serif TC","Noto Serif SC",serif}a{color:#3a2a1e}</style>
 </head><body><a href="${esc(go)}">${esc(title)}</a></body></html>`;
 }
+
+const OGI = l => l === 'en' ? 'icons/og-en.png?v=5' : l === 'zh-CN' ? 'icons/og-cn.png?v=5' : 'icons/og.png?v=5';
 
 export default {
   async fetch(req, env) {
@@ -49,11 +51,12 @@ export default {
 
     if (m[2]) {
       const ap = await meta(id, env, app);
-      if (!ap || !ap.cv) return Response.redirect(app + 'icons/og.png?v=3', 302);
+      const ol = T[ap?.lg] ? ap.lg : 'zh-TW';
+      if (!ap || !ap.cv) return Response.redirect(app + OGI(ol), 302);
       const r = await fetch(`https://www.googleapis.com/drive/v3/files/${ap.cv}?alt=media&key=${encodeURIComponent(env.API_KEY)}`, {
         headers: { Referer: app }, cf: { cacheTtl: 86400, cacheEverything: true },
       });
-      if (!r.ok) return Response.redirect(app + 'icons/og.png?v=3', 302);
+      if (!r.ok) return Response.redirect(app + OGI(ol), 302);
       return new Response(r.body, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' } });
     }
 
@@ -63,7 +66,7 @@ export default {
     const go = app + '#share=' + id;
     const exp = +(ap?.exp || 0);
     if (!ap || (exp && Date.now() > exp)) {
-      return new Response(page({ title: L.x, desc: L.xd, img: app + 'icons/og.png?v=3', url: u.href, go, lang }), {
+      return new Response(page({ title: L.x, desc: L.xd, img: app + OGI(lang), url: u.href, go, lang }), {
         headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
       });
     }
