@@ -90,4 +90,5 @@
   const busy=()=>!!document.querySelector('dialog[open]');
   setInterval(()=>{fixStage();if(busy()){HD.live=false;return}place()},500);
   let mo=null;const hook=()=>{const sp=pg('pSeries');if(sp&&!mo){mo=new MutationObserver(()=>{if(!hero.isConnected||hero.previousElementSibling?.className!=='hd')place()});mo.observe(sp,{childList:true,subtree:true})}};setInterval(hook,1000);
+  {const d=pg('dDet');if(d)d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})}
 })();

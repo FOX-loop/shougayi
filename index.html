@@ -5416,7 +5416,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r166';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.17-r167';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -5756,6 +5756,7 @@ const APP_VER='2026.12.17-r166';$('#appVer').textContent='v'+APP_VER;
   const busy=()=>!!document.querySelector('dialog[open]');
   setInterval(()=>{fixStage();if(busy()){HD.live=false;return}place()},500);
   let mo=null;const hook=()=>{const sp=pg('pSeries');if(sp&&!mo){mo=new MutationObserver(()=>{if(!hero.isConnected||hero.previousElementSibling?.className!=='hd')place()});mo.observe(sp,{childList:true,subtree:true})}};setInterval(hook,1000);
+  {const d=pg('dDet');if(d)d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})}
 })();
 
 </script>
