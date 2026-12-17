@@ -5530,7 +5530,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r173';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.17-r174';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -5619,7 +5619,7 @@ const APP_VER='2026.12.17-r173';$('#appVer').textContent='v'+APP_VER;
     // 3 落下：一陣很短的低沉噪音（不加低頻正弦，避免「啵」）
     if(P.fa){const at=Math.floor(sr*D*P.ft),a2=1-Math.exp(-6.2832*P.fl/sr);let l2=0,l3=0;for(let i=at;i<N;i++){const k=(i-at)/sr,e=Math.min(1,k/.004)*Math.exp(-k/P.fd);l2+=a2*((R()*2-1)-l2);l3+=a2*(l2-l3);o[i]+=l3*5*e*P.fa}}
     // 頭尾淡入淡出＋正規化
-    let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(o[i]));const fo=Math.floor(sr*.02);for(let i=0;i<N;i++){let v=o[i]/(pk||1)*P.vol;if(i<64)v*=i/64;if(i>N-fo)v*=(N-i)/fo;o[i]=v}
+    let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(o[i]));const fo=Math.floor(sr*.02);for(let i=0;i<N;i++){let v=o[i]/(pk||1)*P.vol*.5;if(i<64)v*=i/64;if(i>N-fo)v*=(N-i)/fo;o[i]=v}
     return b}
   const PAPER={
     page:{dur:.5,pk:.42,w0:420,w1:1430,wq:.8,wa:.9,cr:260,f0:990,f1:3575,d0:.0006,d1:.0022,ca:.55,fa:.35,ft:.72,fl:585,fd:.03,fb:140,vol:.5},
