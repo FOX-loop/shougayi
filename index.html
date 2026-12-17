@@ -2034,7 +2034,7 @@ html.pop .up-pill .up-x{border:2px solid #111;color:#111;box-shadow:none}
     <div class="acct sq"><div class="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5"/><path d="M4 4l6 6M20 20l-6-6"/></svg></div><div class="acct-tx"><b>壓縮貼圖</b><span id="sqSt">保留原畫質</span></div>
       <button type="button" class="sw" id="sqSw" role="switch" aria-checked="false" aria-label="壓縮貼圖"><i></i></button></div>
     <div class="acct bak"><div class="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div><div class="acct-tx"><b>資料備份</b><span id="bakSt">尚未備份</span></div>
-      <div class="bak-b"><button type="button" class="acct-b" id="bExport">匯出</button><label class="acct-b" id="bImportL">匯入<input type="file" id="bImport" multiple hidden></label></div></div>
+      <div class="bak-b"><button type="button" class="acct-b" id="bExport">匯出</button><label class="acct-b" id="bImportL">匯入<input type="file" id="bImport" multiple accept=".zip,application/zip,application/x-zip-compressed,application/x-zip,.json,application/json,image/*,.glb,model/gltf-binary,.ply,.spz,application/octet-stream" hidden></label></div></div>
     <div class="acct shl" id="shlCard" hidden><div class="shl-h"><div class="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></div><div class="acct-tx"><b>已分享的連結</b><span id="shlSt"></span></div></div><ul id="shlList"></ul></div>
     <div class="acct wipe" id="wipeCard"><div class="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div><div class="acct-tx"><b>清除這台裝置的資料</b><span id="wipeSt">刪掉這台裝置上的收藏與設定</span></div>
       <div class="bak-b"><button type="button" class="acct-b" id="wipeBtn">清除</button></div></div>
@@ -4928,7 +4928,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r161';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.17-r162';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
