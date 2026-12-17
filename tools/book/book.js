@@ -32,8 +32,8 @@
   }
   function navHTML(){return `<button type="button" class="nv" data-nav="col">${T('目錄')}</button><button type="button" class="nv st" data-nav="stage">${T('展覽')}</button>`}
   // 側標籤只放短名：去掉「範例：」這類前綴，超過 4 個字就截斷加「…」
-  function tabNm(n){n=String(n||'').replace(/^(範例|范例|Example)\s*[:：]\s*/i,'').trim();const a=[...n],m=/[㐀-鿿]/.test(n)?4:9;return a.length>m?a.slice(0,m).join('').trim()+'…':n}
-  function tabsHTML(){return ser().map(x=>`<button type="button" data-bk="${es(x.id)}" class="${full(x)?'full':''}" style="--c:${es(colr(x.id))}" aria-label="${es(x.name)}" title="${es(x.name)}">${es(tabNm(x.name))}</button>`).join('')}
+  function tabNm(n,lim){n=String(n||'').replace(/^(範例|范例|Example)\s*[:：]\s*/i,'').trim();const a=[...n],m=lim?(/[㐀-鿿]/.test(n)?lim:Math.round(lim*1.8)):(/[㐀-鿿]/.test(n)?4:9);return a.length>m?a.slice(0,m).join('').trim()+'…':n}
+  function tabsHTML(lim){return ser().map(x=>`<button type="button" data-bk="${es(x.id)}" class="${full(x)?'full':''}" style="--c:${es(colr(x.id))}" aria-label="${es(x.name)}" title="${es(x.name)}">${es(tabNm(x.name,lim))}</button>`).join('')}
 
 
   // ---- 音效：程式即時合成（牛皮封面、紙張翻頁、貼上）----
@@ -92,10 +92,20 @@
   function goSer(id){try{localStorage.setItem('bk.last',id)}catch(_){}try{openSP(id)}catch(_){}}
   tb.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeBook();return}const n=e.target.closest('[data-nav]');if(n){try{if(!pg('pHome').classList.contains('on'))pg('spBack')?.click()}catch(_){}setTimeout(()=>{try{setTab(n.dataset.nav)}catch(_){}},60);flip();return}const t=e.target.closest('[data-bk]');if(t)goSer(t.dataset.bk)});
   let sig='';
+  // 系列多時：標籤一起變矮、名字少顯示幾個字；還是放不下就能上下捲，目前那張自動捲進來
+  function fitTabs(){const ad=document.querySelector('.adbar'),ar=ad&&getComputedStyle(ad).visibility!=='hidden'?ad.getBoundingClientRect():null;
+    const bottom=ar&&ar.height?ar.top:innerHeight,avail=Math.max(160,bottom-120-12);tb.style.maxHeight=avail+'px';
+    const bs=[...tb.children],n=bs.length;if(!n)return;bs.forEach(b=>{b.style.minHeight='';b.style.maxHeight=''});
+    const need=bs.reduce((a,b)=>a+b.offsetHeight,0)+6*(n-1);
+    if(need>avail){const per=Math.max(40,Math.floor((avail-6*(n-1))/n)),lim=Math.max(1,Math.floor((per-14)/15));
+      tb.querySelectorAll('[data-bk]').forEach(b=>{const s=ser().find(x=>x.id===b.dataset.bk);if(s)b.textContent=tabNm(s.name,lim)});
+      bs.forEach(b=>{b.style.minHeight=per+'px';b.style.maxHeight=per+'px'})}
+    tb.classList.toggle('scroll',tb.scrollHeight>tb.clientHeight+2);const a=tb.querySelector('.on');if(a&&tb.classList.contains('scroll'))a.scrollIntoView({block:'nearest'})}
+  addEventListener('resize',()=>{sig=''});
   function paintTabs(){
     const on=document.getElementById('pSeries')?.classList.contains('on')?(typeof spS!=='undefined'?spS:null):null;
     const k=JSON.stringify(ser().map(x=>[x.id,x.name,colr(x.id),full(x)]))+on;
-    const tabNow=pg('pHome')?.classList.contains('on')?(H.classList.contains('tab-col')?'col':'stage'):'';if(k+tabNow!==sig){sig=k+tabNow;tb.innerHTML=navHTML()+tabsHTML();tb.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===tabNow));tb.querySelectorAll('[data-bk]').forEach(b=>b.classList.toggle('on',b.dataset.bk===on))}
+    const tabNow=pg('pHome')?.classList.contains('on')?(H.classList.contains('tab-col')?'col':'stage'):'';if(k+tabNow!==sig){sig=k+tabNow;tb.innerHTML=navHTML()+tabsHTML();tb.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===tabNow));tb.querySelectorAll('[data-bk]').forEach(b=>b.classList.toggle('on',b.dataset.bk===on));fitTabs()}
     const ht=document.getElementById('hTitle');if(ht){const bn=bookName();if(ht.dataset.book!==bn)ht.dataset.book=bn}
     if(on){try{localStorage.setItem('bk.last',on)}catch(_){}}
   }
@@ -130,11 +140,11 @@
     ch.style.setProperty('--c',colr(x.id));
     ch.innerHTML=`<div class="bar"><button type="button" class="lnk" data-chback>‹ ${T('目錄')}</button><span class="sp"></span>${x.ex?'':`<button type="button" class="ic" data-chedit aria-label="${T('編輯系列')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`}<button type="button" class="ic" data-chshare aria-label="${T('製作分享卡')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg></button></div>
       <div class="hd"><i class="tape"></i><small>${CN(k+1)}</small><h1>${es(x.name)}</h1>
-      <div class="pr">${q.t?T('已收 {n} / {t} 件',{n:q.n,t:q.t}):T('已收 {n} 件',{n:q.n})}${q.t?`<span class="pb"><i style="width:${Math.round(q.p*100)}%"></i></span>`:''}</div></div>
+      <div class="pr">${q.t?T('已收 {n} / {t} 件',{n:q.n,t:q.t}):T('已收 {n} 件',{n:q.n})}${full(x)?`<span class="gseal" title="${T('集滿')}"><b>${T('集滿')}</b></span>`:(q.t?`<span class="pb"><i style="width:${Math.round(q.p*100)}%"></i></span>`:'')}</div></div>
       <div class="gr">${slots.map(s=>s.isFull?`<button type="button" class="it${s.want?' want':''}" data-slot="${s.j}"><span class="ph"${s.bgI?` style="background-image:${s.bgI.replace(/"/g,"'")}"`:''}>${s.txt&&!s.bgI?`<em>${es(s.nm)}</em>`:''}</span><b>${es(s.nm)}</b>${s.dup?`<span class="dp">${es(s.dup)}</span>`:''}${s.want?`<span class="wt">${T('想要')}</span>`:''}<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></button>`
         :`<button type="button" class="em" data-slot="${s.j}"><svg viewBox="0 0 70 66" aria-hidden="true"><path d="M12 52 C10 36 20 26 34 28 C40 16 54 14 58 26 C62 36 54 42 48 42 L50 58 L42 58 L40 48 L28 50 L26 58 L18 58 Z"/></svg><span>${es(s.no.replace(/^No\./i,'No.')||'')}</span></button>`).join('')}</div>
       <div class="ft"><div class="note">${miss?T('還差 {n} 件！',{n:miss}):(q.t?T('這章集滿了！'):T('貼上你的收藏吧'))}</div><div class="pn">${CN(k+1)}</div>${x.ex?'':`<button type="button" class="wax" data-chadd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>${T('貼上')}</button>`}</div>
-      ${full(x)?`<div class="seal"><div><small>${CN(k+1)}</small><b>${T('集滿')}</b><small>${q.n} / ${q.t}</small></div></div>`:''}`;
+      `;
   }
   ch.addEventListener('click',e=>{
     const sl=e.target.closest('[data-slot]');if(sl){const o=document.querySelectorAll('#alb .slot')[+sl.dataset.slot];if(o){const sc=o.querySelector('.sc-c');(sc||o).click()}return}
