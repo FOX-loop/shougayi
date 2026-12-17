@@ -2498,6 +2498,20 @@ html.book #pSet .acct.lang .acct-tx{flex:none;min-width:3em}html.book #pSet .acc
 html.book #pSet .acct.lang .seg{margin-left:auto}
 html.book #pSet .acct.lang .seg button{white-space:nowrap;padding-left:10px;padding-right:10px}
 html.book #pSet .acct:has(.bak-b){flex-wrap:wrap}html.book #pSet .acct:has(.bak-b) .acct-tx{flex:1 1 calc(100% - 70px)}html.book #pSet .acct:has(.bak-b) .bak-b{margin-left:auto}
+/* r170 分享入口選單 */
+#bkShare{position:fixed;z-index:60;width:min(290px,calc(100vw - 20px));padding:6px;background:#fbf7ec;border:1px solid #e0d0b0;border-radius:8px;box-shadow:0 10px 30px rgba(60,35,15,.22);animation:bkPop .16s ease-out}
+#bkShare[hidden]{display:none}
+@keyframes bkPop{from{opacity:0;transform:translateY(-4px)}}
+#bkShare button{display:flex;align-items:center;gap:12px;width:100%;min-height:0;padding:11px 10px;border:0;border-radius:6px;background:none;text-align:left;color:#3a2a1e;cursor:pointer;font:inherit}
+#bkShare button+button{border-top:1px dashed #e0d0b0;border-radius:0}
+#bkShare button:active{background:#f1e6cc}
+#bkShare svg{flex:none;width:22px;height:22px;color:#8a5a2b}
+#bkShare b{display:block;font:600 15px/1.35 "Noto Serif TC","Noto Serif SC",serif}
+#bkShare small{display:block;margin-top:2px;font:400 12px/1.4 "Noto Sans TC","Noto Sans SC",sans-serif;color:#9a8068}
+#bkShare button.off{opacity:.55}
+html.book #bkToc{position:relative}
+html.book #bkToc .tsh{position:absolute;right:2px;top:6px;width:44px;height:44px;border:0;background:none;color:#6b5240;display:grid;place-items:center;cursor:pointer;padding:0;min-height:0}
+html.book #bkToc .tsh svg{width:21px;height:21px}
 </style>
 </head>
 <body>
@@ -5500,7 +5514,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r169';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -5648,11 +5662,11 @@ const APP_VER='2026.12.17-r169';$('#appVer').textContent='v'+APP_VER;
     const home=pg('pHome');if(!home)return;if(!toc.isConnected){const sb=pg('seriesBlock');sb?sb.parentNode.insertBefore(toc,sb):home.prepend(toc)}
     const L=ser();let n=0;try{n=items.filter(i=>!i.want&&!i.ghost&&!i.ex).length}catch(_){}
     const f=L.filter(full).length;
-    toc.innerHTML=`<div class="k">CONTENTS</div><h1>${T('目　錄')}</h1><div class="sub">${T('共 {n} 件收藏・{c} 章',{n,c:L.length})}${f?T(' · 集滿 {f} 章',{f}):''}</div><div class="rule"></div>
+    toc.innerHTML=`${L.length&&!H.classList.contains('viewer')?`<button type="button" class="tsh" data-tocshare aria-label="${T('分享')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button>`:''}<div class="k">CONTENTS</div><h1>${T('目　錄')}</h1><div class="sub">${T('共 {n} 件收藏・{c} 章',{n,c:L.length})}${f?T(' · 集滿 {f} 章',{f}):''}</div><div class="rule"></div>
       ${L.map((x,k)=>{let q={n:0,t:0};try{q=prog(x)}catch(_){}return `<button type="button" class="row" data-toc="${es(x.id)}"><i style="background:${es(colr(x.id))}"></i><span class="t"><small>${CN(k+1)}</small><b>${es(x.name)}</b></span><span class="dots"></span><span class="cnt">${q.t?`${q.n} / ${q.t}`:q.n}</span>${full(x)?`<span class="seal">${T('滿')}</span>`:'<span class="seal no"></span>'}</button>`}).join('')}
       <button type="button" class="row add" data-tocadd><i></i><span class="t"><b>＋ ${T('開新的一章')}</b></span></button>`;
   }
-  toc.addEventListener('click',e=>{const r=e.target.closest('[data-toc]');if(r){goSer(r.dataset.toc);return}if(e.target.closest('[data-tocadd]'))pg('bNewSeries')?.click()});
+  toc.addEventListener('click',e=>{const tsb=e.target.closest('[data-tocshare]');if(tsb){window.__bkShare?.(tsb,false);return}const r=e.target.closest('[data-toc]');if(r){goSer(r.dataset.toc);return}if(e.target.closest('[data-tocadd]'))pg('bNewSeries')?.click()});
 
   // --- 章節頁（系列頁）---
   const ch=E('div',{id:'bkCh','data-i18n-skip':''});
@@ -5667,7 +5681,7 @@ const APP_VER='2026.12.17-r169';$('#appVer').textContent='v'+APP_VER;
       return {j,bgI,no,nm,isFull,want,txt,dup:s.querySelector('.bdg')?.textContent||''}});
     const miss=q.t?Math.max(0,q.t-q.n):0;
     ch.style.setProperty('--c',colr(x.id));
-    ch.innerHTML=`<div class="bar"><button type="button" class="lnk" data-chback>‹ ${T('目錄')}</button><span class="sp"></span>${x.ex?'':`<button type="button" class="ic" data-chedit aria-label="${T('編輯系列')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`}<button type="button" class="ic" data-chshare aria-label="${T('製作分享卡')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg></button></div>
+    ch.innerHTML=`<div class="bar"><button type="button" class="lnk" data-chback>‹ ${T('目錄')}</button><span class="sp"></span>${x.ex?'':`<button type="button" class="ic" data-chedit aria-label="${T('編輯系列')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`}<button type="button" class="ic" data-chshare aria-label="${T('分享')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg></button></div>
       <div class="hd"><i class="tape"></i><small>${CN(k+1)}</small><h1>${es(x.name)}</h1>
       <div class="pr">${q.t?T('已收 {n} / {t} 件',{n:q.n,t:q.t}):T('已收 {n} 件',{n:q.n})}${full(x)?`<span class="gseal" title="${T('集滿')}"><b>${T('集滿')}</b></span>`:(q.t?`<span class="pb"><i style="width:${Math.round(q.p*100)}%"></i></span>`:'')}</div></div>
       <div class="gr">${slots.map(s=>s.isFull?`<button type="button" class="it${s.want?' want':''}" data-slot="${s.j}"><span class="ph"${s.bgI?` style="background-image:${s.bgI.replace(/"/g,"'")}"`:''}>${s.txt&&!s.bgI?`<em>${es(s.nm)}</em>`:''}</span><b>${es(s.nm)}</b>${s.dup?`<span class="dp">${es(s.dup)}</span>`:''}${s.want?`<span class="wt">${T('想要')}</span>`:''}<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></button>`
@@ -5679,7 +5693,7 @@ const APP_VER='2026.12.17-r169';$('#appVer').textContent='v'+APP_VER;
     const sl=e.target.closest('[data-slot]');if(sl){const o=document.querySelectorAll('#alb .slot')[+sl.dataset.slot];if(o){const sc=o.querySelector('.sc-c');(sc||o).click()}return}
     if(e.target.closest('[data-chback]')){pg('spBack')?.click();return}
     if(e.target.closest('[data-chedit]')){pg('spEdit')?.click();return}
-    if(e.target.closest('[data-chshare]')){pg('spShare')?.click();return}
+    {const b=e.target.closest('[data-chshare]');if(b){window.__bkShare?.(b,true);return}}
     if(e.target.closest('[data-chadd]')){const a=pg('spAdd');if(a)a.click()}
   });
   const albObs=new MutationObserver(()=>paintCh());
@@ -5751,7 +5765,7 @@ const APP_VER='2026.12.17-r169';$('#appVer').textContent='v'+APP_VER;
 ;(function(){
   const H=document.documentElement;if(!H.classList.contains('book'))return;
   const LG=()=>{try{return LANG}catch(_){return 'zh-TW'}};
-  const D={'收藏檔案':['收藏档案','CASE FILE'],'本章展示':['本章展示','Featured'],'上一件':['上一件','Previous'],'下一件':['下一件','Next'],'查看這件收藏':['查看这件收藏','Open this item'],'編輯':['编辑','Edit'],'全螢幕':['全屏','Full screen'],'AR':['AR','AR'],'收尬意':['收尬意','ShouGaYi'],'你的 3D 收藏冊':['你的 3D 收藏册','Your 3D collection book'],'已收 {n} / {t} 件':['已收 {n} / {t} 件','{n} of {t} collected'],'共 {n} 件':['共 {n} 件','{n} items'],'已收':['已收','GOT'],'還有 {n} 件':['还有 {n} 件','+{n} more'],'這是範例收藏，不能編輯。新增你自己的收藏就可以編輯囉。':['这是示例收藏，不能编辑。新增你自己的收藏就可以编辑了。','This is a sample item and can’t be edited. Add your own item to edit it.']};
+  const D={'收藏檔案':['收藏档案','CASE FILE'],'本章展示':['本章展示','Featured'],'上一件':['上一件','Previous'],'下一件':['下一件','Next'],'查看這件收藏':['查看这件收藏','Open this item'],'編輯':['编辑','Edit'],'全螢幕':['全屏','Full screen'],'AR':['AR','AR'],'分享':['分享','Share'],'建立分享連結':['建立分享链接','Create a share link'],'朋友點開就能逛，不用下載 App':['朋友点开就能逛，不用下载 App','Friends can browse right away, no app needed'],'要在網頁版登入 Google 才能建立':['要在网页版登录 Google 才能创建','Sign in with Google on the web version to create one'],'製作分享卡':['制作分享卡','Make a share card'],'存成圖片，發限動或傳給朋友':['存成图片，发快拍或传给朋友','Save an image for Stories or friends'],'收尬意':['收尬意','ShouGaYi'],'你的 3D 收藏冊':['你的 3D 收藏册','Your 3D collection book'],'已收 {n} / {t} 件':['已收 {n} / {t} 件','{n} of {t} collected'],'共 {n} 件':['共 {n} 件','{n} items'],'已收':['已收','GOT'],'還有 {n} 件':['还有 {n} 件','+{n} more'],'這是範例收藏，不能編輯。新增你自己的收藏就可以編輯囉。':['这是示例收藏，不能编辑。新增你自己的收藏就可以编辑了。','This is a sample item and can’t be edited. Add your own item to edit it.']};
   const T=(k,v)=>{const l=LG(),d=D[k];let r=l==='en'?(d?d[1]:k):l==='zh-CN'?(d?d[0]:k):k;if(v)r=r.replace(/\{(\w+)\}/g,(m,n)=>n in v?v[n]:m);return r};
   const pg=id=>document.getElementById(id);
   // 詳情檔案夾：夾頁標籤寫編號、抬頭寫「收藏檔案」
@@ -5972,6 +5986,24 @@ const APP_VER='2026.12.17-r169';$('#appVer').textContent='v'+APP_VER;
         clip_(x,-PW/2+44,-PHh/2-22,.8);x.restore()}
       return await new Promise(r=>c0.toBlob(r,'image/jpeg',.9))};
   }
+
+  // ---- r170 分享入口：章節頁/目錄的分享鈕 → 分享連結／分享卡 ----
+  {const pop=document.createElement('div');pop.id='bkShare';pop.hidden=true;pop.setAttribute('data-i18n-skip','');document.body.append(pop);
+   const LK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
+     CD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8v7H8z"/><path d="M8 17h5"/></svg>';
+   const close=()=>{pop.hidden=true};
+   window.__bkShare=(btn,card)=>{if(!pop.hidden){close();return}
+     let busy=false;try{busy=upBusy||!pg('upPill').hidden}catch(_){}if(busy){pg('upPill')?.click();return}
+     let on=false;try{on=gaOn}catch(_){}
+     pop.innerHTML=`<button type="button" data-k="link">${LK}<span><b>${T('建立分享連結')}</b><small>${on?T('朋友點開就能逛，不用下載 App'):T('要在網頁版登入 Google 才能建立')}</small></span></button>`+(card?`<button type="button" data-k="card">${CD}<span><b>${T('製作分享卡')}</b><small>${T('存成圖片，發限動或傳給朋友')}</small></span></button>`:'');
+     pop.querySelector('[data-k=link]').classList.toggle('off',!on);
+     pop.hidden=false;const r=btn.getBoundingClientRect(),w=pop.offsetWidth;pop.style.top=Math.round(r.bottom+6)+'px';pop.style.left=Math.round(Math.max(10,Math.min(innerWidth-w-10,r.right-w)))+'px'};
+   pop.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;e.stopPropagation();close();
+     if(b.dataset.k==='card'){pg('spShare')?.click();return}
+     let on=false;try{on=gaOn}catch(_){}if(!on)return;
+     try{if(GAuth.linked())linkPick();else GAuth.login('share').catch(()=>{})}catch(err){console.warn(err)}});
+   document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('#bkShare,[data-chshare],[data-tocshare]'))close()},true);
+   addEventListener('scroll',close,{passive:true});addEventListener('popstate',close)}
   setInterval(()=>{if(!H.classList.contains('viewer'))return;const h=pg('hTitle');if(h&&h.dataset.vw!==T('收尬意'))h.dataset.vw=T('收尬意')},500);
   {const d=pg('dDet');if(d)d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})}
 })();
