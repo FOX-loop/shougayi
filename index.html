@@ -16,13 +16,13 @@
 <meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="en_US">
 <link rel="alternate" hreflang="zh-Hant" href="https://shougayi.foxloopapps.com/"><link rel="alternate" hreflang="zh-Hans" href="https://shougayi.foxloopapps.com/zh-cn/"><link rel="alternate" hreflang="en" href="https://shougayi.foxloopapps.com/en/">
 <meta property="og:url" content="https://shougayi.foxloopapps.com/">
-<meta property="og:image" content="https://shougayi.foxloopapps.com/icons/og.png?v=3">
+<meta property="og:image" content="https://shougayi.foxloopapps.com/icons/og.png?v=4">
 <meta property="og:image:alt" content="萊姆綠展台上的立體兔子公仔">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=3">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
-<link rel="apple-touch-icon" href="icons/icon-192.png?v=3">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Space+Grotesk:wght@500;700&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
@@ -5416,7 +5416,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r167';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.17-r168';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
