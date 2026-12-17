@@ -5530,7 +5530,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r172';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.17-r173';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -5606,16 +5606,31 @@ const APP_VER='2026.12.17-r172';$('#appVer').textContent='v'+APP_VER;
   const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
   document.addEventListener('pointerdown',()=>{if(sndOn())ac()},{capture:true,passive:true});
   function noise(c,dur){const b=c.createBuffer(1,Math.ceil(c.sampleRate*dur),c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+0.04*w)/1.04;d[i]=w*0.6+l*3}const s=c.createBufferSource();s.buffer=b;return s}
-  function flip(v=1){const c=sndOn()&&ac();if(!c)return;const t=c.currentTime,d=.42,s=noise(c,d),f=c.createBiquadFilter(),g=c.createGain();
-    f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(700,t);f.frequency.exponentialRampToValueAtTime(3200,t+.18);f.frequency.exponentialRampToValueAtTime(1400,t+d);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32*v,t+.05);g.gain.linearRampToValueAtTime(.18*v,t+.16);g.gain.exponentialRampToValueAtTime(.001,t+d);
-    s.connect(f).connect(g).connect(c.destination);s.start(t);s.stop(t+d)}
-  function thump(){const c=sndOn()&&ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
-    o.type='sine';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(48,t+.2);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.3);
-    const s=noise(c,.12),f=c.createBiquadFilter(),h=c.createGain();f.type='lowpass';f.frequency.value=600;h.gain.setValueAtTime(.35,t);h.gain.exponentialRampToValueAtTime(.001,t+.12);s.connect(f).connect(h).connect(c.destination);s.start(t)}
-  function snap(){const c=sndOn()&&ac();if(!c)return;const t=c.currentTime,s=noise(c,.08),f=c.createBiquadFilter(),g=c.createGain();
-    f.type='highpass';f.frequency.value=1800;g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);s.connect(f).connect(g).connect(c.destination);s.start(t);
-    const o=c.createOscillator(),h=c.createGain();o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(160,t+.08);h.gain.setValueAtTime(.25,t);h.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(h).connect(c.destination);o.start(t);o.stop(t+.12)}
+  // r173 翻頁聲：使用者選「牛皮紙」（B），逐樣本合成、低沉版
+  // 擬真紙張聲：逐樣本合成（空氣聲＋紙纖維劈啪顆粒＋落下拍擊），每次隨機，不會一模一樣
+  function paperBuf(c,P){const sr=c.sampleRate,D=P.dur,N=Math.ceil(sr*D),b=c.createBuffer(1,N,sr),o=b.getChannelData(0),R=Math.random;
+    const env=t=>{const x=t/D;return x<P.pk?Math.pow(x/P.pk,1.6):Math.pow(Math.max(0,(1-x)/(1-P.pk)),1.3)};
+    // 1 空氣：白噪音→可變中心頻率的帶通（狀態變數濾波）
+    let lp=0,bp=0;for(let i=0;i<N;i++){const t=i/sr,x=t/D,fc=P.w0+(P.w1-P.w0)*Math.sin(Math.PI*Math.min(1,x*1.1)),F=2*Math.sin(Math.PI*Math.min(fc,sr/6)/sr),q=1/P.wq,n=R()*2-1;lp+=F*bp;const hp=n-lp-q*bp;bp+=F*hp;o[i]=bp*P.wa*env(t)}
+    // 2 劈啪顆粒：每顆＝極短的噪音爆點（不用正弦，免得聽起來像水滴），再整體高通／低通決定紙的厚薄
+    const C=new Float32Array(N),G=[];for(let i=0;i<N;i++){const e=env(i/sr);if(R()<P.cr*e/sr)G.push({a:(.25+R()*.75)*(R()<.12?1.8:1)*P.ca,d:sr*(P.d0+R()*(P.d1-P.d0)),n:0});
+      let v=0;for(let k=G.length-1;k>=0;k--){const g=G[k];v+=g.a*Math.exp(-g.n/g.d)*(R()*2-1);if(++g.n>g.d*5)G.splice(k,1)}C[i]=v}
+    {const ah=Math.exp(-6.2832*P.f0/sr),al=1-Math.exp(-6.2832*P.f1/sr);let px=0,hy=0,ly=0;for(let i=0;i<N;i++){hy=ah*(hy+C[i]-px);px=C[i];ly+=al*(hy-ly);o[i]+=ly*1.6}}
+    // 3 落下：一陣很短的低沉噪音（不加低頻正弦，避免「啵」）
+    if(P.fa){const at=Math.floor(sr*D*P.ft),a2=1-Math.exp(-6.2832*P.fl/sr);let l2=0,l3=0;for(let i=at;i<N;i++){const k=(i-at)/sr,e=Math.min(1,k/.004)*Math.exp(-k/P.fd);l2+=a2*((R()*2-1)-l2);l3+=a2*(l2-l3);o[i]+=l3*5*e*P.fa}}
+    // 頭尾淡入淡出＋正規化
+    let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(o[i]));const fo=Math.floor(sr*.02);for(let i=0;i<N;i++){let v=o[i]/(pk||1)*P.vol;if(i<64)v*=i/64;if(i>N-fo)v*=(N-i)/fo;o[i]=v}
+    return b}
+  const PAPER={
+    page:{dur:.5,pk:.42,w0:420,w1:1430,wq:.8,wa:.9,cr:260,f0:990,f1:3575,d0:.0006,d1:.0022,ca:.55,fa:.35,ft:.72,fl:585,fd:.03,fb:140,vol:.5},
+    kraft:{dur:.6,pk:.4,w0:270,w1:935,wq:.9,wa:.8,cr:170,f0:385,f1:1760,d0:.0012,d1:.004,ca:.8,fa:.55,ft:.74,fl:455,fd:.04,fb:110,vol:.55},
+    card:{dur:.4,pk:.35,w0:210,w1:660,wq:1,wa:.7,cr:90,f0:275,f1:1210,d0:.002,d1:.006,ca:.9,fa:.8,ft:.68,fl:390,fd:.045,fb:95,vol:.55},
+    cover:{dur:.55,pk:.3,w0:150,w1:385,wq:1,wa:.5,cr:40,f0:165,f1:660,d0:.003,d1:.009,ca:.7,fa:1.3,ft:.62,fl:273,fd:.07,fb:70,vol:.65},
+    snap:{dur:.14,pk:.25,w0:540,w1:990,wq:1,wa:.4,cr:500,f0:495,f1:1925,d0:.001,d1:.003,ca:.7,fa:.7,ft:.2,fl:520,fd:.025,fb:120,vol:.5}};
+  const PBC={};function paperPlay(c,k,v=1){const L=PBC[k]||(PBC[k]=[]);if(L.length<4){const P=Object.assign({},PAPER[k]);P.dur*=.9+Math.random()*.2;L.push(paperBuf(c,P))}const s=c.createBufferSource(),g=c.createGain();s.buffer=L[Math.floor(Math.random()*L.length)];s.playbackRate.value=.88+Math.random()*.1;g.gain.value=v;s.connect(g).connect(c.destination);s.start()}
+  function flip(v=1){const c=sndOn()&&ac();if(c)paperPlay(c,'kraft',v)}
+  function thump(){const c=sndOn()&&ac();if(c)paperPlay(c,'cover')}
+  function snap(){const c=sndOn()&&ac();if(c)paperPlay(c,'snap')}
   // 換頁、開詳情 → 翻頁聲；存檔 → 啪
   let lastPg=null;new MutationObserver(()=>{const p=document.querySelector('.page.on')?.id;if(p&&p!==lastPg){if(lastPg)flip();lastPg=p}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
   const dlgOpen=new WeakSet();new MutationObserver(ms=>{for(const m of ms){const d=m.target;if(d.tagName!=='DIALOG')continue;if(d.open&&!dlgOpen.has(d)){dlgOpen.add(d);if(d.id==='dDet'||d.id==='dItem')flip(.7)}else if(!d.open)dlgOpen.delete(d)}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
