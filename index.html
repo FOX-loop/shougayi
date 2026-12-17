@@ -3633,8 +3633,8 @@ function pxFlat(o,T,l){
   const mat=new THREE.MeshBasicMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,toneMapped:false});return {geo,mat,pxo:[c.x-V/2+(W/2+cx0)*PS,c.y+V/2-(H/2+cy0)*PS,c.z]}}
 // 3D 像素：表面依面積取樣（含貼圖顏色）→ 格子平均色 → 只產生朝外的面
 // 「保色」材質（照片底色壓暗＋自發光補回）轉積木時：不乘壓暗底色，改乘這個係數，打光後亮度接近原本
-const PX_KEEP=.42;let pxKeepHit=false;
-function pxVox(o,l){pxKeepHit=false;const box=new THREE.Box3().setFromObject(o),sz=box.getSize(new THREE.Vector3()),N=PX_VOX[l-1],cell=Math.max(sz.x,sz.y,sz.z)/N||1;
+const PX_KEEP=1;let pxKeepHit=false,pxBasic=false;
+function pxVox(o,l){pxKeepHit=false;pxBasic=false;const box=new THREE.Box3().setFromObject(o),sz=box.getSize(new THREE.Vector3()),N=PX_VOX[l-1],cell=Math.max(sz.x,sz.y,sz.z)/N||1;
   const cnt=[Math.ceil(sz.x/cell)+1,Math.ceil(sz.y/cell)+1,Math.ceil(sz.z/cell)+1],acc=new Map(),A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),P=new THREE.Vector3(),uv=new THREE.Vector2(),E1=new THREE.Vector3(),E2=new THREE.Vector3();
   const meshes=[];o.traverseVisible(m=>{if(m.isMesh&&m.geometry?.attributes?.position)meshes.push(m)});let area=0;const tris=[];
   for(const m of meshes){const ge=m.geometry,pos=ge.attributes.position,idx=ge.index,n=idx?idx.count:pos.count,mats=[].concat(m.material),groups=Array.isArray(m.material)&&ge.groups.length?ge.groups:[{start:0,count:n,materialIndex:0}];
@@ -3647,24 +3647,26 @@ function pxVox(o,l){pxKeepHit=false;const box=new THREE.Box3().setFromObject(o),
     if(mt.map&&ge.attributes.uv){const td=pxTex(mt.map);if(td){const U=ge.attributes.uv;uv.set(U.getX(a)*u+U.getX(b)*v+U.getX(c)*w,U.getY(a)*u+U.getY(b)*v+U.getY(c)*w).applyMatrix3(td.m);let x=uv.x-Math.floor(uv.x),y=uv.y-Math.floor(uv.y);if(td.f)y=1-y;const k=(Math.min(td.h-1,Math.floor(y*td.h))*td.w+Math.min(td.w-1,Math.floor(x*td.w)))*4;r=pxLin[td.d[k]];gg=pxLin[td.d[k+1]];bb=pxLin[td.d[k+2]];al=td.d[k+3]/255}}
     if(al<.45)return null;
     if(mt.vertexColors&&ge.attributes.color){const K=ge.attributes.color;r*=K.getX(a)*u+K.getX(b)*v+K.getX(c)*w;gg*=K.getY(a)*u+K.getY(b)*v+K.getY(c)*w;bb*=K.getZ(a)*u+K.getZ(b)*v+K.getZ(c)*w}
-    if(mt.emissiveMap&&mt.emissiveMap===mt.map){pxKeepHit=true;const k=PX_KEEP;r*=k;gg*=k;bb*=k}else if(mt.color){r*=mt.color.r;gg*=mt.color.g;bb*=mt.color.b}return [r,gg,bb]};
+    if(mt.isMeshBasicMaterial)pxBasic=true;if(mt.emissiveMap&&mt.emissiveMap===mt.map){pxKeepHit=true;const k=PX_KEEP;r*=k;gg*=k;bb*=k}else if(mt.color){r*=mt.color.r;gg*=mt.color.g;bb*=mt.color.b}return [r,gg,bb]};
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   for(let t=0;t<tris.length;t+=6){const m=tris[t],mt=tris[t+1],a=tris[t+2],b=tris[t+3],c=tris[t+4],e=tris[t+5]*dens;let k=Math.floor(e)+(rnd()<e%1?1:0);if(!k)continue;const pos=m.geometry.attributes.position;
     A.fromBufferAttribute(pos,a).applyMatrix4(m.matrixWorld);B.fromBufferAttribute(pos,b).applyMatrix4(m.matrixWorld);C.fromBufferAttribute(pos,c).applyMatrix4(m.matrixWorld);
-    while(k--){let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}const w=1-u-v;P.set(0,0,0).addScaledVector(A,w).addScaledVector(B,u).addScaledVector(C,v);const cl=col(m,mt,a,b,c,w,u,v);if(!cl)continue;
-      const ix=Math.min(cnt[0]-1,Math.floor((P.x-box.min.x)/cell)),iy=Math.min(cnt[1]-1,Math.floor((P.y-box.min.y)/cell)),iz=Math.min(cnt[2]-1,Math.floor((P.z-box.min.z)/cell)),key=(iz*cnt[1]+iy)*cnt[0]+ix;
-      const dk=.2126*cl[0]+.7152*cl[1]+.0722*cl[2]<.045;let s=acc.get(key);if(!s)acc.set(key,s=[0,0,0,0,0,0,0,0]);s[0]+=cl[0];s[1]+=cl[1];s[2]+=cl[2];s[3]++;if(dk){s[4]+=cl[0];s[5]+=cl[1];s[6]+=cl[2];s[7]++}}}
+    while(k--){let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}const w=1-u-v;P.set(0,0,0).addScaledVector(A,w).addScaledVector(B,u).addScaledVector(C,v);const cl=col(m,mt,a,b,c,w,u,v);if(!cl)continue;const tx=!!mt.map;
+      const ix=Math.max(0,Math.min(cnt[0]-1,Math.floor((P.x-box.min.x)/cell))),iy=Math.max(0,Math.min(cnt[1]-1,Math.floor((P.y-box.min.y)/cell))),iz=Math.max(0,Math.min(cnt[2]-1,Math.floor((P.z-box.min.z)/cell))),key=(iz*cnt[1]+iy)*cnt[0]+ix;
+      const dk=.2126*cl[0]+.7152*cl[1]+.0722*cl[2]<.045;let s=acc.get(key);if(!s)acc.set(key,s=[0,0,0,0,0,0,0,0,0,0,0,0]);if(tx){s[8]+=cl[0];s[9]+=cl[1];s[10]+=cl[2];s[11]++}s[0]+=cl[0];s[1]+=cl[1];s[2]+=cl[2];s[3]++;if(dk){s[4]+=cl[0];s[5]+=cl[1];s[6]+=cl[2];s[7]++}}}
   if(!acc.size)return null;
+  // r172：照片（不受光的材質）轉積木：顏色照原圖、只把明暗烘在每一面（上亮、側面略暗），不再被場景燈光打得過亮偏黃
+  const flat=pxBasic||pxKeepHit,SH=[.86,.86,1,.62,.94,.78],KS=flat?1.12:1.5;
   const F=pxVox.F||(pxVox.F=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(n=>{const ax=n.findIndex(v=>v),s=n[ax]>0?1:0,o2=[0,1,2].filter(i=>i!==ax);let q=[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>{const p=[0,0,0];p[ax]=s;p[o2[0]]=a;p[o2[1]]=b;return p});
     const cr=new THREE.Vector3().subVectors(new THREE.Vector3(...q[1]),new THREE.Vector3(...q[0])).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...q[2]),new THREE.Vector3(...q[0])));if(cr.dot(new THREE.Vector3(...n))<0)q=q.reverse();return {n,q}}));
   const pos=[],nor=[],colr=[],ind=[],X=cnt[0],Y=cnt[1];let vi=0;
-  for(const [key,s] of acc){const ix=key%X,iy=Math.floor(key/X)%Y,iz=Math.floor(key/(X*Y));let r=s[0]/s[3],g=s[1]/s[3],b=s[2]/s[3];
+  for(const [key,s] of acc){const ix=key%X,iy=Math.floor(key/X)%Y,iz=Math.floor(key/(X*Y));let r=s[0]/s[3],g=s[1]/s[3],b=s[2]/s[3];if(flat&&s[11]){r=s[8]/s[11];g=s[9]/s[11];b=s[10]/s[11]}
     // r135：格子裡有一成以上是深色（眼睛、嘴巴、描線），而且跟整格平均差很多，就用深色，不讓臉部細線被平均掉
-    if(s[7]&&s[7]/s[3]>=.1){const dr=s[4]/s[7],dg=s[5]/s[7],db=s[6]/s[7];if(.2126*r+.7152*g+.0722*b>3*(.2126*dr+.7152*dg+.0722*db)+.02){r=dr;g=dg;b=db}}const L=(r+g+b)/3,k=1.5,j=1+(((key*2654435761)>>>0)%9-4)*.012;r=Math.max(0,L+(r-L)*k)*j;g=Math.max(0,L+(g-L)*k)*j;b=Math.max(0,L+(b-L)*k)*j;
+    if(s[7]&&s[7]/s[3]>=.1){const dr=s[4]/s[7],dg=s[5]/s[7],db=s[6]/s[7];if(.2126*r+.7152*g+.0722*b>3*(.2126*dr+.7152*dg+.0722*db)+.02){r=dr;g=dg;b=db}}const L=(r+g+b)/3,k=KS,j=1+(((key*2654435761)>>>0)%9-4)*.012;r=Math.max(0,L+(r-L)*k)*j;g=Math.max(0,L+(g-L)*k)*j;b=Math.max(0,L+(b-L)*k)*j;
     for(const f of F){const nx=ix+f.n[0],ny=iy+f.n[1],nz=iz+f.n[2];if(nx>=0&&ny>=0&&nz>=0&&nx<X&&ny<Y&&nz<cnt[2]&&acc.has((nz*Y+ny)*X+nx))continue;
-      for(const p of f.q){pos.push(box.min.x+(ix+p[0])*cell,box.min.y+(iy+p[1])*cell,box.min.z+(iz+p[2])*cell);nor.push(...f.n);colr.push(r,g,b)}ind.push(vi,vi+1,vi+2,vi,vi+2,vi+3);vi+=4}}
+      const sh=flat?SH[F.indexOf(f)]:1;for(const p of f.q){pos.push(box.min.x+(ix+p[0])*cell,box.min.y+(iy+p[1])*cell,box.min.z+(iz+p[2])*cell);nor.push(...f.n);colr.push(r*sh,g*sh,b*sh)}ind.push(vi,vi+1,vi+2,vi,vi+2,vi+3);vi+=4}}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colr,3));geo.setIndex(vi>65535?new THREE.Uint32BufferAttribute(ind,1):new THREE.Uint16BufferAttribute(ind,1));
-  const kp=pxKeepHit;pxKeepHit=false;return {geo,mat:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,envMapIntensity:kp?.35:.8,toneMapped:!kp})}}
+  const kp=pxKeepHit;pxKeepHit=false;pxBasic=false;if(flat)return {geo,mat:new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false})};return {geo,mat:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,envMapIntensity:kp?.35:.8,toneMapped:!kp})}}
 // 新增／編輯：預覽顯示所選風格，原始物件留著給擺正與存檔用
 let pvSrc=null,pvPK='',pxSt={m:0,l:3},pxCh=false;
 function pvShow(o){const old=pvSrc;pvSrc=o;if(o)o.traverse(n=>n.userData.keep=true);let d=o;pvPK='';
@@ -5528,7 +5530,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r171';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.17-r172';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
