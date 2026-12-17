@@ -1,0 +1,361 @@
+/* ===== 收尬意 收藏冊試看版：米色紙頁＋牛皮封面＋燙金 ===== */
+html.book{--paper:#f4ecd8;--ink:#3a2a1e;--brown:#6b5240;--mute:#8a6f58;--leather:#7a3f25;--leatherD:#5c2d18;--gold:#ecc97f;--goldD:#b88a3e;--wax:#b3362f;--edge:#b59c80;--sh:0 2px 6px rgba(80,50,20,.18);--serif:"Noto Serif TC",serif;--hand:"LXGW WenKai TC","Noto Serif TC",serif}
+html.book body{background:#f4ecd8 radial-gradient(circle at 85% 8%,rgba(255,255,255,.55),transparent 40%) fixed!important;color:var(--ink)}
+html.book body::before{content:"";position:fixed;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(90,60,30,.22),rgba(90,60,30,0));pointer-events:none;z-index:1}
+html.book h1,html.book h2,html.book h3{font-family:var(--serif)!important;font-weight:900!important;color:var(--ink)}
+
+/* 頁首：冊名 */
+html.book .top{background:transparent!important;box-shadow:none!important;border:0!important}
+html.book .top .ava{background:var(--leather)!important;border:0!important;box-shadow:inset 0 0 0 2px var(--gold)!important;border-radius:10px!important;display:grid!important;place-items:center;overflow:hidden}
+html.book .top .ava img{display:none!important}
+html.book .top .ava::after{content:"收";color:var(--gold);font:900 20px/1 var(--serif)}
+html.book #hTitle svg{display:none!important}
+html.book #hTitle::before{content:attr(data-book);font:900 22px/1.1 var(--serif);color:var(--ink);letter-spacing:1px;white-space:nowrap}
+html.book .dot,html.book .top #bSet{background:#fffaf0!important;border:0!important;box-shadow:inset 0 0 0 1.5px var(--edge)!important;color:var(--brown)!important}
+html.book .search{background:#fffaf0!important;border:0!important;box-shadow:inset 0 0 0 1.5px var(--edge)!important;border-radius:6px!important}
+
+/* 章節標題：膠帶 */
+html.book .sh h2{background:none!important;transform:none!important;position:relative;font-size:24px!important;padding:0 4px!important;z-index:0}
+html.book .sh h2::after{content:"";position:absolute;left:-6px;right:-10px;bottom:2px;height:14px;background:rgba(168,207,126,.55);transform:rotate(-1.5deg);z-index:-1}
+
+/* 按鈕：主要＝蠟封紅、次要＝紙框 */
+html.book .btn,html.book #bNewSeries,html.book .sh button,html.book .ed-row button,html.book #spShare,html.book #spLk,html.book .det-b{border:0!important;box-shadow:inset 0 0 0 1.5px var(--brown)!important;border-radius:999px!important;background:#fffaf0!important;color:var(--ink)!important}
+html.book .btn.pri,html.book .ed-row .ed-show,html.book .g-go,html.book #spAdd,html.book .det-b.pri,html.book #bSave{background:var(--wax)!important;color:#fbe9d0!important;box-shadow:inset 0 -3px 0 #8a2620!important;border:0!important;font-family:var(--serif)!important;font-weight:900!important}
+html.book .seg{background:#ebdfc4!important;border:0!important;box-shadow:none!important}
+html.book .seg button.on{background:var(--leather)!important;color:var(--gold)!important;box-shadow:inset 0 0 0 1.5px var(--gold)!important}
+
+/* 紙卡 */
+html.book .guide,html.book .acct,html.book .need .nd,html.book .det-rows,html.book .rp-row>button,html.book .alb-sum{background:#fffaf0!important;border:0!important;box-shadow:var(--sh)!important;border-radius:4px!important}
+html.book .guide{background:#fbe48a!important;transform:rotate(-1deg)}
+
+/* 系列卡＝章節：貼相片＋系列色膠帶 */
+html.book .shelf .sh-board{display:none!important}
+html.book .shelf .sh-wrap{background:none!important;box-shadow:none!important;border:0!important}
+html.book .sc,html.book #grid>.sc{background:#fffaf0!important;border:0!important;border-radius:3px!important;box-shadow:var(--sh)!important;transform:none!important;position:relative}
+html.book .sc::before{content:"";position:absolute;left:50%;top:-7px;width:58px;height:16px;margin-left:-29px;background:var(--c);opacity:.7;transform:rotate(-3deg);z-index:3}
+html.book .sc .rg,html.book .sc .rg .th{border:0!important;border-radius:2px!important;box-shadow:none!important}
+html.book .sc>b{font-family:var(--serif)!important;font-weight:900!important}
+html.book .sc .lr-n,html.book .sc .ct{font-family:var(--hand)!important}
+html.book .sc .lr-b{border:1.5px solid var(--brown)!important;background:transparent!important;border-radius:5px!important}
+html.book .sc .lr-b i{background:var(--c,#7fb069)!important;border:0!important}
+html.book .sc .live,html.book .ex-tag{background:var(--wax)!important;color:#fbe9d0!important;border:0!important;box-shadow:none!important;transform:rotate(-4deg)!important;border-radius:3px!important}
+
+/* 系列頁 */
+html.book .sp-head h1{font-size:24px!important}
+html.book .sp-count,html.book .alb-stats dd{font-family:var(--hand)!important}
+html.book .sp-chips span{border:0!important;box-shadow:inset 0 0 0 1.5px var(--edge)!important;background:#fffaf0!important;color:var(--ink)!important;border-radius:3px!important}
+html.book .sp-chips .c-m{color:var(--wax)!important;box-shadow:inset 0 0 0 1.5px var(--wax)!important}
+
+/* 圖鑑格：相角夾住的照片 */
+html.book .alb .slot .sc-c{background:#fffaf0!important;border:0!important;border-radius:2px!important;box-shadow:0 2px 4px rgba(80,50,20,.25)!important;padding:6px!important;position:relative;overflow:visible!important}
+html.book .alb .slot:nth-child(3n+1) .sc-c{transform:rotate(-1.5deg)}
+html.book .alb .slot:nth-child(3n+2) .sc-c{transform:rotate(1deg)}
+html.book .alb .slot:nth-child(3n) .sc-c{transform:rotate(-.6deg)}
+html.book .alb .slot .sc-c>i{border:0!important;border-radius:1px!important;box-shadow:none!important}
+html.book .alb .slot.full .sc-c::before,html.book .alb .slot.full .sc-c::after{content:"";position:absolute;width:18px;height:18px;background:#8a6a4c;z-index:2;pointer-events:none}
+html.book .alb .slot.full .sc-c::before{left:-5px;top:-5px;clip-path:polygon(0 0,100% 0,0 100%)}
+html.book .alb .slot.full .sc-c::after{right:-5px;bottom:-5px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+html.book .alb .slot .no{background:transparent!important;color:var(--mute)!important;box-shadow:none!important;border:0!important;font-family:var(--serif)!important;font-weight:600!important}
+html.book .alb .slot>b{font-family:var(--hand)!important;font-weight:700!important}
+html.book .alb .slot:not(.full) .sc-c,html.book .alb .slot[data-empty] .sc-c{background:transparent!important;box-shadow:none!important;border:2px dashed var(--edge)!important;transform:none!important}
+html.book .alb .slot .bdg{background:var(--wax)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+
+/* 底部導覽：皮革書帶 */
+html.book .tabbar{background:var(--leather)!important;border:0!important;box-shadow:inset 0 0 0 2px var(--leatherD),inset 0 0 0 5px var(--leather),inset 0 0 0 6px rgba(232,194,122,.55),0 6px 14px rgba(0,0,0,.35)!important}
+html.book .tabbar button{color:#e9cf98!important}
+html.book .tabbar button.on,html.book .tabbar button[aria-current]{color:#fff3cf!important}
+html.book .tabbar span{font-family:var(--serif)!important}
+html.book .tb-add button,html.book .tabbar .tb-add>*{background:var(--gold)!important;color:var(--leatherD)!important;box-shadow:inset 0 -3px 0 var(--goldD)!important;border:0!important}
+
+/* 收藏詳情：相片＋印章＋橫線紙 */
+html.book dialog{background:var(--paper)!important}
+html.book .det-v{background:#fffaf0!important;padding:8px!important;box-shadow:0 3px 8px rgba(80,50,20,.3)!important;border:0!important;border-radius:2px!important;transform:rotate(-1deg)}
+html.book .det-h h2{font-size:28px!important}
+html.book .det-st{border:2.5px solid var(--wax)!important;color:var(--wax)!important;background:transparent!important;box-shadow:none!important;border-radius:50%!important;padding:10px 6px!important;transform:rotate(-12deg);font-family:var(--serif)!important;font-weight:900!important}
+html.book .det-rows{background:#fffaf0 repeating-linear-gradient(180deg,transparent 0 33px,rgba(120,150,190,.3) 33px 34px)!important}
+html.book .det-rows dd{font-family:var(--hand)!important;font-size:16px!important}
+
+/* 新增/編輯＝索引卡 */
+html.book #dItem{background:#fffdf6!important;border-top:6px solid var(--wax)!important}
+html.book #dItem input,html.book #dItem textarea,html.book #dItem select,html.book .gsel-b{background:transparent!important;border:0!important;border-bottom:1.5px solid var(--edge)!important;border-radius:0!important;box-shadow:none!important;font-family:var(--hand)!important;font-size:17px!important}
+html.book .pv{background:#33424f!important;border:8px solid #fffaf0!important;box-shadow:0 3px 8px rgba(80,50,20,.25)!important;border-radius:2px!important}
+html.book .pv-w button,html.book .pv-w label.pv-back{background-color:#fffaf0!important;box-shadow:inset 0 0 0 1.5px var(--edge)!important;border:0!important;color:var(--brown)!important}
+html.book .pv-w button[aria-pressed=true]{background:var(--leather)!important;color:var(--gold)!important;box-shadow:inset 0 0 0 2px var(--gold)!important}
+
+/* AR / 全螢幕工具：皮革鈕 */
+html.book .full .dot,html.book #fxEye,html.book #fxPet,html.book #arSpin,html.book #arX{background:var(--leather)!important;color:var(--gold)!important;box-shadow:inset 0 0 0 2px #caa45e,0 3px 6px rgba(0,0,0,.35)!important;border:0!important}
+html.book .fx-bar{background:var(--leather)!important;box-shadow:inset 0 0 0 2px var(--leatherD),inset 0 0 0 5px var(--leather),inset 0 0 0 6px rgba(232,194,122,.55),0 6px 14px rgba(0,0,0,.4)!important;border:0!important}
+html.book .fx-bar .seg{background:transparent!important}
+html.book .fx-bar .seg button{color:var(--gold)!important}
+html.book .fx-bar .seg button.on{background:var(--gold)!important;color:var(--leatherD)!important;box-shadow:inset 0 -3px 0 var(--goldD)!important}
+
+/* 登入：一本新的冊子 */
+html.book #gate{background:#2a201a!important}
+html.book #gate .gate-in{background:var(--leather) repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,.035) 0 1px,transparent 1px 3px);margin:28px 22px;padding:40px 26px 30px 46px!important;border-radius:6px 14px 14px 6px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 30px 0 0 var(--leatherD),inset 0 0 0 0 transparent;position:relative;color:#f0d49a}
+html.book #gate .gate-in::before{content:"";position:absolute;left:44px;top:14px;right:14px;bottom:14px;border:2px dashed rgba(232,194,122,.6);border-radius:8px;pointer-events:none}
+html.book #gate .gate-logo{display:none!important}
+html.book #gate .gate-in::after{content:attr(data-bkt);display:block;order:-1;text-align:center;font:900 28px/1.3 var(--serif);color:#f3d48f;margin-bottom:18px;text-shadow:0 2px 0 #4a2312}
+html.book #gate h1,html.book #gate h2,html.book #gate .gate-name{display:none!important}
+html.book #gate button{border:0!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--goldD),0 4px 0 #3b1c0e!important;background:var(--gold)!important;color:#4a2312!important;font-weight:700!important}
+html.book #gate .guestb{background:transparent!important;box-shadow:inset 0 0 0 2px rgba(232,194,122,.7)!important;color:#f0d49a!important}
+html.book #gate .gate-note,html.book #gate .gate-or span{color:#e0bf8c!important;background:transparent!important;border-color:rgba(232,194,122,.5)!important}
+html.book #gate .gate-or::before,html.book #gate .gate-or::after{background:rgba(232,194,122,.4)!important}
+
+/* ===== 封面 ===== */
+#bkCover{position:fixed;inset:0;z-index:9000;background:#2a201a;display:flex;align-items:center;justify-content:center;perspective:1600px;font-family:"Noto Sans TC",sans-serif}
+#bkCover[hidden]{display:none}
+#bkCover .bk{position:relative;width:min(84vw,380px);height:min(86vh,760px);transform-origin:left center;transition:transform .9s cubic-bezier(.6,.05,.3,1),opacity .9s;background:#7a3f25 repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,.035) 0 1px,transparent 1px 3px);border-radius:6px 14px 14px 6px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset -3px 0 0 rgba(0,0,0,.25);margin-right:30px}
+#bkCover.open .bk{transform:rotateY(-100deg);opacity:0}
+#bkCover.open{transition:background .9s .3s;background:transparent;pointer-events:none}
+#bkCover .spine{position:absolute;left:0;top:0;bottom:0;width:30px;background:#5c2d18;border-radius:6px 0 0 6px;box-shadow:inset -4px 0 6px rgba(0,0,0,.35);background-image:linear-gradient(transparent 12%,#c9a35a 12%,#c9a35a 13%,transparent 13%,transparent 87%,#c9a35a 87%,#c9a35a 88%,transparent 88%)}
+#bkCover .frame{position:absolute;left:44px;top:16px;right:16px;bottom:16px;border:2px dashed rgba(232,194,122,.65);border-radius:8px}
+#bkCover .in{position:absolute;left:44px;right:16px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#e8c27a;text-align:center;padding:0 12px}
+#bkCover .k{font-size:13px;letter-spacing:5px;font-weight:700}
+#bkCover h1{margin:0;font:900 clamp(30px,9vw,40px)/1.15 "Noto Serif TC",serif;color:#f3d48f;text-shadow:0 2px 0 #4a2312}
+#bkCover .badge{width:170px;height:170px;border-radius:50%;background:#6a331d;box-shadow:inset 0 3px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;margin:14px 0 4px}
+#bkCover .badge>div{width:146px;height:146px;border-radius:50%;border:3px solid #d9b26a;display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden}
+#bkCover .badge svg{width:120px;height:120px}
+#bkCover .mn{font:400 14px var(--hand,serif);color:#d9b26a}
+#bkCover .st{font-size:14px;font-weight:700;color:#f0d49a;letter-spacing:1px}
+#bkCover .go{margin-top:14px;width:200px;height:56px;border:0;border-radius:8px;background:#ecc97f;box-shadow:inset 0 -4px 0 #b88a3e,0 4px 0 #3b1c0e;font:900 20px "Noto Serif TC",serif;color:#4a2312;letter-spacing:3px;cursor:pointer}
+#bkCover .last{font-size:12px;color:#d8b47a;min-height:1em}
+#bkCover .rib{position:absolute;left:62%;bottom:-30px;width:18px;height:56px;background:#b3362f;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+#bkCover .corner{position:absolute;right:0;width:34px;height:34px;background:#caa45e}
+#bkCover .corner.t{top:0;clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:14px}
+#bkCover .corner.b{bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-right-radius:14px}
+
+/* ===== 右側系列標籤 ===== */
+#bkTabs,#bkCover .tabs{position:fixed;right:0;top:120px;z-index:60;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 260px);overflow-y:auto;scrollbar-width:none}
+#bkCover .tabs{position:absolute;right:-30px;top:60px;max-height:80%}
+#bkTabs::-webkit-scrollbar{display:none}
+#bkTabs button,#bkCover .tabs button{writing-mode:vertical-rl;letter-spacing:3px;width:28px;min-height:62px;max-height:120px;padding:8px 0;border:0;border-radius:8px 0 0 8px;background:var(--c);color:#2a1d12;font:700 12px "Noto Sans TC",sans-serif;box-shadow:-2px 2px 0 rgba(0,0,0,.2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#bkCover .tabs button{border-radius:0 8px 8px 0;box-shadow:2px 2px 0 rgba(0,0,0,.35);width:30px}
+#bkTabs button.on{width:34px;box-shadow:-3px 2px 0 rgba(0,0,0,.25),inset 0 0 0 2px #fff3c4}
+#bkTabs button.full,#bkCover .tabs button.full{background:#e0b54f;box-shadow:inset 0 0 0 2px #fff3c4}
+html.book.gated #bkTabs{display:none}
+@media (prefers-reduced-motion:reduce){#bkCover .bk{transition:none}}
+/* 留位置給右側標籤 */
+html.book .page{padding-right:30px!important;box-sizing:border-box}
+html.book .top{padding-right:34px!important}
+#bkTabs button{border:1px solid rgba(58,42,30,.25);border-right:0}
+html.book .tabbar .tb-badge{background:radial-gradient(circle at 50% 35%,#ecc97f,#b88a3e)!important;box-shadow:inset 0 0 0 2px #fff3c4,0 3px 6px rgba(0,0,0,.35)!important;border:0!important}
+html.book .det-st{min-width:58px;min-height:58px;display:inline-flex!important;align-items:center;justify-content:center;font-size:15px!important}
+#bkCover .mn{max-width:230px;line-height:1.5}
+/* 展覽台：相框裡的深色展示櫃 */
+html.book .hm-stick .case{background:radial-gradient(60% 45% at 50% 40%,#5a6a78 0%,#33424f 60%,#1f2a33 100%)!important;border:10px solid #fffaf0!important;border-radius:2px!important;box-shadow:0 4px 10px rgba(80,50,20,.3)!important;inset:0 6px!important}
+html.book .hm-stick .hero{background:none!important;border:0!important;box-shadow:none!important}
+html.book .hm-stick .hero .deco,html.book .hm-stick .beam,html.book .hm-stick .plank{display:none!important}
+html.book .hm-stick .chip{background:rgba(255,250,240,.92)!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+html.book .hm-stick .nav-ar{color:#fff3cf!important;background:none!important;border:0!important;box-shadow:none!important}
+html.book .hm-stick .label{background:#fffaf0!important;border:0!important;box-shadow:var(--sh)!important;border-radius:2px!important;transform:rotate(-1deg)!important}
+html.book .hm-stick .label h1,html.book .hm-stick #lName{font-family:var(--serif)!important}
+html.book .hm-stick .fs-b{background:rgba(255,250,240,.9)!important;border:0!important;box-shadow:none!important;color:var(--ink)!important}
+html.book .sw[aria-checked=true]{background:#7fb069!important}
+
+/* ======== 照概念稿：版面 ======== */
+html.book .tabbar,html.book nav:has(#bAdd){display:none!important}
+html.book .app{padding-bottom:24px!important}
+html.book body::after{content:"";position:fixed;left:8px;top:22%;width:9px;height:9px;border-radius:50%;background:#2a201a;box-shadow:0 28vh 0 #2a201a,0 56vh 0 #2a201a;pointer-events:none;z-index:2}
+html.book .page{padding-left:24px!important}
+/* 標籤列加：目錄、展覽 */
+#bkTabs .nv{background:#efe5cf;color:#5a4636;min-height:56px}
+#bkTabs .nv.st{background:#3a2a1e;color:#ecc97f}
+#bkTabs .nv.on{width:34px;box-shadow:-3px 2px 0 rgba(0,0,0,.25),inset 0 0 0 2px #b59c80}
+#bkCover .tabs .nv{display:none}
+
+/* 目錄頁 */
+html.book.tab-col #pHome #seriesBlock>.sh,html.book.tab-col #pHome #grid,html.book.tab-col #pHome .gchips{display:none!important}
+html.book:not(.tab-col) #bkToc{display:none}
+#bkToc{padding:6px 4px 30px;color:#3a2a1e}
+#bkToc .k{text-align:center;font-size:12px;letter-spacing:6px;color:#8a6f58}
+#bkToc h1{margin:2px 0 4px;text-align:center;font:900 32px/1.2 "Noto Serif TC",serif!important}
+#bkToc .sub{text-align:center;font:400 15px "LXGW WenKai TC",serif;color:#5a4636}
+#bkToc .rule{height:1px;background:#6b5240;margin:16px 0 2px}
+#bkToc .row{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;border:0;border-bottom:1px dashed #c9b394;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+#bkToc .row>i{flex:none;width:8px;height:36px;border-radius:2px}
+#bkToc .row .t{display:flex;flex-direction:column;min-width:0;flex:0 1 auto}
+#bkToc .row small{font-size:12px;color:#8a6f58;letter-spacing:2px}
+#bkToc .row b{font:900 19px/1.25 "Noto Serif TC",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bkToc .row .dots{flex:1 1 20px;border-bottom:2px dotted #b59c80;transform:translateY(8px);margin:0 4px}
+#bkToc .row .cnt{flex:none;font:400 15px "LXGW WenKai TC",serif;color:#5a4636}
+#bkToc .row .seal{flex:none;width:30px;height:30px;border-radius:50%;background:#d6a93f;box-shadow:inset 0 -3px 0 #a87d22;display:inline-flex;align-items:center;justify-content:center;font:900 11px "Noto Serif TC",serif;color:#5a3d06}
+#bkToc .row .seal.no{background:none;box-shadow:none}
+#bkToc .row.add{border:0;color:#8a6f58}
+#bkToc .row.add>i{border:2px dashed #b59c80;box-sizing:border-box}
+#bkToc .row.add b{font:400 17px "LXGW WenKai TC",serif}
+
+/* 章節頁 */
+html.book #pSeries>.sp-top,html.book #pSeries>.sp-chips,html.book #pSeries>.alb-sum,html.book #pSeries>.need,html.book #pSeries>.sh:not(.wl-h):not(.wl-h2):not(.tl-h),html.book #pSeries>#alb{display:none!important}
+#bkCh{position:relative;color:#3a2a1e;padding-bottom:10px}
+#bkCh .bar{display:flex;align-items:center;gap:6px;height:48px}
+#bkCh .bar .sp{flex:1}
+#bkCh .lnk{border:0;background:none;font:700 14px "Noto Sans TC",sans-serif;color:#6b5240;height:44px;padding:0 4px;cursor:pointer}
+#bkCh .ic{width:44px;height:44px;border:0;background:none;color:#6b5240;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#bkCh .ic svg{width:21px;height:21px}
+#bkCh .hd{position:relative;padding:6px 6px 0}
+#bkCh .tape{position:absolute;left:-4px;top:24px;width:190px;max-width:70%;height:34px;background:var(--c);opacity:.55;transform:rotate(-2deg)}
+#bkCh .hd small{position:relative;font-size:13px;font-weight:700;letter-spacing:3px;color:#7a6250}
+#bkCh .hd h1{position:relative;margin:2px 0 0;font:900 30px/1.2 "Noto Serif TC",serif!important}
+#bkCh .pr{position:relative;margin-top:8px;display:flex;align-items:center;gap:10px;font:400 16px "LXGW WenKai TC",serif;color:#5a4636}
+#bkCh .pb{flex:1;max-width:140px;height:8px;border:1.5px solid #6b5240;border-radius:5px;overflow:hidden}
+#bkCh .pb i{display:block;height:100%;background:var(--c)}
+#bkCh .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin-top:22px;padding:0 2px}
+#bkCh .it,#bkCh .em{position:relative;display:block;width:100%;aspect-ratio:93/118;border:0;padding:6px 6px 0;font:inherit;color:inherit;cursor:pointer;box-sizing:border-box}
+#bkCh .it{background:#fffaf0;border-radius:3px;box-shadow:0 2px 4px rgba(80,50,20,.25)}
+#bkCh .it:nth-child(6n+1){transform:rotate(-2deg)}#bkCh .it:nth-child(6n+2){transform:rotate(1.5deg)}#bkCh .it:nth-child(6n+3){transform:rotate(-1deg)}#bkCh .it:nth-child(6n+4){transform:rotate(2deg)}#bkCh .it:nth-child(6n+5){transform:rotate(-1.5deg)}#bkCh .it:nth-child(6n){transform:rotate(1deg)}
+#bkCh .ph{display:flex;align-items:center;justify-content:center;width:100%;height:66%;border-radius:2px;background:#efe3c8 center/contain no-repeat;overflow:hidden}
+#bkCh .ph em{font:700 15px/1.2 "LXGW WenKai TC",serif;font-style:normal;padding:4px;text-align:center}
+#bkCh .it>b{display:block;font:700 13px/30px "LXGW WenKai TC",serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bkCh .it>i{position:absolute;width:16px;height:16px;background:#8a6a4c}
+#bkCh .c1{left:-4px;top:-4px;clip-path:polygon(0 0,100% 0,0 100%)}#bkCh .c2{right:-4px;top:-4px;clip-path:polygon(0 0,100% 0,100% 100%)}#bkCh .c3{left:-4px;bottom:-4px;clip-path:polygon(0 0,100% 100%,0 100%)}#bkCh .c4{right:-4px;bottom:-4px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+#bkCh .dp{position:absolute;right:4px;top:4px;background:#b3362f;color:#fff;font:700 11px/1 "Noto Sans TC",sans-serif;padding:3px 5px;border-radius:8px}
+#bkCh .wt{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) rotate(-12deg);border:2px dashed #b3362f;color:#b3362f;font:900 13px "Noto Serif TC",serif;padding:2px 8px;border-radius:4px;background:rgba(255,250,240,.8)}
+#bkCh .it.want .ph{opacity:.55;filter:grayscale(.6)}
+#bkCh .em{background:none;border:2px dashed #b59c80;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8f7660}
+#bkCh .em svg{width:52%;fill:none;stroke:#b59c80;stroke-width:2.4;stroke-dasharray:4 4;stroke-linejoin:round}
+#bkCh .em span{font:400 13px "LXGW WenKai TC",serif}
+#bkCh .ft{display:flex;align-items:center;gap:10px;margin-top:22px;min-height:70px}
+#bkCh .note{flex:none;max-width:150px;padding:8px 10px;background:#fbe48a;transform:rotate(-2deg);box-shadow:0 2px 3px rgba(0,0,0,.2);font:400 14px/1.4 "LXGW WenKai TC",serif}
+#bkCh .pn{flex:1;text-align:center;font:400 14px "Noto Serif TC",serif;color:#7a6250}
+#bkCh .wax{flex:none;width:68px;height:68px;border-radius:50%;border:0;background:#b3362f;box-shadow:inset 0 -4px 0 #8a2620,0 3px 6px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fbe9d0;font:900 12px "Noto Serif TC",serif;cursor:pointer}
+#bkCh .wax svg{width:22px;height:22px}
+#bkCh .seal{position:absolute;left:50%;top:260px;margin-left:-85px;width:170px;height:170px;border-radius:50%;background:#d6a93f;box-shadow:0 0 0 6px rgba(214,169,63,.35),0 10px 24px rgba(0,0,0,.4),inset 0 -6px 0 #a87d22,inset 0 4px 0 #f6dc8c;transform:rotate(-10deg);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#bkCh .seal>div{width:136px;height:136px;border-radius:50%;border:3px dashed #8a6114;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;color:#5a3d06}
+#bkCh .seal small{font:700 12px "Noto Sans TC",sans-serif;letter-spacing:2px}
+#bkCh .seal b{font:900 30px/1.2 "Noto Serif TC",serif}
+
+/* 詳情：書籤返回、相片、印章、橫線、便條 */
+html.book #dDet .det-top h3{display:none}
+html.book #dDet .det-top{position:relative;min-height:70px}
+html.book #dDet .det-top [data-close]{position:absolute!important;left:6px;top:-20px;width:116px!important;height:88px!important;border-radius:0!important;background:var(--c,#a8cf7e)!important;box-shadow:none!important;border:0!important;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);color:#25381a!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 6px 16px!important;box-sizing:border-box}
+html.book #dDet .det-top [data-close] svg{width:16px;height:16px}
+html.book #dDet .det-top [data-close]::after{content:attr(data-ser);font:700 13px "Noto Sans TC",sans-serif;max-width:100px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html.book #dDet .det-top #detFull{margin-left:auto}
+html.book #dDet .det-v{background:#33424f!important;border:10px solid #fffaf0!important;padding:0!important}
+html.book #dDet .det-h{position:relative}
+html.book #dDet .det-st{position:absolute;right:6px;top:-4px;width:76px;height:76px;border:3px solid #b3362f!important;box-shadow:inset 0 0 0 4px #f4ecd8,inset 0 0 0 5.5px #b3362f!important;font-size:16px!important;opacity:.88;padding:0!important}
+html.book #dDet .det-rows{border-radius:0!important;box-shadow:none!important;background:transparent repeating-linear-gradient(180deg,transparent 0 33px,rgba(120,150,190,.35) 33px 34px)!important}
+html.book #dDet .det-rows>div{border:0!important}
+html.book #dDet .det-rows dt{color:#8a6f58!important;font-weight:400!important}
+html.book #dDet .det-rows dt svg{display:none}
+html.book .bk-note{margin:14px 0 6px;max-width:220px;padding:10px 12px;background:#fbe48a;transform:rotate(-2.5deg);box-shadow:0 2px 4px rgba(0,0,0,.2);font:400 15px/1.45 "LXGW WenKai TC",serif;white-space:pre-wrap;position:relative}
+html.book .bk-note::before{content:"";position:absolute;left:40%;top:-9px;width:60px;height:18px;background:rgba(255,255,255,.55);transform:rotate(4deg)}
+html.book .bk-note[hidden]{display:none}
+html.book #tl,html.book #tl *{border-color:#b59c80!important;--acc:#8a6a4c}
+html.book #tl li::before,html.book #tl i{background:#fffaf0!important;border-color:#8a6a4c!important}
+html.book #tl b{font-family:var(--hand)!important}
+#bkToc .row{border-radius:0!important;outline:0}
+
+/* ======== 第二輪：其餘畫面 ======== */
+/* 黃銅尺拉桿 */
+html.book input[type=range]{-webkit-appearance:none;appearance:none;height:22px;border-radius:3px;background:#d8b46a repeating-linear-gradient(90deg,#7a5a24 0 1px,transparent 1px 10%) 0 0/100% 8px no-repeat;box-shadow:inset 0 -3px 0 #a8823a!important;border:0!important}
+html.book input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:32px;border-radius:3px;background:#3a2a1e;box-shadow:0 2px 3px rgba(0,0,0,.3);border:0}
+html.book input[type=range]::-moz-range-thumb{width:14px;height:32px;border-radius:3px;background:#3a2a1e;border:0}
+html.book input[type=range]::-webkit-slider-runnable-track{background:transparent}
+html.book input[type=range]::-moz-range-track{background:transparent}
+
+/* 收藏歷程：鉛筆線 */
+html.book #tl{border-color:#b59c80!important}
+html.book #tl li,html.book #tl li *{border-color:#b59c80!important}
+html.book #tl li::before,html.book #tl li::after{background:#fffaf0!important;border-color:#8a6a4c!important;box-shadow:none!important}
+html.book .tl{--acc:#8a6a4c;--blue:#8a6a4c}
+html.book #tl{filter:sepia(.9) saturate(.6) hue-rotate(-10deg)}
+html.book #tl b,html.book #tl span,html.book #tl time{filter:none;font-family:var(--hand)!important}
+
+/* 設定＝版權頁 */
+html.book #pSet>.sh h2::before{content:"COLOPHON";display:block;font:400 12px/1.4 "Noto Sans TC",sans-serif;letter-spacing:6px;color:#8a6f58}
+html.book #pSet>.sh h2::after{display:none}
+html.book #pSet .set-h{color:#b3362f!important;font:700 13px "Noto Sans TC",sans-serif!important;letter-spacing:2px}
+html.book #pSet .acct,html.book #pSet .prof{background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(120,150,190,.35)!important;border-radius:0!important;padding-left:2px!important;padding-right:2px!important}
+html.book #pSet .acct-av{background:transparent!important;color:#8a6f58!important;box-shadow:none!important;border:0!important}
+html.book #pSet .acct-tx b{font-family:var(--serif)!important}
+html.book #pSet .acct-tx span{font-family:var(--hand)!important;color:#5a4636!important}
+html.book #pSet .acct-b,html.book #pSet .acct button:not(.sw):not(.dot){background:transparent!important;box-shadow:none!important;border:1.5px solid #6b5240!important;border-radius:14px!important;color:#5a4636!important}
+html.book #pfName{font-family:var(--hand)!important;font-size:19px!important;background:transparent!important;border:0!important;border-bottom:1.5px solid #6b5240!important;border-radius:0!important;box-shadow:none!important}
+html.book #pSet .tip,html.book #pSet [class*=help]{background:#fbe48a!important;transform:rotate(-1deg);border-radius:2px!important;box-shadow:0 2px 4px rgba(0,0,0,.2)!important;border:0!important}
+.bk-colo{margin:22px 4px 10px;padding-top:12px;border-top:3px double #6b5240;display:flex;justify-content:space-between;align-items:flex-end;color:#7a6250;font-size:12px;line-height:1.7}
+.bk-colo .stamp{width:58px;height:58px;border:2px solid #b3362f;border-radius:6px;transform:rotate(6deg);display:flex;align-items:center;justify-content:center;text-align:center;font:900 15px/1.1 "Noto Serif TC",serif;color:#b3362f;opacity:.85}
+
+/* 新增／編輯＝索引卡 */
+html.book #dItem{background:#fffdf6 repeating-linear-gradient(180deg,transparent 0 37px,rgba(120,150,190,.22) 37px 38px)!important;border-top:6px solid #b3362f!important;border-radius:14px 14px 0 0!important}
+html.book #dItemT{font-size:22px!important}
+html.book #dItem .flbl,html.book #dItem label{color:#8a6f58!important;font-weight:400!important}
+html.book #dItem .seg.st button{font-family:var(--hand)!important;font-weight:700!important}
+html.book #dItem .seg.st button.on{background:transparent!important;color:#b3362f!important;box-shadow:inset 0 0 0 2px #b3362f!important}
+html.book .fpick,html.book .fcam{background:#fffaf0!important;border:2px dashed #b59c80!important;box-shadow:none!important;border-radius:6px!important;color:#5a4636!important}
+html.book .pv-w button,html.book .pv-w label.pv-back{border-radius:10px!important}
+html.book .pv-w button::after{content:attr(aria-label);position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font:700 10px "Noto Sans TC",sans-serif;color:#5a4636;white-space:nowrap;pointer-events:none}
+html.book .px-row>span{font:900 16px var(--serif)!important;color:#3a2a1e!important}
+html.book #iPx{background:transparent!important;gap:8px}
+html.book #iPx button{background:#fffaf0!important;box-shadow:inset 0 0 0 1.5px #b59c80!important;border-radius:8px!important;color:#5a4636!important}
+html.book #iPx button.on{background:#7a3f25!important;color:#ecc97f!important;box-shadow:inset 0 0 0 2px #caa45e!important}
+html.book .more-f summary{font-family:var(--hand)!important;color:#5a4636!important;border-top:1px dashed #b59c80}
+html.book #iNote{background:#fbe48a!important;border:0!important;transform:rotate(-1deg);box-shadow:0 2px 3px rgba(0,0,0,.15)!important;padding:8px!important}
+
+/* 全螢幕編輯：對齊＝切割墊、骨架＝方格紙、擺正／去背＝工作檯 */
+html.book .full.ori{background:#2a201a!important}
+html.book .full.ori .ov{background:#3f6b5a linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/26px 26px!important}
+html.book #dRig .ov{background:#f4ecd8 linear-gradient(rgba(120,150,190,.22) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(120,150,190,.22) 1px,transparent 1px) 0 0/22px 22px!important}
+html.book .full.ori .o-sheet{background:#f4ecd8!important;border-radius:16px 16px 0 0!important;box-shadow:0 -6px 18px rgba(0,0,0,.35)!important;border:0!important}
+html.book .o-tabs{background:#e6d9bd!important;border-radius:24px!important;padding:4px!important;border:0!important;box-shadow:none!important}
+html.book .o-tabs button{background:transparent!important;color:#5a4636!important;border:0!important;box-shadow:none!important}
+html.book .o-tabs button.on{background:#3a2a1e!important;color:#f4ecd8!important}
+html.book .o-top button{background:#fffaf0!important;color:#5a4636!important;box-shadow:inset 0 0 0 1.5px #6b5240!important;border:0!important}
+html.book .o-top button.ok{background:#3a2a1e!important;color:#f4ecd8!important;box-shadow:none!important}
+html.book #alMode button{font-family:var(--serif)!important;font-weight:900!important}
+html.book .rg-guide{background:#fbe48a!important;color:#3a2a1e!important;border:0!important;border-radius:2px!important;transform:translateX(-50%) rotate(-1.2deg);box-shadow:0 3px 6px rgba(0,0,0,.25)!important;font-family:var(--hand)!important}
+html.book .rg-bar{background:transparent!important}
+html.book #rgPts .dot{border-radius:0!important;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);background:#fffaf0!important;box-shadow:none!important;padding-left:8px!important}
+html.book #rgPts .dot.on,html.book #rgPts .dot[aria-pressed=true]{background:#b3362f!important;color:#fffaf0!important}
+html.book #rgT{background:#7a3f25!important;color:#ecc97f!important;box-shadow:inset 0 0 0 2px #caa45e!important;border-radius:10px!important}
+html.book .rg-menu{background:#fffaf0!important;border:1.5px solid #6b5240!important;border-radius:8px!important;box-shadow:0 3px 6px rgba(0,0,0,.15)!important}
+html.book .rg-menu b{font-family:var(--serif)!important}
+
+/* AR：便條提示、紙條訊息 */
+html.book #arMsg,html.book #fullMsg{background:#fffaf0!important;color:#5a4636!important;font-family:var(--hand)!important;transform:rotate(1deg);box-shadow:0 2px 4px rgba(0,0,0,.25)!important;border-radius:2px!important}
+html.book .full #fullName{font-family:var(--serif)!important}
+
+/* 登入：名牌、空白壓印位 */
+.bk-gslot{width:130px;height:130px;margin:0 auto 18px;border-radius:50%;background:#6a331d;box-shadow:inset 0 3px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.bk-gslot>div{width:106px;height:106px;border-radius:50%;border:2px dashed rgba(232,194,122,.6);display:flex;align-items:center;justify-content:center;text-align:center;font:400 13px/1.5 "LXGW WenKai TC",serif;color:#d9b26a}
+.bk-plate{margin:0 0 18px;padding:12px 14px 10px;background:#f1dcab;border-radius:4px;box-shadow:inset 0 0 0 2px #c9a35a,inset 0 0 0 5px #f1dcab,inset 0 0 0 6px #b88a3e,0 3px 0 #3b1c0e;text-align:left}
+.bk-plate label{display:block;font:700 12px "Noto Sans TC",sans-serif;letter-spacing:2px;color:#6b4220}
+.bk-plate input{width:100%;box-sizing:border-box;margin-top:4px;border:0;border-bottom:2px solid #6b4220;background:transparent;font:400 20px "LXGW WenKai TC",serif;color:#3a1c0c;padding:4px 2px;outline:none}
+html.book #gate .gate-in{display:flex;flex-direction:column}
+.bk-colo{order:99}
+html.book .bk-plate input{background:transparent!important;border:0!important;border-bottom:2px solid #6b4220!important;border-radius:0!important;box-shadow:none!important}
+/* 第二步：冊子名字 */
+.bk-name{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#2a1810;padding:24px;transition:opacity .3s}
+.bk-name.out{opacity:0}
+.bk-nb{width:min(340px,100%);box-sizing:border-box;padding:34px 24px 26px;border-radius:6px 14px 14px 6px;background:radial-gradient(circle at 30% 20%,#9a5434,#7a3d22 60%,#5e2d18);box-shadow:inset 10px 0 0 #5a2a15,inset 0 0 0 14px transparent,0 18px 40px rgba(0,0,0,.5);text-align:center;position:relative;outline:2px dashed rgba(232,194,122,.45);outline-offset:-14px}
+.bk-nb .k{font:700 11px "Noto Sans TC",sans-serif;letter-spacing:4px;color:#d9b26a;margin-bottom:8px}
+#bkName .bk-nb h2{margin:0 0 20px;font:900 22px/1.35 "Noto Serif TC",serif;color:#f3d48c!important;text-shadow:0 1px 0 #3b1c0e}
+.bk-nb .bk-pv{margin:0 0 18px;font:400 13px "Noto Sans TC",sans-serif;color:#e8c98a}
+.bk-nb .bk-pv b{font:900 15px "Noto Serif TC",serif;color:#f3d48c}
+.bk-nb .ok{display:block;width:100%;padding:13px;border:0;border-radius:999px;background:#e8c27a;color:#3a1c0c;font:700 16px "Noto Sans TC",sans-serif;box-shadow:0 3px 0 #3b1c0e;cursor:pointer}
+.bk-nb .skip{display:block;width:100%;margin-top:10px;padding:11px;border:1.5px solid rgba(232,194,122,.6);border-radius:999px;background:transparent;color:#f1dcab;font:500 14px "Noto Sans TC",sans-serif;cursor:pointer}
+.bk-nb .tip{margin:14px 0 0;font:400 12px "Noto Sans TC",sans-serif;color:#c9a06a}
+/* 闔上收藏冊 */
+html.book #bkTabs,html.book #bkTabs button{pointer-events:auto}
+/* 目前這頁的標籤：像真的索引標籤，在紙前面、稍微凸出；其他標籤在紙後面 */
+html.book #bkTabs{align-items:flex-end}
+html.book #bkTabs button{position:relative;width:26px;transition:width .25s ease,filter .25s;filter:brightness(.9) saturate(.8);box-shadow:inset 5px 0 6px -3px rgba(0,0,0,.35)!important}
+html.book #bkTabs button.on{width:33px;filter:none;box-shadow:-2px 2px 3px rgba(0,0,0,.22)!important;z-index:1}
+
+/* 闔上＝上緣垂下的緞帶書籤 */
+#bkClose{position:fixed;top:0;right:2px;z-index:61;width:24px;height:88px;padding:0;border:0;cursor:pointer;background:linear-gradient(90deg,#8e2a22,#b3362f 45%,#9a2d25);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));transition:height .18s ease;display:flex;justify-content:center;padding-top:22px;box-sizing:border-box}
+#bkClose::before{content:"";position:absolute;inset:0 3px 0 3px;border-left:1px dashed rgba(255,220,170,.45);border-right:1px dashed rgba(255,220,170,.45);pointer-events:none}
+#bkClose span{writing-mode:vertical-rl;font:700 11px/1 "Noto Sans TC",sans-serif;letter-spacing:2px;color:#f6dfb0}
+#bkClose:hover,#bkClose.pull{height:100px}
+html.book.gated #bkClose{display:none}
+html:not(.book) #bkClose{display:none}
+/* 標題：英文不轉大寫、太長就縮字＋省略號 */
+html.book #hTitle{min-width:0;overflow:hidden}
+html.book #hTitle::before{display:block;overflow:hidden;text-overflow:ellipsis;text-transform:none;max-width:100%}
+html.book[lang=en] #hTitle::before{font-size:18px;letter-spacing:0}
+/* 全螢幕畫面裡「開啟／完成」狀態的金底按鈕：圖示改深色，免得金底金字看不到 */
+html.book .full .dot.on,html.book .full .dot[aria-pressed=true],html.book #dRig .rg-ok,html.book #dRig #rgPlay.on{background:#e8c27a!important;color:#3a1c0c!important}
+/* 背面小方塊：保留背面縮圖、移除鈕不加文字標籤 */
+html.book .pv-w .pv-back .x::after,html.book .pv-w #bBackX::after{content:none!important}
+html.book .pv-w .pv-back .x{background:#3a2a1e!important;color:#fffaf0!important;box-shadow:none!important;border-radius:50%!important}
+html.book .pv-w .pv-back.on{background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}
