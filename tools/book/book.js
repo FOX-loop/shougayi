@@ -166,13 +166,15 @@
   function addGate(){const g=document.querySelector('#gate .gate-in');if(!g||g.querySelector('.bk-gslot'))return;
     const slot=E('div',{class:'bk-gslot','data-i18n-skip':''},`<div>${T('這裡會壓上<br>你的吉祥物')}</div>`);
     g.insertBefore(slot,g.querySelector('button'));g.setAttribute('data-bkt',T('一本新的收藏冊'));
-    const gb=pg('gateGuest');if(gb&&!gb.__bk)gb.__bk=1,gb.addEventListener('click',()=>{try{sessionStorage.setItem('bk.ask','1')}catch(_){}},true)}
+    const gb=pg('gateGuest');if(gb&&!gb.__bk)gb.__bk=1,gb.addEventListener('click',()=>{try{sessionStorage.setItem('bk.ask','1')}catch(_){}},true);
+    const go=pg('gateGo');if(go&&!go.__bk)go.__bk=1,go.addEventListener('click',()=>{try{sessionStorage.setItem('bk.ask','g')}catch(_){}},true)}
   // --- 第二步：替冊子寫名字（遊客＝馬上問；Google＝等第一次同步完，雲端沒有名字才問）---
   const LS=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
   function gaName(){try{return JSON.parse(LS('cv.ga')||'{}').name||''}catch(_){return ''}}
   function nameStep(){if(pg('bkName')||LS('bk.named'))return;const gt=pg('gate');if(gt&&!gt.hidden)return;
     let has='';try{has=(prof().name||'').trim()}catch(_){}
-    const guest=sessionStorage.getItem('bk.ask')==='1',ga=!!LS('cv.ga')&&!guest;
+    // 只在這次是從登入頁進來的才問（舊使用者直接打開不打擾）
+    let ask='';try{ask=sessionStorage.getItem('bk.ask')||''}catch(_){}const guest=ask==='1',ga=ask==='g'&&!!LS('cv.ga');
     if(!guest&&!ga)return;
     if(ga&&!LS('cv.synced'))return; // 還在同步，等資料回來
     if(has){try{localStorage.setItem('bk.named','1');sessionStorage.removeItem('bk.ask')}catch(_){}return}
