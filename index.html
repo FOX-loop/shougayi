@@ -2208,7 +2208,7 @@ html.book #pSet .tip,html.book #pSet [class*=help]{background:#fbe48a!important;
 .bk-colo .stamp{width:58px;height:58px;border:2px solid #b3362f;border-radius:6px;transform:rotate(6deg);display:flex;align-items:center;justify-content:center;text-align:center;font:900 15px/1.1 "Noto Serif TC","Noto Serif SC",serif;color:#b3362f;opacity:.85}
 
 /* 新增／編輯＝索引卡 */
-html.book #dItem{background:#fffdf6 repeating-linear-gradient(180deg,transparent 0 37px,rgba(120,150,190,.22) 37px 38px)!important;border-top:6px solid #b3362f!important;border-radius:14px 14px 0 0!important}
+html.book #dItem{background:#fffdf6!important;border-top:6px solid #b3362f!important;border-radius:14px 14px 0 0!important}
 html.book #dItemT{font-size:22px!important}
 html.book #dItem .flbl,html.book #dItem label{color:#8a6f58!important;font-weight:400!important}
 html.book #dItem .seg.st button{font-family:var(--hand)!important;font-weight:700!important}
@@ -2512,6 +2512,20 @@ html.book #pSet .acct:has(.bak-b){flex-wrap:wrap}html.book #pSet .acct:has(.bak-
 html.book #bkToc{position:relative}
 html.book #bkToc .tsh{position:absolute;right:2px;top:6px;width:44px;height:44px;border:0;background:none;color:#6b5240;display:grid;place-items:center;cursor:pointer;padding:0;min-height:0}
 html.book #bkToc .tsh svg{width:21px;height:21px}
+
+/* r171 大分類側標籤＋章節頁檔案夾分頁 */
+html.book .grp-tag{background:#efe3cb;color:#6b4a2e;border-radius:4px;font-weight:700}
+#bkToc .tg{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;padding-bottom:4px;border-bottom:1px solid #b59c80}
+#bkToc .tg span{font:900 15px/1.3 "Noto Serif TC","Noto Serif SC",serif;color:#3a2a1e;letter-spacing:1px}
+#bkToc .tg em{font:500 12px "LXGW WenKai TC","Noto Serif TC",serif;font-style:normal;color:#8a6f58}
+#bkToc .row.in{padding-left:12px}
+#bkCh .fold{margin:6px -2px 14px;position:relative}
+#bkCh .fold .fg{display:block;font:600 11px "Noto Serif TC","Noto Serif SC",serif;letter-spacing:3px;color:#8a6f58;margin:0 0 6px 4px}
+#bkCh .fold .ft2{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;scrollbar-width:none;border-bottom:1.5px solid #c9b394;padding:0 2px}
+#bkCh .fold .ft2::-webkit-scrollbar{display:none}
+#bkCh .fold button{flex:none;max-width:9.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;margin:0 0 -1.5px;padding:7px 13px 6px;border-radius:8px 8px 0 0;background:#e9dcc2;color:#6b5442;font:600 13px/1.2 "Noto Serif TC","Noto Serif SC",serif;box-shadow:inset 0 3px 0 color-mix(in srgb,var(--c) 55%,transparent),inset 0 -4px 5px -4px rgba(60,40,20,.25);cursor:pointer}
+#bkCh .fold button.on{background:#fbf5e8;color:#2a1d12;font-weight:900;padding-bottom:8px;border:1.5px solid #c9b394;border-bottom-color:#fbf5e8;box-shadow:inset 0 3px 0 var(--c)}
+#bkCh .fold button.add{background:none;box-shadow:none;color:#8a6f58;padding:7px 10px;font-size:16px}
 </style>
 </head>
 <body>
@@ -5514,7 +5528,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.17-r171';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -5545,7 +5559,7 @@ const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
   const H=document.documentElement;if(!H.classList.contains('book'))return;
   const LG=()=>{try{return LANG}catch(_){return /^en/.test(H.lang||'')?'en':'zh-TW'}};
   // 三語字串：鍵＝繁中，值＝[簡中, 英文]
-  const D={'{n}的收藏冊':['{n}的收藏册',"{n}'s Collection Book"],'我的收藏冊':['我的收藏册','My Collection Book'],'目錄':['目录','Contents'],'展覽':['展览','Display'],
+  const D={'{n}的收藏冊':['{n}的收藏册',"{n}'s Collection Book"],'{n} 個系列':['{n} 个系列','{n} series'],'在這個分類開新的一章':['在这个分类开新的一章','New chapter in this group'],'我的收藏冊':['我的收藏册','My Collection Book'],'目錄':['目录','Contents'],'展覽':['展览','Display'],
     '翻頁聲音':['翻页声音','Page sounds'],'封面、翻頁、貼上收藏的紙張聲':['封面、翻页、贴上收藏的纸张声','Leather cover and paper sounds'],'上次翻到：{s}':['上次翻到：{s}','Last opened: {s}'],
     '收尬意':['收尬意','ShouGaYi'],'吉祥物：{s}':['吉祥物：{s}','Mascot: {s}'],'選一件收藏當吉祥物，就會壓在這裡':['选一件收藏当吉祥物，就会压在这里','Pick a mascot and it will be embossed here'],
     '收錄 {n} 件 · {c} 章':['收录 {n} 件 · {c} 章','{n} items · {c} chapters'],' · 集滿 {f} 章':[' · 集满 {f} 章',' · {f} complete'],'翻開收藏冊':['翻开收藏册','Open the book'],
@@ -5576,7 +5590,13 @@ const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
   function navHTML(){return `<button type="button" class="nv" data-nav="col">${T('目錄')}</button><button type="button" class="nv st" data-nav="stage">${T('展覽')}</button>`}
   // 側標籤只放短名：去掉「範例：」這類前綴，超過 4 個字就截斷加「…」
   function tabNm(n,lim){n=String(n||'').replace(/^(範例|范例|Example)\s*[:：]\s*/i,'').trim();const a=[...n],m=lim?(/[㐀-鿿]/.test(n)?lim:Math.round(lim*1.8)):(/[㐀-鿿]/.test(n)?4:9);return a.length>m?a.slice(0,m).join('').trim()+'…':n}
-  function tabsHTML(lim){return ser().map(x=>`<button type="button" data-bk="${es(x.id)}" class="${full(x)?'full':''}" style="--c:${es(colr(x.id))}" aria-label="${es(x.name)}" title="${es(x.name)}">${es(tabNm(x.name,lim))}</button>`).join('')}
+  // 側標籤＝大分類：同一個分類的系列收在同一張標籤裡（像檔案夾），沒分類的系列自己一張
+  const gN=x=>String(x&&x.group||'').trim();
+  function units(){const U=[],M={};ser().forEach(x=>{const g=gN(x);if(g){if(!M[g]){M[g]={g,ss:[]};U.push(M[g])}M[g].ss.push(x)}else U.push({g:'',ss:[x]})});return U}
+  const ordS=()=>units().flatMap(u=>u.ss);
+  function gTarget(u){let l='';try{l=localStorage.getItem('bk.lg.'+u.g)||''}catch(_){}return u.ss.find(x=>x.id===l)||u.ss[0]}
+  function tabsHTML(lim){return units().map(u=>{const x=u.g?gTarget(u):u.ss[0],nm=u.g||x.name,f=u.ss.every(full);
+    return `<button type="button" data-bk="${es(x.id)}" data-ids="${es(u.ss.map(y=>y.id).join(' '))}"${u.g?` data-g="${es(u.g)}"`:''} class="${f?'full':''}" style="--c:${es(colr(u.ss[0].id))}" aria-label="${es(nm)}" title="${es(nm)}">${es(tabNm(nm,lim))}</button>`}).join('')}
 
 
   // ---- 音效：程式即時合成（牛皮封面、紙張翻頁、貼上）----
@@ -5632,7 +5652,7 @@ const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
   // 闔上：從頁面上緣垂下的緞帶書籤（在側標籤上方，不擋內容）
   const rb=E('button',{id:'bkClose',type:'button','aria-label':T('闔上收藏冊，回到封面'),'data-i18n-skip':''},`<span>${T('闔上')}</span>`);document.body.appendChild(rb);
   rb.addEventListener('click',()=>{rb.classList.add('pull');setTimeout(()=>{rb.classList.remove('pull');closeBook()},180)});
-  function goSer(id){try{localStorage.setItem('bk.last',id)}catch(_){}try{openSP(id)}catch(_){}}
+  function goSer(id){try{localStorage.setItem('bk.last',id);const g=gN(ser().find(x=>x.id===id));if(g)localStorage.setItem('bk.lg.'+g,id)}catch(_){}try{openSP(id)}catch(_){}}
   tb.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeBook();return}const n=e.target.closest('[data-nav]');if(n){try{if(!pg('pHome').classList.contains('on'))pg('spBack')?.click()}catch(_){}setTimeout(()=>{try{setTab(n.dataset.nav)}catch(_){}},60);flip();return}const t=e.target.closest('[data-bk]');if(t)goSer(t.dataset.bk)});
   let sig='';
   // 系列多時：標籤一起變矮、名字少顯示幾個字；還是放不下就能上下捲，目前那張自動捲進來
@@ -5641,14 +5661,14 @@ const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
     const bs=[...tb.children],n=bs.length;if(!n)return;bs.forEach(b=>{b.style.minHeight='';b.style.maxHeight=''});
     const need=bs.reduce((a,b)=>a+b.offsetHeight,0)+6*(n-1);
     if(need>avail){const per=Math.max(40,Math.floor((avail-6*(n-1))/n)),lim=Math.max(1,Math.floor((per-14)/15));
-      tb.querySelectorAll('[data-bk]').forEach(b=>{const s=ser().find(x=>x.id===b.dataset.bk);if(s)b.textContent=tabNm(s.name,lim)});
+      tb.querySelectorAll('[data-bk]').forEach(b=>{b.textContent=tabNm(b.title,lim)});
       bs.forEach(b=>{b.style.minHeight=per+'px';b.style.maxHeight=per+'px'})}
     tb.classList.toggle('scroll',tb.scrollHeight>tb.clientHeight+2);const a=tb.querySelector('.on');if(a&&tb.classList.contains('scroll'))a.scrollIntoView({block:'nearest'})}
   addEventListener('resize',()=>{sig=''});
   function paintTabs(){
     const on=document.getElementById('pSeries')?.classList.contains('on')?(typeof spS!=='undefined'?spS:null):null;
-    const k=JSON.stringify(ser().map(x=>[x.id,x.name,colr(x.id),full(x)]))+on;
-    const tabNow=pg('pHome')?.classList.contains('on')?(H.classList.contains('tab-col')?'col':'stage'):'';if(k+tabNow!==sig){sig=k+tabNow;tb.innerHTML=navHTML()+tabsHTML();tb.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===tabNow));tb.querySelectorAll('[data-bk]').forEach(b=>b.classList.toggle('on',b.dataset.bk===on));fitTabs()}
+    const k=JSON.stringify(ser().map(x=>[x.id,x.name,gN(x),colr(x.id),full(x)]))+on;
+    const tabNow=pg('pHome')?.classList.contains('on')?(H.classList.contains('tab-col')?'col':'stage'):'';if(k+tabNow!==sig){sig=k+tabNow;tb.innerHTML=navHTML()+tabsHTML();tb.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===tabNow));tb.querySelectorAll('[data-bk]').forEach(b=>b.classList.toggle('on',!!on&&(b.dataset.ids||b.dataset.bk).split(' ').includes(on)));fitTabs()}
     const ht=document.getElementById('hTitle');if(ht){const bn=bookName();if(ht.dataset.book!==bn)ht.dataset.book=bn}
     if(on){try{localStorage.setItem('bk.last',on)}catch(_){}}
   }
@@ -5660,10 +5680,10 @@ const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
   const toc=E('div',{id:'bkToc','data-i18n-skip':''});
   function paintToc(){
     const home=pg('pHome');if(!home)return;if(!toc.isConnected){const sb=pg('seriesBlock');sb?sb.parentNode.insertBefore(toc,sb):home.prepend(toc)}
-    const L=ser();let n=0;try{n=items.filter(i=>!i.want&&!i.ghost&&!i.ex).length}catch(_){}
+    const L=ordS();let n=0;try{n=items.filter(i=>!i.want&&!i.ghost&&!i.ex).length}catch(_){}
     const f=L.filter(full).length;
     toc.innerHTML=`${L.length&&!H.classList.contains('viewer')?`<button type="button" class="tsh" data-tocshare aria-label="${T('分享')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button>`:''}<div class="k">CONTENTS</div><h1>${T('目　錄')}</h1><div class="sub">${T('共 {n} 件收藏・{c} 章',{n,c:L.length})}${f?T(' · 集滿 {f} 章',{f}):''}</div><div class="rule"></div>
-      ${L.map((x,k)=>{let q={n:0,t:0};try{q=prog(x)}catch(_){}return `<button type="button" class="row" data-toc="${es(x.id)}"><i style="background:${es(colr(x.id))}"></i><span class="t"><small>${CN(k+1)}</small><b>${es(x.name)}</b></span><span class="dots"></span><span class="cnt">${q.t?`${q.n} / ${q.t}`:q.n}</span>${full(x)?`<span class="seal">${T('滿')}</span>`:'<span class="seal no"></span>'}</button>`}).join('')}
+      ${L.map((x,k)=>{let q={n:0,t:0};try{q=prog(x)}catch(_){}const g=gN(x),gh=g&&(k===0||gN(L[k-1])!==g)?`<div class="tg"><span>${es(g)}</span><em>${T('{n} 個系列',{n:L.filter(y=>gN(y)===g).length})}</em></div>`:'';return gh+`<button type="button" class="row${g?' in':''}" data-toc="${es(x.id)}"><i style="background:${es(colr(x.id))}"></i><span class="t"><small>${CN(k+1)}</small><b>${es(x.name)}</b></span><span class="dots"></span><span class="cnt">${q.t?`${q.n} / ${q.t}`:q.n}</span>${full(x)?`<span class="seal">${T('滿')}</span>`:'<span class="seal no"></span>'}</button>`}).join('')}
       <button type="button" class="row add" data-tocadd><i></i><span class="t"><b>＋ ${T('開新的一章')}</b></span></button>`;
   }
   toc.addEventListener('click',e=>{const tsb=e.target.closest('[data-tocshare]');if(tsb){window.__bkShare?.(tsb,false);return}const r=e.target.closest('[data-toc]');if(r){goSer(r.dataset.toc);return}if(e.target.closest('[data-tocadd]'))pg('bNewSeries')?.click()});
@@ -5673,7 +5693,8 @@ const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
   function paintCh(){
     const sp=pg('pSeries');if(!sp||!sp.classList.contains('on'))return;
     if(!ch.isConnected)sp.insertBefore(ch,sp.querySelector('.sp-chips'));
-    const id=typeof spS!=='undefined'?spS:null,L=ser(),k=L.findIndex(x=>x.id===id),x=L[k];if(!x)return;
+    const id=typeof spS!=='undefined'?spS:null,L=ordS(),k=L.findIndex(x=>x.id===id),x=L[k];if(!x)return;
+    const g=gN(x),sib=g?L.filter(y=>gN(y)===g):[];
     let q={n:0,t:0,p:0};try{q=prog(x)}catch(_){}
     const slots=[...document.querySelectorAll('#alb .slot')].map((s,j)=>{
       const im=s.querySelector('.sc-c>i'),bgI=im?im.style.backgroundImage:'',no=s.querySelector('.no')?.textContent||'',nm=s.querySelector(':scope>b')?.textContent||'';
@@ -5682,6 +5703,7 @@ const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
     const miss=q.t?Math.max(0,q.t-q.n):0;
     ch.style.setProperty('--c',colr(x.id));
     ch.innerHTML=`<div class="bar"><button type="button" class="lnk" data-chback>‹ ${T('目錄')}</button><span class="sp"></span>${x.ex?'':`<button type="button" class="ic" data-chedit aria-label="${T('編輯系列')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`}<button type="button" class="ic" data-chshare aria-label="${T('分享')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg></button></div>
+      ${g?`<div class="fold" role="tablist" aria-label="${es(g)}"><span class="fg">${es(g)}</span><div class="ft2">${sib.map(y=>`<button type="button" role="tab" aria-selected="${y.id===x.id}" class="${y.id===x.id?'on':''}" data-fold="${es(y.id)}" style="--c:${es(colr(y.id))}">${es(y.name)}</button>`).join('')}${H.classList.contains('viewer')||x.ex?'':`<button type="button" class="add" data-foldadd aria-label="${T('在這個分類開新的一章')}">＋</button>`}</div></div>`:''}
       <div class="hd"><i class="tape"></i><small>${CN(k+1)}</small><h1>${es(x.name)}</h1>
       <div class="pr">${q.t?T('已收 {n} / {t} 件',{n:q.n,t:q.t}):T('已收 {n} 件',{n:q.n})}${full(x)?`<span class="gseal" title="${T('集滿')}"><b>${T('集滿')}</b></span>`:(q.t?`<span class="pb"><i style="width:${Math.round(q.p*100)}%"></i></span>`:'')}</div></div>
       <div class="gr">${slots.map(s=>s.isFull?`<button type="button" class="it${s.want?' want':''}" data-slot="${s.j}"><span class="ph"${s.bgI?` style="background-image:${s.bgI.replace(/"/g,"'")}"`:''}>${s.txt&&!s.bgI?`<em>${es(s.nm)}</em>`:''}</span><b>${es(s.nm)}</b>${s.dup?`<span class="dp">${es(s.dup)}</span>`:''}${s.want?`<span class="wt">${T('想要')}</span>`:''}<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></button>`
@@ -5692,6 +5714,8 @@ const APP_VER='2026.12.17-r170';$('#appVer').textContent='v'+APP_VER;
   ch.addEventListener('click',e=>{
     const sl=e.target.closest('[data-slot]');if(sl){const o=document.querySelectorAll('#alb .slot')[+sl.dataset.slot];if(o){const sc=o.querySelector('.sc-c');(sc||o).click()}return}
     if(e.target.closest('[data-chback]')){pg('spBack')?.click();return}
+    {const f=e.target.closest('[data-fold]');if(f){if(!f.classList.contains('on')){flip();goSer(f.dataset.fold)}f.scrollIntoView({inline:'nearest',block:'nearest'});return}}
+    if(e.target.closest('[data-foldadd]')){const L=ordS(),x=L.find(y=>y.id===spS),g=gN(x);pg('bNewSeries')?.click();if(g)setTimeout(()=>{const i=pg('sGroup');if(i){i.value=g;try{paintGSel()}catch(_){}}},0);return}
     if(e.target.closest('[data-chedit]')){pg('spEdit')?.click();return}
     {const b=e.target.closest('[data-chshare]');if(b){window.__bkShare?.(b,true);return}}
     if(e.target.closest('[data-chadd]')){const a=pg('spAdd');if(a)a.click()}
