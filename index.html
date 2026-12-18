@@ -3716,18 +3716,21 @@ function pxVox(o,l){pxKeepHit=false;pxBasic=false;const box=new THREE.Box3().set
     for(const gr of groups){const mt=mats[gr.materialIndex||0];if(!mt||mt.visible===false||(mt.transparent&&mt.opacity<.1))continue;
       for(let i=gr.start;i+2<Math.min(n,gr.start+gr.count);i+=3){const a=idx?idx.getX(i):i,b=idx?idx.getX(i+1):i+1,c=idx?idx.getX(i+2):i+2;
         A.fromBufferAttribute(pos,a).applyMatrix4(m.matrixWorld);B.fromBufferAttribute(pos,b).applyMatrix4(m.matrixWorld);C.fromBufferAttribute(pos,c).applyMatrix4(m.matrixWorld);
-        const ar=E1.subVectors(B,A).cross(E2.subVectors(C,A)).length()/2;if(!(ar>0))continue;area+=ar;tris.push(m,mt,a,b,c,ar)}}}
-  if(!tris.length)return null;const dens=Math.min(8/(cell*cell),500000/area);
+        E1.subVectors(B,A).cross(E2.subVectors(C,A));const ar=E1.length()/2;if(!(ar>0))continue;area+=ar;tris.push(m,mt,a,b,c,ar,E1.z>=0?1:0)}}}
+  if(!tris.length)return null;
+  // 很薄的東西（照片立牌、雙面徽章）：正面和背面會落在同一層格子，顏色混在一起變成左右對稱的碎色塊。改成兩層：正面朝前的取樣放前層、朝後的放後層
+  const thin=sz.z<cell*2;if(thin){cnt[2]=2;box.min.z=(box.min.z+box.max.z)/2-cell}
+  const dens=Math.min(8/(cell*cell),500000/area);
   const col=(m,mt,a,b,c,u,v,w)=>{const ge=m.geometry;let r=1,gg=1,bb=1,al=1;
     if(mt.map&&ge.attributes.uv){const td=pxTex(mt.map);if(td){const U=ge.attributes.uv;uv.set(U.getX(a)*u+U.getX(b)*v+U.getX(c)*w,U.getY(a)*u+U.getY(b)*v+U.getY(c)*w).applyMatrix3(td.m);let x=uv.x-Math.floor(uv.x),y=uv.y-Math.floor(uv.y);if(td.f)y=1-y;const k=(Math.min(td.h-1,Math.floor(y*td.h))*td.w+Math.min(td.w-1,Math.floor(x*td.w)))*4;r=pxLin[td.d[k]];gg=pxLin[td.d[k+1]];bb=pxLin[td.d[k+2]];al=td.d[k+3]/255}}
     if(al<.45)return null;
     if(mt.vertexColors&&ge.attributes.color){const K=ge.attributes.color;r*=K.getX(a)*u+K.getX(b)*v+K.getX(c)*w;gg*=K.getY(a)*u+K.getY(b)*v+K.getY(c)*w;bb*=K.getZ(a)*u+K.getZ(b)*v+K.getZ(c)*w}
     if(mt.isMeshBasicMaterial)pxBasic=true;if(mt.emissiveMap&&mt.emissiveMap===mt.map){pxKeepHit=true;const k=PX_KEEP;r*=k;gg*=k;bb*=k}else if(mt.color){r*=mt.color.r;gg*=mt.color.g;bb*=mt.color.b}return [r,gg,bb]};
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  for(let t=0;t<tris.length;t+=6){const m=tris[t],mt=tris[t+1],a=tris[t+2],b=tris[t+3],c=tris[t+4],e=tris[t+5]*dens;let k=Math.floor(e)+(rnd()<e%1?1:0);if(!k)continue;const pos=m.geometry.attributes.position;
+  for(let t=0;t<tris.length;t+=7){const m=tris[t],mt=tris[t+1],a=tris[t+2],b=tris[t+3],c=tris[t+4],e=tris[t+5]*dens,fz=tris[t+6];let k=Math.floor(e)+(rnd()<e%1?1:0);if(!k)continue;const pos=m.geometry.attributes.position;
     A.fromBufferAttribute(pos,a).applyMatrix4(m.matrixWorld);B.fromBufferAttribute(pos,b).applyMatrix4(m.matrixWorld);C.fromBufferAttribute(pos,c).applyMatrix4(m.matrixWorld);
     while(k--){let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}const w=1-u-v;P.set(0,0,0).addScaledVector(A,w).addScaledVector(B,u).addScaledVector(C,v);const cl=col(m,mt,a,b,c,w,u,v);if(!cl)continue;const tx=!!mt.map;
-      const ix=Math.max(0,Math.min(cnt[0]-1,Math.floor((P.x-box.min.x)/cell))),iy=Math.max(0,Math.min(cnt[1]-1,Math.floor((P.y-box.min.y)/cell))),iz=Math.max(0,Math.min(cnt[2]-1,Math.floor((P.z-box.min.z)/cell))),key=(iz*cnt[1]+iy)*cnt[0]+ix;
+      const ix=Math.max(0,Math.min(cnt[0]-1,Math.floor((P.x-box.min.x)/cell))),iy=Math.max(0,Math.min(cnt[1]-1,Math.floor((P.y-box.min.y)/cell))),iz=thin?fz:Math.max(0,Math.min(cnt[2]-1,Math.floor((P.z-box.min.z)/cell))),key=(iz*cnt[1]+iy)*cnt[0]+ix;
       const dk=.2126*cl[0]+.7152*cl[1]+.0722*cl[2]<.045;let s=acc.get(key);if(!s)acc.set(key,s=[0,0,0,0,0,0,0,0,0,0,0,0]);if(tx){s[8]+=cl[0];s[9]+=cl[1];s[10]+=cl[2];s[11]++}s[0]+=cl[0];s[1]+=cl[1];s[2]+=cl[2];s[3]++;if(dk){s[4]+=cl[0];s[5]+=cl[1];s[6]+=cl[2];s[7]++}}}
   if(!acc.size)return null;
   // r172：照片（不受光的材質）轉積木：顏色照原圖、只把明暗烘在每一面（上亮、側面略暗），不再被場景燈光打得過亮偏黃
@@ -5616,7 +5619,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.17-r175';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.18-r176';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
