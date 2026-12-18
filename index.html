@@ -3709,6 +3709,24 @@ function pxFlat(o,T,l){
 // 3D 像素：表面依面積取樣（含貼圖顏色）→ 格子平均色 → 只產生朝外的面
 // 「保色」材質（照片底色壓暗＋自發光補回）轉積木時：不乘壓暗底色，改乘這個係數，打光後亮度接近原本
 const PX_KEEP=1;let pxKeepHit=false,pxBasic=false;
+// 像素收斂：中位切割成少數顏色→鄰居多數決去雜點→（薄片）外圈描邊
+function pxTidy(VC,X,Y,Z,thin){if(VC.size<8)return;const keys=[...VC.keys()],K=Math.min(18,Math.max(6,Math.round(Math.sqrt(VC.size)/2.2)));
+  // 在感知亮度空間（開根號）做中位切割
+  let boxes=[keys.map(k=>VC.get(k).map(v=>Math.sqrt(Math.max(0,v))))];
+  while(boxes.length<K){let bi=-1,bd=0,ax=0;boxes.forEach((B,i)=>{if(B.length<2)return;for(let c=0;c<3;c++){let lo=9,hi=-9;for(const v of B){lo=Math.min(lo,v[c]);hi=Math.max(hi,v[c])}const d=(hi-lo)*Math.sqrt(B.length);if(d>bd){bd=d;bi=i;ax=c}}});if(bi<0||bd<.02)break;
+    const B=boxes[bi].sort((p,q)=>p[ax]-q[ax]),m=B.length>>1;boxes.splice(bi,1,B.slice(0,m),B.slice(m))}
+  const pal=boxes.map(B=>{const s=[0,0,0];for(const v of B)for(let c=0;c<3;c++)s[c]+=v[c];return s.map(v=>v/B.length)});
+  const idx=new Map();for(const k of keys){const v=VC.get(k).map(x=>Math.sqrt(Math.max(0,x)));let bi=0,bd=1e9;pal.forEach((p,i)=>{const d=(p[0]-v[0])**2*.3+(p[1]-v[1])**2*.59+(p[2]-v[2])**2*.11;if(d<bd){bd=d;bi=i}});idx.set(k,bi)}
+  const NB=thin?[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0]]:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],at=(x,y,z)=>x<0||y<0||z<0||x>=X||y>=Y||z>=Z?-1:(z*Y+y)*X+x;
+  const fix=new Map();for(const k of keys){const x=k%X,y=Math.floor(k/X)%Y,z=Math.floor(k/(X*Y)),c=new Map();let n=0,same=0;for(const[dx,dy,dz]of NB){const q=at(x+dx,y+dy,z+dz);if(q<0||!idx.has(q))continue;n++;const j=idx.get(q);if(j===idx.get(k))same++;c.set(j,(c.get(j)||0)+1)}
+    if(n>=3&&same<=(thin?1:0)){let bj=-1,bc=0;for(const[j,v]of c)if(v>bc){bc=v;bj=j}if(bc>=n*.5)fix.set(k,bj)}}
+  for(const[k,j]of fix)idx.set(k,j);
+  for(const k of keys){let [r,g,b]=pal[idx.get(k)].map(v=>v*v);
+    if(thin){const x=k%X,y=Math.floor(k/X)%Y,z=Math.floor(k/(X*Y)),D4=[[1,0],[-1,0],[0,1],[0,-1]];if(D4.some(([dx,dy])=>{const q=at(x+dx,y+dy,z);return q<0||!VC.has(q)})){
+      // 描邊用往內一格的顏色壓暗（邊緣那格常混到去背毛邊的灰白）
+      let src=null;for(const[dx,dy]of D4){const q=at(x-dx,y-dy,z);if(q>=0&&idx.has(q)&&D4.every(([ex,ey])=>{const w=at(x-dx+ex,y-dy+ey,z);return w>=0&&VC.has(w)})){src=pal[idx.get(q)];break}}
+      if(src)[r,g,b]=src.map(v=>v*v);r*=.09;g*=.08;b*=.1}}
+    VC.set(k,[r,g,b])}}
 function pxVox(o,l){pxKeepHit=false;pxBasic=false;const box=new THREE.Box3().setFromObject(o),sz=box.getSize(new THREE.Vector3()),N=PX_VOX[l-1],cell=Math.max(sz.x,sz.y,sz.z)/N||1;
   const cnt=[Math.ceil(sz.x/cell)+1,Math.ceil(sz.y/cell)+1,Math.ceil(sz.z/cell)+1],acc=new Map(),A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),P=new THREE.Vector3(),uv=new THREE.Vector2(),E1=new THREE.Vector3(),E2=new THREE.Vector3();
   const meshes=[];o.traverseVisible(m=>{if(m.isMesh&&m.geometry?.attributes?.position)meshes.push(m)});let area=0;const tris=[];
@@ -3738,9 +3756,13 @@ function pxVox(o,l){pxKeepHit=false;pxBasic=false;const box=new THREE.Box3().set
   const F=pxVox.F||(pxVox.F=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(n=>{const ax=n.findIndex(v=>v),s=n[ax]>0?1:0,o2=[0,1,2].filter(i=>i!==ax);let q=[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>{const p=[0,0,0];p[ax]=s;p[o2[0]]=a;p[o2[1]]=b;return p});
     const cr=new THREE.Vector3().subVectors(new THREE.Vector3(...q[1]),new THREE.Vector3(...q[0])).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...q[2]),new THREE.Vector3(...q[0])));if(cr.dot(new THREE.Vector3(...n))<0)q=q.reverse();return {n,q}}));
   const pos=[],nor=[],colr=[],ind=[],X=cnt[0],Y=cnt[1];let vi=0;
-  for(const [key,s] of acc){const ix=key%X,iy=Math.floor(key/X)%Y,iz=Math.floor(key/(X*Y));let r=s[0]/s[3],g=s[1]/s[3],b=s[2]/s[3];if(flat&&s[11]){r=s[8]/s[11];g=s[9]/s[11];b=s[10]/s[11]}
+  const VC=new Map();for(const [key,s] of acc){const ix=key%X,iy=Math.floor(key/X)%Y,iz=Math.floor(key/(X*Y));let r=s[0]/s[3],g=s[1]/s[3],b=s[2]/s[3];if(flat&&s[11]){r=s[8]/s[11];g=s[9]/s[11];b=s[10]/s[11]}
     // r135：格子裡有一成以上是深色（眼睛、嘴巴、描線），而且跟整格平均差很多，就用深色，不讓臉部細線被平均掉
     if(s[7]&&s[7]/s[3]>=.1){const dr=s[4]/s[7],dg=s[5]/s[7],db=s[6]/s[7];if(.2126*r+.7152*g+.0722*b>3*(.2126*dr+.7152*dg+.0722*db)+.02){r=dr;g=dg;b=db}}const L=(r+g+b)/3,k=KS,j=1+(((key*2654435761)>>>0)%9-4)*.012;r=Math.max(0,L+(r-L)*k)*j;g=Math.max(0,L+(g-L)*k)*j;b=Math.max(0,L+(b-L)*k)*j;
+    VC.set(key,[r,g,b])}
+  // r177：參考像素遊戲道具圖的畫法：顏色收斂成少數色（不再一格一個雜色）、去掉孤立雜點，照片類的外圈加深色描邊
+  pxTidy(VC,X,Y,cnt[2],thin);
+  for(const [key,[r,g,b]] of VC){const ix=key%X,iy=Math.floor(key/X)%Y,iz=Math.floor(key/(X*Y));
     for(const f of F){const nx=ix+f.n[0],ny=iy+f.n[1],nz=iz+f.n[2];if(nx>=0&&ny>=0&&nz>=0&&nx<X&&ny<Y&&nz<cnt[2]&&acc.has((nz*Y+ny)*X+nx))continue;
       const sh=flat?SH[F.indexOf(f)]:1;for(const p of f.q){pos.push(box.min.x+(ix+p[0])*cell,box.min.y+(iy+p[1])*cell,box.min.z+(iz+p[2])*cell);nor.push(...f.n);colr.push(r*sh,g*sh,b*sh)}ind.push(vi,vi+1,vi+2,vi,vi+2,vi+3);vi+=4}}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colr,3));geo.setIndex(vi>65535?new THREE.Uint32BufferAttribute(ind,1):new THREE.Uint16BufferAttribute(ind,1));
@@ -5619,7 +5641,7 @@ $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.h
   pull=Math.max(0,Math.min(MAX,(t.clientY-s.y)*.55));P.classList.toggle('ok',pull>=TH);show(pull)},{passive:true});
  const end=()=>{if(!s)return;const on=s.on;s=null;if(!on)return;if(pull>=TH){busy=true;P.classList.remove('ok');P.classList.add('back','go');P.style.transform=`translateY(${TH-56}px)`;P.style.opacity=1;setTimeout(()=>location.reload(),350)}else reset();pull=0};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(s?.on){s=null;reset()}else s=null},{passive:true});}
-const APP_VER='2026.12.18-r176';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.18-r177';$('#appVer').textContent='v'+APP_VER;
 (async()=>{
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
